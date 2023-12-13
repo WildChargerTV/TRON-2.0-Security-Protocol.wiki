@@ -1,0 +1,1 @@
+TRON 2.0 is a trademark of Buena Vista Interactive and The Walt Disney Corporation. The TRON 2.0: Killer App Mod is the property of TronFAQ and the Living Dead System Operators (LDSO) group. None of the information being presented or utilized for the creation of this mod is being done for financial gain.
