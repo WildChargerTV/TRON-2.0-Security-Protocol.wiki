@@ -17,6 +17,31 @@ Because some classes in DEdit have static, unchangeable references to an Activat
 See the AIButes page for information about this file.
 
 ## AIGoals
+AIGoals are responsible for determining goal sets for AI routines. This is the file that tells the AI what to do, but not how to do it.  
+When adding a new NPC to a world in DEdit, its GoalSet property will refer directly to this file.  
+This file has three sections: Goal Sets, Goals, and Smart Objects.
+
+### Goal Sets
+Goal Sets determine what Goals an AI can have access to. It is not yet known how the game handles priority distribution of specific Goals in a set.
+
+* **Name** (String)
+    * The user-friendly name of the GoalSet. This is what will show up in DEdit.
+* **RequiredBrain#** (String)
+    *  The name of a Brain that the AI must have in order to use this GoalSet.
+    * See [[AIButes]] for a list of Brains.
+* **IncludeGoalSet#** (String)
+    * The name of an additional GoalSet to use alongside the current one.
+    * This field will only work if the GoalSet being included has already been created earlier in the file. As such, it is highly recommended that any GoalSet with this field be created at the bottom of the list.
+* **Hidden** (Boolean)
+    * Determines whether the GoalSet will appear as a selectable option in DEdit. Default is FALSE.
+        * `TRUE`: The GoalSet will be selectable in DEdit.
+        * `FALSE`: The GoalSet will not be selectable in DEdit.
+* **Permanent** (Boolean)
+    * Determines whether any of the Goals inside the GoalSet can be removed from an AI at any point. Default is FALSE.
+        * `TRUE`: None of the Goals in the GoalSet can be removed.
+        * `FALSE`: Any of the Goals in the GoalSet can be removed.
+### Goals
+### Smart Objects
 
 ## Animations
 See the Animations page for information about the Animations files.
