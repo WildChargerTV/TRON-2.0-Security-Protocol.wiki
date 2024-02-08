@@ -41,6 +41,29 @@ Goal Sets determine what Goals an AI can have access to. It is not yet known how
         * `TRUE`: None of the Goals in the GoalSet can be removed.
         * `FALSE`: Any of the Goals in the GoalSet can be removed.
 ### Goals
+Goals define all of the specific actions an AI routine can perform. These can be assigned individually at any time, but will not become a persistent AI behavior unless assigned alongside a GoalSet.
+
+* **Name** (String)
+    * The name of the Goal. This is later referenced underneath the "Goal" C++ class in the game's source code.
+* **GoalID** (Integer)
+    * The function of this field is unknown, and is always set to 0.
+* **Importance** (Float)
+    * Effectively the "priority" of a goal, when it is activated.
+    * This functions as a traditional priority system. An AI's Goals each have an assigned Importance value, and when a GoalSet is assigned, all of the Goals inside it are activated at the same time. From there, the Goal with the highest Importance value will be the AI's determined behavior until that Goal is either deactivated, or superseded by a Goal with a higher Importance.
+* **DecayTime** (Float)
+    * The amount of time, in seconds, that it will take for the AI to lose interest in persuing this goal, provided it has not encountered any other events in this time and the goal was not completed.
+* **FreezeDecay** (Boolean)
+    * Determines whether other Goals can decay while the Goal is active. Default is FALSE.
+        * `TRUE`: Other Goals' DecayTime will remain active while the Goal is being performed.
+        * `FALSE`: Other Goals' DecayTime will be frozen while the Goal is being performed.
+* **UpdateRate** (Float)
+    * The amount of time, in seconds, that must pass before the Goal's value is updated.
+* **DeleteWhenDone** (Boolean)
+    * Determines whether the Goal is deleted after it has been completed. Default is FALSE.
+        * `TRUE`: The Goal will be removed from the AI's list when completed.
+        * `FALSE`: The Goal will remain on the AI's list, even after completion.
+
+
 ### Smart Objects
 
 ## Animations
