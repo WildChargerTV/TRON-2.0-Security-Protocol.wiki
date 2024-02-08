@@ -28,7 +28,7 @@ Goal Sets determine what Goals an AI can have access to. It is not yet known how
     * The user-friendly name of the GoalSet. This is what will show up in DEdit.
 * **RequiredBrain#** (String)
     *  The name of a Brain that the AI must have in order to use this GoalSet.
-    * See [[Attributes Files#AIButes|AIButes]] for a list of Brains.
+    * See [[AIButes|Attributes Files#AIButes]] for a list of Brains.
 * **IncludeGoalSet#** (String)
     * The name of an additional GoalSet to use alongside the current one.
     * This field will only work if the GoalSet being included has already been created earlier in the file. As such, it is highly recommended that any GoalSet with this field be created at the bottom of the list.
