@@ -33,11 +33,11 @@ Goal Sets determine what Goals an AI can have access to. It is not yet known how
     * The name of an additional GoalSet to use alongside the current one.
     * This field will only work if the GoalSet being included has already been created earlier in the file. As such, it is highly recommended that any GoalSet with this field be created at the bottom of the list.
 * **Hidden** (Boolean)
-    * Determines whether the GoalSet will appear as a selectable option in DEdit. Default is FALSE.
+    * Determines whether the GoalSet will appear as a selectable option in DEdit. Default is `FALSE`.
         * `TRUE`: The GoalSet will be selectable in DEdit.
         * `FALSE`: The GoalSet will not be selectable in DEdit.
 * **Permanent** (Boolean)
-    * Determines whether any of the Goals inside the GoalSet can be removed from an AI at any point. Default is FALSE.
+    * Determines whether any of the Goals inside the GoalSet can be removed from an AI at any point. Default is `FALSE`.
         * `TRUE`: None of the Goals in the GoalSet can be removed.
         * `FALSE`: Any of the Goals in the GoalSet can be removed.
 ### Goals
@@ -53,15 +53,28 @@ Goals define all of the specific actions an AI routine can perform. These can be
 * **DecayTime** (Float)
     * The amount of time, in seconds, that it will take for the AI to lose interest in persuing this goal, provided it has not encountered any other events in this time and the goal was not completed.
 * **FreezeDecay** (Boolean)
-    * Determines whether other Goals can decay while the Goal is active. Default is FALSE.
-        * `TRUE`: Other Goals' DecayTime will remain active while the Goal is being performed.
-        * `FALSE`: Other Goals' DecayTime will be frozen while the Goal is being performed.
+    * Determines whether other Goals can decay while this Goal is active. Default is `FALSE`.
+        * `TRUE`: Other Goals' DecayTime will remain active while this Goal is being performed.
+        * `FALSE`: Other Goals' DecayTime will be frozen while this Goal is being performed.
 * **UpdateRate** (Float)
     * The amount of time, in seconds, that must pass before the Goal's value is updated.
 * **DeleteWhenDone** (Boolean)
-    * Determines whether the Goal is deleted after it has been completed. Default is FALSE.
-        * `TRUE`: The Goal will be removed from the AI's list when completed.
-        * `FALSE`: The Goal will remain on the AI's list, even after completion.
+    * Determines whether the Goal is deleted after it has been completed. Default is `FALSE`.
+        * `TRUE`: This Goal will be removed from the AI's list when completed.
+        * `FALSE`: This Goal will remain on the AI's list, even after completion.
+* **LockedAnimIsInterruptable** (Boolean)
+    * Determines whether other Goals can activate to interrupt this Goal while a locked animation is playing. Default is `TRUE`.
+        * `TRUE`: Other Goals can interrupt this Goal during locked animations.
+        * `FALSE`: Other Goals cannot interrupt this Goal during locked animations.
+* **ForceAnimInterrupt** (Boolean)
+    * Determines whether this Goal can activate to interrupt other Goals while a locked animation is playing. Default is `FALSE`.
+        * `TRUE`: This Goal can interrupt other Goals during locked animations.
+        * `FALSE`: This Goal cannot interrupt other Goals during locked animations.
+* **MakeNeutralEnemy** (Boolean)
+    * Currently unknown function.
+* **DamagePriority** (Integer)
+    * The priority level of the Goal when handling damage.
+    * When an NPC takes damage in any way, the normal Goal priority system is paused for a split second, and the AI will instead activate the highest priority Goal on this "damage taken" priority system before returning to normal.
 
 
 ### Smart Objects
@@ -82,7 +95,7 @@ Attachments are basically anything that needs to be placed, either on or around,
     * A string containing the object properties that the game should override for the attachable.
     * As of now this is not well-researched and should be left alone
 * **Class** (String)
-    * The name of the attachable's class. Only applicable if Type is set to 1.
+    * The name of the attachable's class. Only applicable if Type is set to `1`.
 * **Model** (Path String)
     * The model to use for the attachable. Only one model can be set per attachable. Must be in .LTB format.
 * **Skin#** (Path String)
@@ -110,7 +123,7 @@ Attachments are basically anything that needs to be placed, either on or around,
         * `1`: The attachment will come off of the character when damaged.
 
 ## Bosses
-Given Monolith's original description of this file, it seems that it was, at one point, responsible for storing information for all of the ingame bosses in TRON 2.0 during development. Most of this data was later transferred to [[AIButes]], meaning whatever was left in this file - which is just data for a Thorne bossfight - is either unused, or could not be moved in time before release.  
+Given Monolith's original description of this file, it seems that it was, at one point, responsible for storing information for all of the ingame bosses in TRON 2.0 during development. Most of this data was later transferred to [[AIButes|Attributes Files#AIButes]], meaning whatever was left in this file - which is just data for a Thorne bossfight - is either unused, or could not be moved in time before release.  
 It is not yet known whether the Thorne data here corresponds to the Thorne bossfight in the Progress Bar.
 
 ## Circuits
