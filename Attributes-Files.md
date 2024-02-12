@@ -1,6 +1,6 @@
 # Attributes
 The Attributes files are plaintext files that the game reads from to manage multiple critical elements, including weapons, menus, and AI behaviors. This serves as the primary method to tweak or modify these game elements. These files appear to take the structure of .ini files, but must remain .txt files in order for the game to properly detect them.  
-This page will list all of the available files and what their purpose is in TRON 2.0 specifically. Definitions for the fields used in the files will also be provided. Larger files, such as Layout, will have pages of their own.
+This page will list all of the available files and what their purpose is in TRON 2.0 specifically. Definitions for the fields used in the files will also be provided - unused fields will not appear here, but will still be listed in their respective files. Larger files, such as Layout, will have pages of their own.
 
 ## ActivateTypes
 ActivateTypes are options for a property in DEdit that correspond to either linear or binary actions in TRON 2.0. The property is associated with objects that the player can directly interact with in the game, such as doors, switches, or binary bits.  
@@ -22,7 +22,8 @@ When adding a new NPC to a world in DEdit, its GoalSet property will refer direc
 This file has three sections: Goal Sets, Goals, and Smart Objects.
 
 ### Goal Sets
-Goal Sets determine what Goals an AI can have access to. It is not yet known how the game handles priority distribution of specific Goals in a set.
+Goal Sets determine what Goals an AI can have access to.  
+In general, AI in TRON 2.0 are assigned either the Patrol, Guard, or Reinforcement Goal Sets, on top of their defaults. These Goal Sets share identical combat behavior, but vary in their relaxed and investigative behaviors. See the AI page for more details in regard to guidelines for each specific Goal Set.
 
 * **Name** (String)
     * The user-friendly name of the GoalSet. This is what will show up in DEdit.
@@ -78,6 +79,47 @@ Goals define all of the specific actions an AI routine can perform. These can be
 
 
 ### Smart Objects
+SmartObjects are templates that announce an AI Node's purpose to an AI, and describe the animation set to play while the AI is at that node. As a general guideline, the AI should play either a single Action animation, or a looping Idle animation with optional Fidget animations playing intermittently.
+
+* **Name** (String)
+    * The user-friendly name of the SmartObject. This is what will show up in DEdit.
+* **Flag#** (String)
+    * The name(s) of the SmartObject's type. Note that not all types are used in TRON 2.0, subject to further testing.
+        * `Alarm`: AI can sound an alarm here.
+        * `Attackable`: AI can attack enemies here.
+        * `Bed`: AI can sleep here.
+        * `Coverable`: AI can take cover here.
+        * `DamageType`: Used to play a specific animation when the AI takes a certain type of damage, like the Rod Primitive stun.
+        * `Disturbance`: AI can investigate a disturbance here.
+        * `Examinable`: AI can look at something on a wall here.
+        * `LightSwitch`: AI can turn on/off a light here.
+        * `MenacePlace`: AI can play a menace animation here. A menace is an animation used for AI that appear agitated despite being unaware of an actual threat.
+        * `PostingPlace`: Unused in TRON 2.0.
+        * `Ride`: Unused in TRON 2.0.
+        * `Smashable`: AI can destroy something here.
+        * `Sniper`: AI can shoot someone from here.
+        * `WorkItem`: AI can do generic work here. This is the catch-all for animations that don't fall into the above categories.
+* **Cmd#** (String)
+    * The command(s) that is passed to an AI when it's using the SmartObject. All commands after the first are separated from their arguments by an equals sign, e.g. `LoopTime=[0,0]`.
+        * `HumanUseObject`: Generic command with no arguments. Every SmartObject with a command set needs to have this one used at the very beginning.
+        * `Action`: An Action animation property from an Animations Attribute file.
+        * `Activity`: An Awareness animation property from an Animations Attribute file.
+        * `Mood`: A Mood animation property from an Animations Attribute file.
+        * `Pose`: A Posture animation property from an Animations Attribute file.
+        * `WeaponAction`: A WeaponAction animation property from an Animations Attribute file.
+        * `LoopTime`: The minimum and maximum amount of time, in seconds, to delay between a looped animation. Time is chosen randomly. [0, 0] means loop immediately.
+        * `FidgetFreq`: The minimum and maximum amount of time, in seconds, to delay between a fidget animation. Time is chosen randomly.
+        * `LockNode`: A boolean that determines if the AI Node can be reusable after the SmartObject has been used.
+            * `TRUE`: The AI Node can be reused.
+            * `FALSE`: The AI Node cannot be reused.
+* **AddAnimsLTB#** (Path String - `<Skeleton ID #>;<Path>`)
+    * The additional animation(s) that needs to be loaded in order for the AI to interact with the SmartObject.
+    * This Path string must be prefaced with the ID of the Skeleton that will be using the referenced animation, separated by a semicolon. Skeleton IDs are as follows:
+        * `0`: Male Programs
+        * `1`: All ICP Variants
+        * `7`: Z-Lots
+        * `8`: DataWraiths
+        * `11`: Female Programs
 
 ## Animations
 See the Animations page for information about the Animations files.
