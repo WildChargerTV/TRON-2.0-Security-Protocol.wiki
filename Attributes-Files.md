@@ -22,8 +22,8 @@ When adding a new NPC to a world in DEdit, its GoalSet property will refer direc
 This file has three sections: Goal Sets, Goals, and Smart Objects.
 
 ### Goal Sets
-Goal Sets determine what Goals an AI can have access to.  
-In general, AI in TRON 2.0 are assigned either the Patrol, Guard, or Reinforcement Goal Sets, on top of their defaults. These Goal Sets share identical combat behavior, but vary in their relaxed and investigative behaviors. See the AI page for more details in regard to guidelines for each specific Goal Set.
+GoalSets determine what Goals an AI can have access to.  
+In general, AI in TRON 2.0 are assigned either the Patrol, Guard, or Reinforcement GoalSets, on top of their defaults. These GoalSets share identical combat behavior, but vary in their relaxed and investigative behaviors. See the AI page for more details in regard to guidelines for each specific GoalSet.
 
 * **Name** (String)
     * The user-friendly name of the GoalSet. This is what will show up in DEdit.
