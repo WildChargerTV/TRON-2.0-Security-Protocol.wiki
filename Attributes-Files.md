@@ -243,11 +243,12 @@ The Ratings file defines some of the core parameters with regard to the 5 Perfor
 * **\<ItemTransfer\>** (Custom)
     * The remaining fields all set transfer times (in seconds) for all of the game's item types. (Syntax definitions TBD)
         * `AlphaSubTransfer`, `BetaSubTransfer`, `GoldSubTransfer`: For Alpha, Beta, and Gold Subroutines respectively.
-        * `ProceduralTransfer`: For the Disinfect, Defrag, and Port procedurals.
-        * `PsetTransfer`: For in-game Permissions.
-        * `EmailTransfer`: For Emails.
-        * `HelpFileTransfer`: For Help Files.
-        * `CustomTransfer`: For any other items not applicable to the above categories. Highly discouraged.
+        * `ProceduralTransfer`: For the Disinfect, Defrag, and Port Procedurals. Fully functional, although no Procedurals are obtained in this way in the game.
+        * `PrimitiveTransfer`: PrimitiveTransfer: For the "5" Primitive weapons. The "Hands" "weapon" counts under this category, but getting it in this way doesn't actually have any visible effects. The other four work as intended.
+        * `PsetTransfer`: For the 8 in-game Permissions.
+        * `EmailTransfer`: For Email files.
+        * `HelpFileTransfer`: For Help Files. Fully functional, although no Help Files are obtained in this way in the game.
+        * `CustomTransfer`: CustomTransfer: For an arbitrary "item", or an item that does not apply to any of the above categories, like a Video Archive. Transferring a Custom item simply executes a custom command, or does nothing if no command was given.
 
 ## RelationData
 
