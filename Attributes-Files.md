@@ -14,7 +14,7 @@ Because some classes in DEdit have static, unchangeable references to an Activat
     * The string ID from CRES.DLL of the text to display when the object is in its OFF state.  Use -1 for no text.
 
 ## AIButes
-See the AIButes page for information about this file.
+See the [[AIButes]] page for information about this file.
 
 ## AIGoals
 AIGoals are responsible for determining goal sets for AI routines. This is the file that tells the AI what to do, but not how to do it.  
@@ -173,6 +173,11 @@ It is not yet known whether the Thorne data here corresponds to the Thorne bossf
 ## ClientButes
 
 ## ClientSND
+The Client Sound file does one thing and one thing only: specify the path to the folder containing the game's voice lines in Single Player.  
+All voice lines in the game must have their name set only to their associated ID, as well as a .LIP file that translates the voice line into lip syncing animation instructions. When the game calls the ID of a string in CRES.DLL to use for subtitles, it will also call the voice line and .LIP file of the same ID in this directory.
+
+* **Dialogue** (Path String)
+    * The path to the folder containing the game's voice lines, with the Game folder acting as the root. Must end with a backslash to note the end of the path, but does not need one at the beginning of the path.
 
 ## Commands
 
@@ -196,6 +201,7 @@ This file is unused, remaining as one of the many fragments of NOLF 2 developmen
 This file is unused, remaining as one of the many fragments of NOLF 2 development that never got removed before TRON 2.0 was released. It is not known at this time whether this functionality can be restored for other potential uses.
 
 ## Layout
+See the [[Layout]] page for information about the Layout file.
 
 ## LightCycles
 
@@ -212,6 +218,7 @@ This file is unused, remaining as one of the many fragments of NOLF 2 developmen
 ## Music
 
 ## NoMissions
+Despite being a file consisting of literally nothing, NoMissions is still used for the sole purpose of aiming TRON 2.0's Mission manager away from the Single Player missions when loading Multiplayer maps. Monolith even went so far as to call this the "Empty Missions" file, and they'd be correct. It's empty.
 
 ## Pings
 
@@ -220,10 +227,32 @@ This file is unused, remaining as one of the many fragments of NOLF 2 developmen
 ## PropTypes
 
 ## Ratings
+The Ratings file defines some of the core parameters with regard to the 5 Performance Ratings, as well as directly control the Transfer Rate's transfer times specifically.
+
+* **PointsPerLevel** (Integer)
+    * The amount of points that are awarded to the player whenever they reach a major version upgrade.
+* **InitialPoints** (Integer)
+    * The amount of points that are given to the player at the start of a campaign, or when loading into a custom map.
+    * Because this is a global setting, it is highly discouraged to change this, and instead use the `AddBuildPoints` command in DEdit to provide the player an initial version number greater than 0.
+* **MinValue** (Integer),
+* **MaxValue** (Integer)
+    * The minimum/maximum amount of points that can be allocated to each of the 5 Performance Ratings. This is a permanently shared setting that cannot be changed per rating.
+* **InitialValue** (Integer)
+    * The amount of points initially allocated to each of the 5 Performance Ratings at the start of a campaign, or when loading into a custom map.
+    * Because this is a global setting, it is highly discouraged to change this, and instead use the `AddBuildPoints` command in DEdit to provide the player an initial version number greater than 0.
+* **<ItemTransfer>** (Custom)
+    * The remaining fields all set transfer times (in seconds) for all of the game's item types. (Syntax definitions TBD)
+        * `AlphaSubTransfer`, `BetaSubTransfer`, `GoldSubTransfer`: For Alpha, Beta, and Gold Subroutines respectively.
+        * `ProceduralTransfer`: For the Disinfect, Defrag, and Port procedurals.
+        * `PsetTransfer`: For in-game Permissions.
+        * `EmailTransfer`: For Emails.
+        * `HelpFileTransfer`: For Help Files.
+        * `CustomTransfer`: For any other items not applicable to the above categories. Highly discouraged.
 
 ## RelationData
 
 ## SearchItems
+This file is unused, remaining as one of the many fragments of NOLF 2 development that never got removed before TRON 2.0 was released. It is not known at this time whether this functionality can be restored for other potential uses.
 
 ## ServerButes
 
@@ -232,6 +261,7 @@ This file is unused, remaining as one of the many fragments of NOLF 2 developmen
 ## ServerSND
 
 ## Skills
+It's entirely possible this entire file goes unused in TRON 2.0. The closest thing it has to a Skills system is the Performance Rating system, but the chances of it being influenced by any values on this file are slim to none.
 
 ## SoundButes
 
