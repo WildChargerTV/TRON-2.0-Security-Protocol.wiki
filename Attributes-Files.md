@@ -240,7 +240,7 @@ The Ratings file defines some of the core parameters with regard to the 5 Perfor
 * **InitialValue** (Integer)
     * The amount of points initially allocated to each of the 5 Performance Ratings at the start of a campaign, or when loading into a custom map.
     * Because this is a global setting, it is highly discouraged to change this, and instead use the `AddBuildPoints` command in DEdit to provide the player an initial version number greater than 0.
-* **<ItemTransfer>** (Custom)
+* **\<ItemTransfer\>** (Custom)
     * The remaining fields all set transfer times (in seconds) for all of the game's item types. (Syntax definitions TBD)
         * `AlphaSubTransfer`, `BetaSubTransfer`, `GoldSubTransfer`: For Alpha, Beta, and Gold Subroutines respectively.
         * `ProceduralTransfer`: For the Disinfect, Defrag, and Port procedurals.
