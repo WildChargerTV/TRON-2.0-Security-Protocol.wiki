@@ -8,10 +8,9 @@ Because some classes in DEdit have static, unchangeable references to an Activat
 
 * **Name** (String)
     * The user-friendly name of the ActivateType. This is what will show up in DEdit.
-* **StateON** (Integer)
-    * The string ID from CRES.DLL of the text to display when the object is in its ON state.  Use -1 for no text.
+* **StateON** (Integer),
 * **StateOFF** (Integer)
-    * The string ID from CRES.DLL of the text to display when the object is in its OFF state.  Use -1 for no text.
+    * The string ID from CRES.DLL of the text to display when the object is in its ON and OFF states.  Use -1 for no text.
 
 ## AIButes
 See the [[AIButes]] page for information about this file.
@@ -227,7 +226,8 @@ Despite being a file consisting of literally nothing, NoMissions is still used f
 ## PropTypes
 
 ## Ratings
-The Ratings file defines some of the core parameters with regard to the 5 Performance Ratings, as well as directly control the Transfer Rate's transfer times specifically.
+The Ratings file defines some of the core parameters with regard to the five Performance Ratings. It also manages the Transfer Rate rating's transfer times specifically.  
+TRON 2.0 Performance Ratings are fairly straightforward. The player collects Build Points throughout the campaign, which contributes to increasing their major version number. Once the player has received a major version upgrade, they are given a number of Build Points to allocate to these five ratings. As a rating improves, so too does the respective stat being upgraded. Once a rating has received a maximum point investment, it will enter Surge status, in which the mechanic receives a significant boost as a reward for reaching that point. All point allocation is irreversible once the Subroutines menu is closed, but unallocated points are saved indefinitely for future allocation at any time.
 
 * **PointsPerLevel** (Integer)
     * The amount of points that are awarded to the player whenever they reach a major version upgrade.
@@ -236,12 +236,17 @@ The Ratings file defines some of the core parameters with regard to the 5 Perfor
     * Because this is a global setting, it is highly discouraged to change this, and instead use the `AddBuildPoints` command in DEdit to provide the player an initial version number greater than 0.
 * **MinValue** (Integer),
 * **MaxValue** (Integer)
-    * The minimum/maximum amount of points that can be allocated to each of the 5 Performance Ratings. This is a permanently shared setting that cannot be changed per rating.
+    * The minimum/maximum amount of points that can be allocated to each of the five Performance Ratings. This is a permanently shared setting that cannot be changed per rating.
 * **InitialValue** (Integer)
-    * The amount of points initially allocated to each of the 5 Performance Ratings at the start of a campaign, or when loading into a custom map.
+    * The amount of points initially allocated to each of the five Performance Ratings at the start of a campaign, or when loading into a custom map.
     * Because this is a global setting, it is highly discouraged to change this, and instead use the `AddBuildPoints` command in DEdit to provide the player an initial version number greater than 0.
-* **\<ItemTransfer\>** (Custom)
-    * The remaining fields all set transfer times (in seconds) for all of the game's item types. (Syntax definitions TBD)
+* **\<ItemTransfer\>** (Custom Vector)
+    * The remaining fields all set transfer times (in seconds) for all of the game's item types, including transfers from Archive Bins and Core Dumps.
+    * The field's accepted data value is in the syntax of a Vector. All values are times in seconds. 
+        * The first value defines the transfer time when the Transfer Rate rating is at the MinValue.
+        * The second value is intended to define the transfer time when the Transfer Rate rating is at the MaxValue. However, this value is not ever truly reached, because a rating at MaxValue goes directly to Surge status, and therefore uses the third value instead.
+        * The third value defines the transfer time when the Transfer Rate rating has reached Surge status.
+    * The different types of transfers are described as follows:
         * `AlphaSubTransfer`, `BetaSubTransfer`, `GoldSubTransfer`: For Alpha, Beta, and Gold Subroutines respectively.
         * `ProceduralTransfer`: For the Disinfect, Defrag, and Port Procedurals. Fully functional, although no Procedurals are obtained in this way in the game.
         * `PrimitiveTransfer`: PrimitiveTransfer: For the "5" Primitive weapons. The "Hands" "weapon" counts under this category, but getting it in this way doesn't actually have any visible effects. The other four work as intended.
@@ -273,9 +278,10 @@ This file is unused, remaining as one of the many fragments of NOLF 2 developmen
 ## Surface
 
 ## TriggerTypes
-TriggerTypes are responsible for associating specific map triggers - ones that the player should be made aware of - with textures that will appear onscreen to inform the player that they are nearby one of these triggers.  
-This file allows for the selection of TriggerTypes in DEdit, but only appears in the basic Trigger class. The game will then use this file to associate the TriggerType with the icon texture that it's supposed to display, and show it when appropriate.  
-There are only two TriggerTypes defined here, and TRON 2.0 does not use either of them directly. TransAM is unused, and Exit Trigger is not used in the context of default Trigger classes; rather, TRON 2.0 opts to use a dedicated ExitTrigger class instead, which might still use it, but doesn't allow it to be changed.
+TriggerTypes are responsible for associating specific map triggers - ones that the player should be made aware of - with icon textures that will appear on the HUD to inform the player that they are nearby one of these triggers.  
+This file allows for the selection of TriggerTypes in DEdit, but only appears in the basic Trigger class. The game will then use this file to associate the TriggerType with the icon texture that it's supposed to display, and show it when the trigger's `HUDLookAtDist` and/or `HUDAlwaysOnDist` parameters have been satisfied.
+There are only two TriggerTypes defined here, and TRON 2.0 only uses the second one for exit triggers. TransAM is unused, assumedly a leftover fragment of NOLF 2.  
+Adding a new TriggerType is safe and has no effect on the game. It's recommended to use a 64x64 texture to display on the screen. The texture's exact positioning on the screen is unfortunately locked and cannot be manipulated.
 
 * **Name** (String)
     * The user-friendly name of the TriggerType. This is what will show up in DEdit.
