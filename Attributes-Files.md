@@ -122,7 +122,7 @@ SmartObjects are templates that announce an AI Node's purpose to an AI, and desc
         * `11`: Female Programs
 
 ## Animations
-See the Animations page for information about the Animations files.
+See the [[Animations]] page for information about the Animations files.
 
 ## Attachments
 Attachments are basically anything that needs to be placed, either on or around, a character model, that acts as its own object whilst moving with the model itself. Hats, glasses, armor, etc. all fall under this definition. Attachables can be selected for a character in DEdit.
@@ -261,7 +261,7 @@ This file is unused, remaining as one of the many fragments of NOLF 2 developmen
 ## ServerSND
 
 ## Skills
-It's entirely possible this entire file goes unused in TRON 2.0. The closest thing it has to a Skills system is the Performance Rating system, but the chances of it being influenced by any values on this file are slim to none.
+This file is unused, remaining as one of the many fragments of NOLF 2 development that never got removed before TRON 2.0 was released. It was replaced by the Performance Rating system, which means its functionality cannot be restored. See the [[Ratings|Attributes Files#Ratings]] file for more information.
 
 ## SoundButes
 
