@@ -121,7 +121,7 @@ SmartObjects are templates that announce an AI Node's purpose to an AI, and desc
         * `11`: Female Programs
 
 ## Animations
-See the [[Animations]] page for information about the Animations files.
+See the [[Animations|Attributes Files: Animations]] page for information about the Animations files.
 
 ## Attachments
 Attachments are basically anything that needs to be placed, either on or around, a character model, that acts as its own object whilst moving with the model itself. Hats, glasses, armor, etc. all fall under this definition. Attachables can be selected for a character in DEdit.
