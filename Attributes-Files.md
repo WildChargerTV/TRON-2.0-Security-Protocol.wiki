@@ -13,7 +13,7 @@ Because some classes in DEdit have static, unchangeable references to an Activat
     * The string ID from CRES.DLL of the text to display when the object is in its ON and OFF states.  Use -1 for no text.
 
 ## AIButes
-See the [[AIButes]] page for information about this file.
+See the [[AIButes|Attributes Files: AIButes]] page for information about this file.
 
 ## AIGoals
 AIGoals are responsible for determining goal sets for AI routines. This is the file that tells the AI what to do, but not how to do it.  
