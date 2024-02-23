@@ -200,7 +200,7 @@ This file is unused, remaining as one of the many fragments of NOLF 2 developmen
 This file is unused, remaining as one of the many fragments of NOLF 2 development that never got removed before TRON 2.0 was released. It is not known at this time whether this functionality can be restored for other potential uses.
 
 ## Layout
-See the [[Layout]] page for information about the Layout file.
+See the [[Layout|Attributes Files: Layout]] page for information about the Layout file.
 
 ## LightCycles
 
