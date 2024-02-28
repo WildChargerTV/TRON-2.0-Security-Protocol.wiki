@@ -2,6 +2,8 @@
 The Attributes files are plaintext files that the game reads from to manage multiple critical elements, including weapons, menus, and AI behaviors. This serves as the primary method to tweak or modify these game elements. These files appear to take the structure of .ini files, but must remain .txt files in order for the game to properly detect them.  
 This page will list all of the available files and what their purpose is in TRON 2.0 specifically. Definitions for the fields used in the files will also be provided - unused fields will not appear here, but will still be listed in their respective files. Larger files, such as Layout, will have pages of their own.
 
+**This page is still in development,** and certain definitions may be missing or unrefined. Check back every so often for updates.
+
 ## ActivateTypes
 ActivateTypes are options for a property in DEdit that correspond to either linear or binary actions in TRON 2.0. The property is associated with objects that the player can directly interact with in the game, such as doors, switches, or binary bits.  
 Because some classes in DEdit have static, unchangeable references to an ActivateType, it is not recommended to modify or remove any of the existing entries, and instead add your own to the end of the list. All ActivateTypes must contain the three properties defined below, and will malfunction otherwise.
@@ -179,6 +181,17 @@ All voice lines in the game must have their name set only to their associated ID
     * The path to the folder containing the game's voice lines, with the Game folder acting as the root. Must end with a backslash to note the end of the path, but does not need one at the beginning of the path.
 
 ## Commands
+The Commands file is meant to store commands that run immediately when the player starts a campaign or a specific map. Primarily, this is used solely for variable declaration, because in order to use a variable in a command in DEdit, that variable needs to be declared in this file first. A level can have up to 255 variables max. The file is split into two sections: one for global commands, and one for level-specific commands.  
+
+**Global commands** are executed once when the player starts a new game and enters the first level of the first mission. Because of the inherent complexity of a global scope, the only commands accepted in this section are variable declarations. However, said variables will be accessible in any level, and their value will get saved across all levels.  
+**Level commands** are executed once every time the player enters a specific map. Unlike globals, any command is valid to use here; however, that command will not carry over to any other level. Additionally, level commands accept a "name" argument before its command list, though it is not specified what this does.
+
+* **Name** (String)
+    * The name of a level. This argument can only be declared with level-specific command sets.
+    * It is not clear at this time what the game uses this for.
+* **Cmd#** (String)
+    * The command to be processed. Each command must be on its own line; however, it is safe to declare as many of these as needed.
+    * See [TBD] for a reference list of valid commands.
 
 ## DamageFX
 
@@ -220,6 +233,36 @@ See the [[Layout|Attributes Files: Layout]] page for information about the Layou
 Despite being a file consisting of literally nothing, NoMissions is still used for the sole purpose of aiming TRON 2.0's Mission manager away from the Single Player missions when loading Multiplayer maps. Monolith even went so far as to call this the "Empty Missions" file, and they'd be correct. It's empty.
 
 ## Pings
+The Pings file sets up all of the necessary elements to display the HUD element reminding the player of various progression-related events, such as a character calling them over an I/O Node, or an info mark telling the player they have received a new objective, subroutine, help file, or version number upgrade.  
+This file has two sections: Pings and Characters.
+
+### Pings
+This is the section that defines individual pings and assigns them to characters. Generally speaking, the game will just reference the same ping whenever its invocation is needed. With the exception of Mercury, no two I/O Node callers overlap one another, and other ping types use a different, likely hard-coded set of rules.
+
+* **Name** (String)
+    * The name of the Ping. It's usually recommended to set this to be the same as the Character field.
+* **Character** (String)
+    * The Character name (defined in the Characters section) that the Ping will be assigned to.
+* **Trigger** (String)
+    * (Optional) The trigger command to send if the player chooses to respond to the Ping.
+    * Note that in most cases this goes unused, and is highly discouraged.
+* **Cancel** (String)
+    * (Optional) The name of the Ping to remove when this Ping is activated. Only used in cases where one Ping replaces another.
+    * Note that in most cases this goes unused, and is highly discouraged.
+
+### Characters
+This is the section that defines all of the specific characters that can appear in a Ping. This serves as a general term to differentiate Pings; which means things like the "new objective" and "new help file" icons count as Characters despite being simple indicators.
+
+* **Name** (String)
+    * The name of the Character. This is what the Pings reference.
+* **NameID** (Integer)
+    * The ID of a string in CRES.DLL to use for the Character's name ingame.
+* **Portrait** (Path String)
+    * The texture used for the Character's portrait. This overrides a Ping's default portrait.
+* **IsCharacter** (Boolean Integer)
+    * Determines whether or not a '<x> has pinged you!' message will appear onscreen when a Ping with this Character is activated.
+        * `0`: The message will not appear when the Ping is activated.
+        * `1`: The message will appear when the Ping is activated.
 
 ## PopUpItems
 
@@ -263,6 +306,7 @@ This file is unused, remaining as one of the many fragments of NOLF 2 developmen
 ## ServerButes
 
 ## ServerOptions
+This file is unused, remaining as one of the many fragments of NOLF 2 development that never got removed before TRON 2.0 was released. The intent of this file appeared to be managing necessary settings for hosting multiplayer games; however, TRON 2.0 opts to use a completely different method to modify said settings, rendering this file useless.
 
 ## ServerSND
 
