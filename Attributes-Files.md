@@ -196,6 +196,23 @@ The Commands file is meant to store commands that run immediately when the playe
 ## DamageFX
 
 ## DamageTypes
+This file manages attributes for all of the game's various Damage Types. A majority of these are unused from NOLF 2, with most of TRON 2.0's Damage Types being named after the weapon that deals them.
+
+* **JarCamera** (Boolean Integer)
+    * Determines whether the Damage Type causes the camera to be "jarred". Monolith doesn't define what this means, and neither does Google, so further testing is needed to know what this is.
+        * `0`: The camera will not be jarred.
+        * `1`: The camera will be jarred.
+* **Gadget** (Boolean Integer)
+    * Determines whether the Damage Type is a gadget.
+    * Unused, strictly a NOLF thing. Testing needed to figure out if the game will crash without this field.
+        * `0`: The Damage Type is not a gadget.
+        * `1`: The Damage Type is a gadget.
+* **Accuracy** (Boolean Integer)
+    * Determines whether the Damage Type will "count towards player accuracy". Once again, testing is needed to understand what that actually means.
+        * `0`: The Damage Type will not count.
+        * `1`: The Damage Type will count.
+* **SlowMovement** (Float)
+    * The amount of time, in seconds, that this Damage Type will cause the player to temporarily walk slower. Monolith says it's unrelated to the ForceWalk value, whatever that is. Set to 0.0 for no slowdown time.
 
 ## Debris
 
@@ -304,6 +321,8 @@ TRON 2.0 Performance Ratings are fairly straightforward. The player collects Bui
 This file is unused, remaining as one of the many fragments of NOLF 2 development that never got removed before TRON 2.0 was released. It is not known at this time whether this functionality can be restored for other potential uses.
 
 ## ServerButes
+This file is responsible for managing attributes for server-based entities; however, almost none of it is used, as it is still mostly based on NOLF 2's multiplayer infrastructure.  
+Documentation of this file is currently on hold, awaiting further multiplayer testing.
 
 ## ServerOptions
 This file is unused, remaining as one of the many fragments of NOLF 2 development that never got removed before TRON 2.0 was released. The intent of this file appeared to be managing necessary settings for hosting multiplayer games; however, TRON 2.0 opts to use a completely different method to modify said settings, rendering this file useless.
