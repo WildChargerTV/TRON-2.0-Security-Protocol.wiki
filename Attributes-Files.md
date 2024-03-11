@@ -5,6 +5,7 @@ This page will list all of the available files and what their purpose is in TRON
 **This page is still in development,** and certain definitions may be missing or unrefined. Check back every so often for updates.
 
 ## ActivateTypes
+The ActivateTypes file manages attributes for all of the game's various Activation Types.  
 ActivateTypes are options for a property in DEdit that correspond to either linear or binary actions in TRON 2.0. The property is associated with objects that the player can directly interact with in the game, such as doors, switches, or binary bits.  
 Because some classes in DEdit have static, unchangeable references to an ActivateType, it is not recommended to modify or remove any of the existing entries, and instead add your own to the end of the list. All ActivateTypes must contain the three properties defined below, and will malfunction otherwise.
 
@@ -18,7 +19,7 @@ Because some classes in DEdit have static, unchangeable references to an Activat
 See the [[AIButes|Attributes Files: AIButes]] page for information about this file.
 
 ## AIGoals
-AIGoals are responsible for determining goal sets for AI routines. This is the file that tells the AI what to do, but not how to do it.  
+The AIGoals file acts as the general control file for AI objectives ingame. AIGoals themselves are responsible for determining goal sets for AI routines. Put simply, this is the file that tells the AI what to do, but not how to do it.
 When adding a new NPC to a world in DEdit, its GoalSet property will refer directly to this file.  
 This file has three sections: Goal Sets, Goals, and Smart Objects.
 
@@ -126,6 +127,7 @@ SmartObjects are templates that announce an AI Node's purpose to an AI, and desc
 See the [[Animations|Attributes Files: Animations]] page for information about the Animations files.
 
 ## Attachments
+The Attachments file acts as the control file for all of the game's different NPC attachables.  
 Attachments are basically anything that needs to be placed, either on or around, a character model, that acts as its own object whilst moving with the model itself. Hats, glasses, armor, etc. all fall under this definition. Attachables can be selected for a character in DEdit.
 
 * **Name** (String)
@@ -174,7 +176,7 @@ It is not yet known whether the Thorne data here corresponds to the Thorne bossf
 ## ClientButes
 
 ## ClientSND
-The Client Sound file does one thing and one thing only: specify the path to the folder containing the game's voice lines in Single Player.  
+The ClientSND file (short for Client Sound) does one thing and one thing only: specify the path to the folder containing the game's voice lines in Single Player.  
 All voice lines in the game must have their name set only to their associated ID, as well as a .LIP file that translates the voice line into lip syncing animation instructions. When the game calls the ID of a string in CRES.DLL to use for subtitles, it will also call the voice line and .LIP file of the same ID in this directory.
 
 * **Dialogue** (Path String)
@@ -196,7 +198,7 @@ The Commands file is meant to store commands that run immediately when the playe
 ## DamageFX
 
 ## DamageTypes
-This file manages attributes for all of the game's various Damage Types. A majority of these are unused from NOLF 2, with most of TRON 2.0's Damage Types being named after the weapon that deals them.
+The DamageTypes file manages attributes for all of the game's various Damage Types. A majority of these are unused from NOLF 2, with most of TRON 2.0's Damage Types being named after the weapon that deals them.
 
 * **JarCamera** (Boolean Integer)
     * Determines whether the Damage Type causes the camera to be "jarred". Monolith doesn't define what this means, and neither does Google, so further testing is needed to know what this is.
@@ -245,7 +247,7 @@ See the [[Layout|Attributes Files: Layout]] page for information about the Layou
 ## MPDM_Weapons
 
 ## Music
-This file is responsible for "importing" the music control files into the game itself, and allow it to set up its dynamic music system.
+The Music file is responsible for "importing" the music control files into the game itself, and allow it to set up its dynamic music system.
 
 In TRON 2.0, the music system is not a simple linear track; rather, it is a system that uses track segments, which is exactly what the name implies: it accepts tracks, splits them into segments, and then uses an internal system to play all of the segments in a sequence that is set by a dedicated control file. Other attributes, such as the timings the game will use to properly overlap the segments, are stored in that specific segment's companion file, which uses the .SGT format.  
 The only way to properly add your own music into the game is to use Microsoft DirectMusic Producer, which is responsible for making the .SGT files that the control file can read from. A tutorial on how to do so may appear at a later date, but no guarantees.  
@@ -360,7 +362,7 @@ TRON 2.0 Performance Ratings are fairly straightforward. The player collects Bui
 This file is unused, remaining as one of the many fragments of NOLF 2 development that never got removed before TRON 2.0 was released. It is not known at this time whether this functionality can be restored for other potential uses.
 
 ## ServerButes
-This file is responsible for managing attributes for server-based entities; however, almost none of it is used, as it is still mostly based on NOLF 2's multiplayer infrastructure.  
+The ServerButes file is responsible for managing attributes for server-based entities; however, almost none of it is used, as it is still mostly based on NOLF 2's multiplayer infrastructure.  
 Documentation of this file is currently on hold, awaiting further multiplayer testing.
 
 ## ServerOptions
@@ -380,6 +382,7 @@ This file is unused, remaining as one of the many fragments of NOLF 2 developmen
 ## Surface
 
 ## TriggerTypes
+The TriggerTypes file manages attributes for all of the game's various Trigger Types.  
 TriggerTypes are responsible for associating specific map triggers - ones that the player should be made aware of - with icon textures that will appear on the HUD to inform the player that they are nearby one of these triggers.  
 This file allows for the selection of TriggerTypes in DEdit, but only appears in the basic Trigger class. The game will then use this file to associate the TriggerType with the icon texture that it's supposed to display, and show it when the trigger's `HUDLookAtDist` and/or `HUDAlwaysOnDist` parameters have been satisfied.
 There are only two TriggerTypes defined here, and TRON 2.0 only uses the second one for exit triggers. TransAM is unused, assumedly a leftover fragment of NOLF 2.  
