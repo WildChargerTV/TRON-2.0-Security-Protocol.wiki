@@ -245,6 +245,19 @@ See the [[Layout|Attributes Files: Layout]] page for information about the Layou
 ## MPDM_Weapons
 
 ## Music
+This file is responsible for "importing" the music control files into the game itself, and allow it to set up its dynamic music system.  
+There are two elements of the dynamic music that are controllable: moods and events. These concepts are represented in the music's intensities and motifs respectively.
+
+At any given time, only a single mood will be playing. Any number of events/motifs can play on top of this mood. There are four moods in total:
+1. None - Silence. In TRON 2.0, this isn't supposed to occur naturally, however does still happen every so often. The "music" that plays in this mood is just set up to reference no sound files at all.
+2. Routine - Ambient music. This should be the default state of music in TRON 2.0. If the mood is set to None, it can easily return to this state, or a higher one, whenever there is any AI activity near the player.
+3. Investigative - Moderate intensity music. This plays when a hostile AI has become aware of the player's presence, but is not yet engaged in combat.
+4. Aggressive - Combat music. This will pretty much always be playing when an AI is engaged in combat, regardless of whether it is with the player, or with other AI.
+
+The game determines the current mood by constantly checking these four states top-down (from Aggressive to None) and seeing if each specific mood is being stimulated by an AI that is within the player's visibility. If it can't find any AI, then it will default to None as the mood. If multiple intensities are assigned to a single mood, the game will pick one at random when transitioning to it.  
+This logic is not set in stone, however. The MinMusicMood DEdit property can change the default minimum music mood. The two most notable examples of this are the Transport Station (Vaporware) and the Main Power Pipeline (Antiquated). A command can also easily force the music intensity to change to a different mood at any time.
+
+Events, as stated before, are additional music cues that can play
 
 ## NoMissions
 Despite being a file consisting of literally nothing, NoMissions is still used for the sole purpose of aiming TRON 2.0's Mission manager away from the Single Player missions when loading Multiplayer maps. Monolith even went so far as to call this the "Empty Missions" file, and they'd be correct. It's empty.
