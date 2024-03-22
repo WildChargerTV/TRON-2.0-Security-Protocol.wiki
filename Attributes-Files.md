@@ -357,6 +357,61 @@ TRON 2.0 Performance Ratings are fairly straightforward. The player collects Bui
         * `CustomTransfer`: CustomTransfer: For an arbitrary "item", or an item that does not apply to any of the above categories, like a Video Archive. Transferring a Custom item simply executes a custom command, or does nothing if no command was given.
 
 ## RelationData
+The RelationData file mainly serves to set up AI "factions", which should be applied to all AI in the game. This allows NPCs to know how to react when encountering both the player and each other. This process includes creating specific AI categories, which are then assigned a single set of relations. It's possible to dynamically modify these relations by assigning them to a Collective, though this is not used in TRON 2.0.  
+This file has four sections: RelationalObjects, Collectives, RelationSets, and RelationData.
+
+### RelationalObjects (aka "Alignments")
+RelationalObjects are responsible for the first step of the process, which is to create AI categories. Every NPC in TRON 2.0 that isn't part of a cutscene or doing a scripted action will be required to have an assignment to one of these categories in order to properly exhibit traditional behaviors. Without one, the AI has no way of receiving a Relation configuration, and will subsequently react to absolutely nothing.  
+The primary way to assign these to an AI will be by setting its Alignment attribute in [[AIButes|Attributes Files#AIButes]] to one of these RelationalObjects. That assigns a default relation data set to the AI, which can then be overridden as needed by setting the Alignment attribute in the AttributeOverrides menu in DEdit.  
+It's important to clarify the use of the word "Alignment" in this section, because literally every other part of the dev tools (that we can see) refers to these as Alignments and not RelationalObjects. Actual alignments are set in the RelationData section.
+
+* **Name** (String)
+    * The name of the RelationalObject. This is the key that all of the other tools will use to interface with this file.
+* **RelationSet** (String)
+    * The name of the RelationSet to assign to this RelationObject. Only one RelationSet can be assigned. Use an empty string (`""`) if no RelationSet is to be used.
+* **RelationData** (String)
+    * The name of the RelationData to assign to this RelationObject. Only one RelationData can be assigned. Use an empty string (`""`) if there is no RelationData to be used.
+* **Collective** (String)
+    * (Optional) The name of the Collective to assign to this RelationObject. Only one Collective can be assigned. Use an empty string ("") if there is no Collective to be used.
+    * Although it appears as if Collectives were experimented with during development, they are effectively unused in the final Retail release, although potentially still functional.
+
+### Collectives
+Collectives are meant for 'Collective-minded' NPCs, who all think alike in some way. By nature, this means that they should be used ONLY in situations where they are obviously meant to exist. All Collectives are assigned to a RelationSet which it will dynamically change over time.  
+NPCs' RelationSets will subscribe to Collectives as sources of information. Information which is not in the Collective may still be different for these NPCs. Whenever information matching that listed in the Collective is uncovered, the Collective learns that information, and it remains until the Collective releases it.  
+Collectives are unused in TRON 2.0, as all NPCs in the game are intended to have static alignments. Use at your own risk.
+
+* **Name** (String)
+    * The name of the Collective.
+* **RelationSet** (String)
+    * The name of the RelationSet to assign to the Collective. This is where the Collective will store the information it learns.
+
+### RelationSets
+RelationSets are where all the pieces actually come together. All of the values deciding whether an NPC likes, dislikes, or tolerates other NPCs (or the player) are controlled here.  
+If a RelationSet is assigned to a Collective, it should contain only a Name and RelationTimeout. From there, the Collective will store all Relations it accumulates into that RelationSet over time. It is not currently known how this data is saved.
+
+* **Name** (String)
+    * The name of the RelationSet.
+* **RelationTimeout** (Float)
+    * The amount of time, in seconds, that the RelationSet will remember a dynamic relation change following the last stimulus that triggered it.
+* **Relation#** (String)
+    * A string composed of three arguments that determine how the Alignments will react to each other. It is recommended to have a Relation for all active Alignments on every RelationSet in order to ensure expected behavior, though this is not required.
+    * All strings are case-sensitive, and must be composed in this exact format: `"Alignment [Relationship] [AlignmentName]"`
+        * For example: `"Alignment HATE ResourceHog"`
+    * Valid `Relationship`s: `LIKE`, `TOLERATE`, `HATE`, `UNDETERMINED`
+    * Valid `AlignmentName`s: `Security`, `Player`, `ByStander`, `Corruption`, `PlayerAlly`, `Seeker`, `FconMonster`, `ResourceHog`, `AbsoluteGood`, `AbsoluteBad`, `Neutral`
+        * Modify this list with any Alignments that are added or removed. Alignments are declared in the RelationData section of this file.
+
+### RelationData
+RelationData acts as a self-identification for a RelationalObject, which sets its Class and Alignment. It is not currently known what the relevance of the Class assignment is.
+
+* **Name** (String)
+    * The name of the RelationData.
+* **Data#** (String)
+    * A string composed of two arguments that allow the RelationData to set its own Class and Alignment. This field accepts a maximum of two entries.
+    * All strings are case-sensitive, and must be composed in this exact format: `"[TraitName] [ObjectID]"`
+        * For example: `"Class Player"`
+    * Valid `TraitName`s: `Class`, `Alignment`
+    * Valid `ObjectID`s: Any string with no spaces.
 
 ## SearchItems
 This file is unused, remaining as one of the many fragments of NOLF 2 development that never got removed before TRON 2.0 was released. It is not known at this time whether this functionality can be restored for other potential uses.
