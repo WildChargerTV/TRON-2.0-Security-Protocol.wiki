@@ -1,1 +1,249 @@
-Coming soon!
+# Layout
+The Layout file, as the name implies, specifies attributes used for the game's menus, HUD, fonts, and other custom elements. These attributes include, but are not limited to, screen position, text/element color, and element scale.
+
+## Important Notices & Disclaimers
+
+### Compatibility with the Killer App Mod
+This is one of the few files that has been extensively modified by the Killer App Mod, as part of its ability to provide the game with widescreen resolution support. As such, it is important to note that there are three distinct versions of this file that cover the three major PC display aspect ratios: 4:3, 16:9, and 16:10. 
+
+The downside to this arrangement is that only one of these versions is ever installed at any one time. TRON 2.0 itself is unable to adjust this file on-the-fly to adapt to a change in resolution, and the Killer App Mod (in its current state) does not have the ability to do this in the game's place. As it stands now, the installer for the Killer App Mod will ask for your desired aspect ratio, and then install the Layout file associated with it once.
+
+Until this issue can be addressed in an alternative manner, the GitHub repository for TRON 2.0: Security Protocol will contain all three versions of the Layout file, differentiated by having their respective aspect ratios appended to the end of their filenames (e.g. "LAYOUT-16X9.TXT").
+
+All values in this file directly managed by the Killer App Mod will have `(KAMod)` added to their title. Every value that receives this indicator should be modified with caution, as to avoid any potential issues with compatibility.
+
+All values in this file directly modified further by TRON 2.0: Security Protocol have received the same treatment, with an `(SP)` added to their title in the same place. However, this marker will not be shown on this wiki page.
+
+### File Structure Changes
+Although only the fourth largest file of the Attributes folder, the Layout file is easily the most complex by far. All of TRON 2.0's 2D-rendered onscreen elements, with VERY few exceptions, are covered here. 
+
+However, Monolith did not treat this file's sheer complexity with very much respect; the structuring of this file, as it appears in the Retail release, is a mess that is only vaguely tied together by category names. Unused values are strewn all over the place, and very few of them were ever labelled as such. To have documented the file in this state would have been way too confusing for everyone. It is to this degree that the file has been restructured, in order to allow for more cohesion in the documentation. This has been proven to not have any negative effect on TRON 2.0 itself; as long as the elements themselves remain in the correct places, the game does not read them in any particular order.
+
+Additionally, all values that have been confirmed to be unused by TRON 2.0 have been isolated, and will not appear on this wiki page. Within the file itself, these removals can be found on a per-section basis, under the `[SAFELY DEPRECATED VALUES]` sub-header.
+
+**All of these modifications are subject to further changes as needed.**
+
+## Basic Screen Layout
+The `BasicLayout` definition specifies positions, sizes, and various other attributes for common screen components. Although it doesn't technically set "default values", none of these values are ever overridden when a screen uses them.
+* **HelpRect** (Rectangle) (KAMod)
+    * The upper-left origin position of the screen's title string.
+* **HelpFont** (Integer),
+* **HelpSize** (Integer) (KAMod)
+    * The font ID and text height of the screen's "tooltip" text.
+    * Only HelpSize is managed by the Killer App Mod.
+* **BackPos** (2D Point) (KAMod)
+    * The upper-left origin position of the Quit button in the main menu.
+* **BackFont** (Integer),
+* **BackSize** (Integer)
+    * The font ID and text height of the back button text. Also applies to the OK button in the Options screens.
+* **SliderTex** (Path String)
+    * The texture used for sliders on a screen (e.g. the mouse sensitivity option). Notably does NOT apply to all arrow buttons that aren't attached to a slider.
+* **ArrowBackTex** (Path String),
+* **ArrowBackTexH** (Path String)
+    * The texture used for the back button, when not highlighted and highlighted respectively.
+* **ArrowBackPos** (2D Point) (KAMod)
+    * The upper-left origin position of the back button. Also applies to the OK button in the Options screens.
+* **BossRect** (Rectangle)
+    * The space allocated to display the boss health bar.
+
+## Screen Layout
+The Screen Layout definitions specify positions, sizes, and various other attributes of screen components. The `GenericScreen` section below defines default values which will be used by all of the screen efinitions made after it, unless overridden.  
+
+Individual screens also have custom values specified in their section that are used _in addition_ to the GenericScreen definitions. These custom values will have their definitions given as they appear inside their respective subcategories.  
+
+Screens which include tabs, such as the Single Player Light Cycle Menu, will consist of one subcategory for the parent screen, and then one additional subcategory per tab (properly labeled as such).
+
+### Defaults (`GenericScreen`)
+* **TitlePos** (2D Point) (KAMod)
+    * The upper-left origin position of the screen's title string.
+* **TitleFont** (Integer),
+* **TitleSize** (Integer)
+    * The default font ID and text height of the screen's title string.
+* **PageRect** (Rectangle) (KAMod)
+    * The space allocated to act as a general container for the main contents of the screen. It doesn't seem to restrict a lot of the elements directly, but it's impossible to know for certain.
+* **FontFace** (Integer),
+* **FontSize** (Integer)
+    * The default font ID and text height of all screen text.
+* **ItemSpace** (Integer)
+    * The default line spacing between each specific screen item.
+* **MusicIntensity** (Integer)
+    * Specifies what the music intensity should be for the current screen.
+    * In TRON 2.0, there is only one "intensity" for the menu music. Intensity 1 is silence. Intensity 2 is the menu music. Keeping this set to 2 is advised.
+* **SelectedColor** (Vector),
+* **NonSelectedColor** (Vector),
+* **DisabledColor** (Vector)
+    * The default colors used for screen button text, when selected/highlighted, not selected/highlighted, and unable to be selected/highlighted, in that order.
+* **ListFontSize** (Integer)
+    * The default text height used for menu options displayed in an additional pop-up box, if the screen has one.
+
+***
+
+### Main Menu (`ScreenMain`)
+* **VersionPos** (2D Point) (KAMod)
+    * The upper-middle origin position of the text showing the game's current version number and custom branch name.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
+***
+
+### Single Player Menu (`ScreenSingle`)
+* **DiffRect** (Rectangle) (KAMod)
+    * The space allocated to display the difficulty selector pop-up box (appears when New Game is selected).
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
+### Load Game Menu (`ScreenLoad`)
+Applies to both the [Single Player -> Load Game] screen as well as the Load Game screen that appears following a Game Over.  
+* **SmallFontSize** (Integer)
+    * The text height of the text listing all available save games.
+* **Indent** (Integer)
+    * Determines the indent of the bounding box listing saves from the left side of PageRect.
+* **NameWidth** (Integer),
+* **TimeWidth** (Integer)
+    * The total widths of the columns listing save file names and creation dates respectively.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
+***
+
+### Single Player → Light Cycles Menu (`ScreenBaseLightCycle`)
+* **TabRect** (Rectangle) (KAMod)
+    * The space allocated to display the tabs utilized by this screen. The space is divided evenly amongst each of the tabs.
+* **BodyRect** (Rectangle)
+    * The default space allocated to display the main body box for the tabs utilized by this screen.
+    * Unused by proxy - each tab has a TabBodyRect value that will override this value.
+* **ColumnWidth** (Integer)
+    * Sets the width of the first column in the "Custom Settings" tab. Notably does not affect the text in that column; seems to only be here to force the column holding the controls away from the text.
+* **CommandPos** (2D Point) (KAMod)
+    * The upper-left origin position of the commands to Create New, Rename, and Delete new custom configuration presets. Displayed beneath AvailRect.
+* **AvailRect** (Rectangle) (KAMod)
+    * The space allocated to display the box listing player-defined custom configuration presets. Appears in the middle-right area of the screen when the "Custom Play" and "Custom Settings" tabs are being displayed.
+* **ConfigTitlePos** (2D Point) (KAMod)
+    * The upper-left origin position of the "Custom Configuration" text displayed above AvailRect.
+* **NamePos** (2D Point) (KAMod)
+    * The upper-left origin position of the Player Name text.
+* **NameColumn** (Integer) (KAMod)
+    * The total width of the Player Name string. Includes text wrapping.
+* **NameWidth** (Integer)
+    * The width of the current Player Name and Light Cycle model. Does not include text wrapping.
+    * This _excludes_ the "Player Name:" and "Current Light Cycle:" labels, and only applies to the values directly following them.
+* **CycleNamePos** (2D Point) (KAMod)
+    * The total width of the Current Light Cycle string. Includes text wrapping.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
+### Single Player → Light Cycles Menu → Circuit Play Tab (`ScreenLightCycleCircuit`)
+### Single Player → Light Cycles Menu → Light Cycles Tab (`ScreenLightCyclePlayerConfig`)
+### Single Player → Light Cycles Menu → Custom Play Tab (`ScreenLightCycleCustomMap`)
+### Single Player → Light Cycles Menu → Custom Settings Tab (`ScreenLightCycleCustomGame`)
+
+***
+
+### Light Cycle Victory Screen (`ScreenLightCycleVictory`)
+### Multiplayer Menu (`ScreenMulti`)
+### Multiplayer → Player Setup Menu (`ScreenPlayer`)
+
+***
+
+### Multiplayer → Join Internet/LAN Game Menu → Server List Tab (`ScreenJoinServerList`)
+Counts as both the base screen, as well as the screen for the first tab.
+### Multiplayer → Join Internet/LAN Game Menu → Server Info Tab (`ScreenServerInfo`)
+
+***
+
+### Multiplayer → Host Menu (`ScreenHost`)
+### Multiplayer → Host Menu → Connection Tab (`ScreenHostConnection`)
+### Multiplayer → Host Menu → Game Tab (`ScreenHostGame`)
+### Multiplayer → Host Menu → Maps Tab (`ScreenHostMaps`)
+
+***
+
+### Options Menu (`ScreenOptions`)
+### Options → Display Menu (`ScreenDisplay`)
+### Options → Sound Menu (`ScreenAudio`)
+### Options → Controls Menu (`ScreenControls`)
+### Options → Controls → Configure Controls Menu (`ScreenConfigure`)
+### Options → Controls → Mouse Menu (`ScreenMouse`)
+### Options → Controls → Keyboard Menu (`ScreenKeyboard`)
+### Options → Controls → Configure Joystick/Gamepad Menu (`ScreenJoystick`)
+### Options → Game Menu (`ScreenGame`)
+### Options → Performance Menu (`ScreenPerformance`)
+
+***
+
+### Profile Menu (`ScreenProfile`)
+
+***
+
+### Subroutines Menu (`ScreenSubroutines`): General
+Quite a bit of the Subroutines screen (accessed by pressing F1 ingame) has been modified by the Killer App Mod whilst making the game work in widescreen. Unless you really know what you're doing, it is not recommended to touch any of these values.  
+
+Due to the inherent complexity of the screen, it has been split up into multiple sections.
+### Subroutines Menu (`ScreenSubroutines`): Tooltips
+These values concern the tooltip that appears when moving the cursor over applicable text. It seems that the position of each tooltip is predefined and not modifiable. These values manage things that apply to all tooltips.
+### Subroutines Menu (`ScreenSubroutines`): Build Notes
+These values concern the build note count that appears at the lower-middle section of the screen.
+### Subroutines Menu (`ScreenSubroutines`): Arrows (KAMod)
+This is fairly self-explanatory, so instead of repeating the same thing ten times, this'll be simplified. These Rectangle values allocate the space used to display the arrows next to the five rows of skills: Health, Energy, Weapon Efficiency, Transfer Rate, and Processor. These arrows only appear when the player gets their version number upgraded, and disappear once all available build notes are spent. One line declares the left arrow, the next declares the right, and so on, and so forth.  
+_All of these are managed by the Killer App Mod._
+* ArrowLeftRect0 (Rectangle)
+* ArrowRightRect0 (Rectangle)
+* ArrowLeftRect1 (Rectangle)
+* ArrowRightRect1 (Rectangle)
+* ArrowLeftRect2 (Rectangle)
+* ArrowRightRect2 (Rectangle)
+* ArrowLeftRect3 (Rectangle)
+* ArrowRightRect3 (Rectangle)
+* ArrowLeftRect4 (Rectangle)
+* ArrowRightRect4 (Rectangle)
+
+***
+
+### Save Game Menu (`ScreenSave`)
+### Game Over Screen (`ScreenFailure`)
+
+***
+
+### Team Select Menu: Default (`TeamSelect`)
+This is the Team Select overlay window for Disc Arena, Disc Tournament, and Light Cycles (both Free-For-All and Team).
+### Team Select Menu: Team Derez (`TDMTeamSelect`)
+This is the Team Select overlay window for specifically Team Derez.
+
+***
+
+### Loading Screens (`LoadScreenDefault`, etc.)
+Loading screens all use the same setup, with `LoadScreenDefault` setting the default attributes that the successive loading screens override. 
+ 
+See the file itself for actual loading screen names, as there are way too many to list on this page. None of the individual loading screens have any unique values beyond what is defined in `LoadScreenDefault`.
+
+## Credits Layout
+The `Credits` definition sets values pertaining to the game's credits sequence. This used to be positioned near the bottom of the file, but has been moved up here so that it can fit in with the rest of the screen layouts.
+
+* **FadeInTime** (Float),
+* **HoldTime** (Float),
+* **FadeOutTime** (Float),
+* **DelayTime** (Float)
+    * The amount of time it takes for each section of the credits to fade in, stay visible, fade out, and stay invisible (before the next section fades in), in that order.
+* **PositionUL** (2D Point),
+* **PositionUR** (2D Point),
+* **PositionLL** (2D Point),
+* **PositionLR** (2D Point)
+    * The origin positions used for the credits displayed in each of the four corners of the screen - in the upper-left, upper-right, lower-left, and lower-right corners, in that order. 
+
+## Font Layout
+The `Fonts` definition assigns all fonts used in the game.
+
+In TRON 2.0, pretty much all dynamic text in the game uses the same font. Additionally, the font system used in TRON 2.0 is completely unique to it, as it goes completely unused in any Lithtech Engine games both before and after it. This makes the ability to create and manage these fonts almost entirely impossible, as no font editing tool was ever released, officially or otherwise. Setting any font path to reference a .TTF file will not make the game work with it.
+
+As such, the only fonts available to use are ones that are already in the game files, and have a .FFA, .FFB, and .DTX file associated with them. Besides the TwenCen font and its aliased version, the two other usable fonts are TronConsole and TronFont. The only way to modify any of these fonts is to modify their respective .DTX files.
+
+It's important to note that assigning these values here do not directly correspond to a "font ID" in the game itself; any values in this file that reference the usage of a "font ID" integer are not referencing the fonts defined in this section. 
+
+* **Font#** (Path String)
+    * The font file for the game to load. Must be in .FFB format.
+* **FontSize#** (Integer)
+    * The intended text height of the font file. This should always be set to the size indicated in the name of the font file.
+    * This is only considered a default. Any element in this file where a font is used almost always specifies its own size.
+
+## HUD Layout
+The HUDLayout definitions specify positions and sizes for in-game interface components. The first definition, `HUDLayout0`, demands that most of the valid arguments be defined. These values are then treated as defaults for all of the other `HUDLayout`s. For example, `HUDLayout1` does not have a defined `BarHeight` or `TextHeight`, and will therefore use `HUDLayout0`'s `BarHeight` and `TextHeight` as a fallback.
