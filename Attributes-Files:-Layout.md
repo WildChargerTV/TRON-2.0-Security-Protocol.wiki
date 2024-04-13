@@ -1,9 +1,8 @@
-# Layout
 The Layout file, as the name implies, specifies attributes used for the game's menus, HUD, fonts, and other custom elements. These attributes include, but are not limited to, screen position, text/element color, and element scale.
 
-## Important Notices & Disclaimers
+# Important Notices & Disclaimers
 
-### Compatibility with the Killer App Mod
+## Compatibility with the Killer App Mod
 This is one of the few files that has been extensively modified by the Killer App Mod, as part of its ability to provide the game with widescreen resolution support. As such, it is important to note that there are three distinct versions of this file that cover the three major PC display aspect ratios: 4:3, 16:9, and 16:10. 
 
 The downside to this arrangement is that only one of these versions is ever installed at any one time. TRON 2.0 itself is unable to adjust this file on-the-fly to adapt to a change in resolution, and the Killer App Mod (in its current state) does not have the ability to do this in the game's place. As it stands now, the installer for the Killer App Mod will ask for your desired aspect ratio, and then install the Layout file associated with it once.
@@ -14,7 +13,7 @@ All values in this file directly managed by the Killer App Mod will have `(KAMod
 
 All values in this file directly modified further by TRON 2.0: Security Protocol have received the same treatment, with an `(SP)` added to their title in the same place. However, this marker will not be shown on this wiki page.
 
-### File Structure Changes
+## File Structure Changes
 Although only the fourth largest file of the Attributes folder, the Layout file is easily the most complex by far. All of TRON 2.0's 2D-rendered onscreen elements, with VERY few exceptions, are covered here. 
 
 However, Monolith did not treat this file's sheer complexity with very much respect; the structuring of this file, as it appears in the Retail release, is a mess that is only vaguely tied together by category names. Unused values are strewn all over the place, and very few of them were ever labelled as such. To have documented the file in this state would have been way too confusing for everyone. It is to this degree that the file has been restructured, in order to allow for more cohesion in the documentation. This has been proven to not have any negative effect on TRON 2.0 itself; as long as the elements themselves remain in the correct places, the game does not read them in any particular order.
@@ -23,7 +22,7 @@ Additionally, all values that have been confirmed to be unused by TRON 2.0 have 
 
 **All of these modifications are subject to further changes as needed.**
 
-## Basic Screen Layout
+# Basic Screen Layout
 The `BasicLayout` definition specifies positions, sizes, and various other attributes for common screen components. Although it doesn't technically set "default values", none of these values are ever overridden when a screen uses them.
 * **HelpRect** (Rectangle) (KAMod)
     * The upper-left origin position of the screen's title string.
@@ -46,14 +45,14 @@ The `BasicLayout` definition specifies positions, sizes, and various other attri
 * **BossRect** (Rectangle)
     * The space allocated to display the boss health bar.
 
-## Screen Layout
+# Screen Layout
 The Screen Layout definitions specify positions, sizes, and various other attributes of screen components. The `GenericScreen` section below defines default values which will be used by all of the screen efinitions made after it, unless overridden.  
 
 Individual screens also have custom values specified in their section that are used _in addition_ to the GenericScreen definitions. These custom values will have their definitions given as they appear inside their respective subcategories.  
 
 Screens which include tabs, such as the Single Player Light Cycle Menu, will consist of one subcategory for the parent screen, and then one additional subcategory per tab (properly labeled as such).
 
-### Defaults (`GenericScreen`)
+## Defaults (`GenericScreen`)
 * **TitlePos** (2D Point) (KAMod)
     * The upper-left origin position of the screen's title string.
 * **TitleFont** (Integer),
@@ -76,23 +75,19 @@ Screens which include tabs, such as the Single Player Light Cycle Menu, will con
 * **ListFontSize** (Integer)
     * The default text height used for menu options displayed in an additional pop-up box, if the screen has one.
 
-***
-
-### Main Menu (`ScreenMain`)
+## Main Menu (`ScreenMain`)
 * **VersionPos** (2D Point) (KAMod)
     * The upper-middle origin position of the text showing the game's current version number and custom branch name.
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-***
-
-### Single Player Menu (`ScreenSingle`)
+## Single Player Menu (`ScreenSingle`)
 * **DiffRect** (Rectangle) (KAMod)
     * The space allocated to display the difficulty selector pop-up box (appears when New Game is selected).
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-### Load Game Menu (`ScreenLoad`)
+## Load Game Menu (`ScreenLoad`)
 Applies to both the [Single Player -> Load Game] screen as well as the Load Game screen that appears following a Game Over.  
 * **SmallFontSize** (Integer)
     * The text height of the text listing all available save games.
@@ -104,9 +99,7 @@ Applies to both the [Single Player -> Load Game] screen as well as the Load Game
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-***
-
-### Single Player → Light Cycles Menu (`ScreenBaseLightCycle`)
+## Single Player → Light Cycles Menu (`ScreenBaseLightCycle`)
 * **TabRect** (Rectangle) (KAMod)
     * The space allocated to display the tabs utilized by this screen. The space is divided evenly amongst each of the tabs.
 * **BodyRect** (Rectangle)
@@ -132,58 +125,41 @@ Applies to both the [Single Player -> Load Game] screen as well as the Load Game
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-### Single Player → Light Cycles Menu → Circuit Play Tab (`ScreenLightCycleCircuit`)
-### Single Player → Light Cycles Menu → Light Cycles Tab (`ScreenLightCyclePlayerConfig`)
-### Single Player → Light Cycles Menu → Custom Play Tab (`ScreenLightCycleCustomMap`)
-### Single Player → Light Cycles Menu → Custom Settings Tab (`ScreenLightCycleCustomGame`)
-
-***
-
-### Light Cycle Victory Screen (`ScreenLightCycleVictory`)
-### Multiplayer Menu (`ScreenMulti`)
-### Multiplayer → Player Setup Menu (`ScreenPlayer`)
-
-***
-
-### Multiplayer → Join Internet/LAN Game Menu → Server List Tab (`ScreenJoinServerList`)
-Counts as both the base screen, as well as the screen for the first tab.
+### Circuit Play Tab (`ScreenLightCycleCircuit`)
+### Light Cycles Tab (`ScreenLightCyclePlayerConfig`)
+### Custom Play Tab (`ScreenLightCycleCustomMap`)
+### Custom Settings Tab (`ScreenLightCycleCustomGame`)
+## Light Cycle Victory Screen (`ScreenLightCycleVictory`)
+## Multiplayer Menu (`ScreenMulti`)
+## Multiplayer → Player Setup Menu (`ScreenPlayer`)
+## Multiplayer → Join Internet/LAN Game Menu (`ScreenJoinServerList`)
+Counts as both the base screen, as well as the screen for the "Server List" tab.
 ### Multiplayer → Join Internet/LAN Game Menu → Server Info Tab (`ScreenServerInfo`)
-
-***
-
-### Multiplayer → Host Menu (`ScreenHost`)
+## Multiplayer → Host Menu (`ScreenHost`)
 ### Multiplayer → Host Menu → Connection Tab (`ScreenHostConnection`)
 ### Multiplayer → Host Menu → Game Tab (`ScreenHostGame`)
 ### Multiplayer → Host Menu → Maps Tab (`ScreenHostMaps`)
-
-***
-
-### Options Menu (`ScreenOptions`)
+## Options Menu (`ScreenOptions`)
 ### Options → Display Menu (`ScreenDisplay`)
 ### Options → Sound Menu (`ScreenAudio`)
 ### Options → Controls Menu (`ScreenControls`)
-### Options → Controls → Configure Controls Menu (`ScreenConfigure`)
-### Options → Controls → Mouse Menu (`ScreenMouse`)
-### Options → Controls → Keyboard Menu (`ScreenKeyboard`)
-### Options → Controls → Configure Joystick/Gamepad Menu (`ScreenJoystick`)
+#### Controls → Configure Controls Menu (`ScreenConfigure`)
+#### Controls → Mouse Menu (`ScreenMouse`)
+#### Controls → Keyboard Menu (`ScreenKeyboard`)
+#### Controls → Configure Joystick/Gamepad Menu (`ScreenJoystick`)
 ### Options → Game Menu (`ScreenGame`)
 ### Options → Performance Menu (`ScreenPerformance`)
-
-***
-
-### Profile Menu (`ScreenProfile`)
-
-***
-
-### Subroutines Menu (`ScreenSubroutines`): General
+## Profile Menu (`ScreenProfile`)
+## Subroutines Menu (`ScreenSubroutines`)
 Quite a bit of the Subroutines screen (accessed by pressing F1 ingame) has been modified by the Killer App Mod whilst making the game work in widescreen. Unless you really know what you're doing, it is not recommended to touch any of these values.  
 
 Due to the inherent complexity of the screen, it has been split up into multiple sections.
-### Subroutines Menu (`ScreenSubroutines`): Tooltips
+### General
+### Tooltips
 These values concern the tooltip that appears when moving the cursor over applicable text. It seems that the position of each tooltip is predefined and not modifiable. These values manage things that apply to all tooltips.
-### Subroutines Menu (`ScreenSubroutines`): Build Notes
+### Build Notes
 These values concern the build note count that appears at the lower-middle section of the screen.
-### Subroutines Menu (`ScreenSubroutines`): Arrows (KAMod)
+### Arrows (KAMod)
 This is fairly self-explanatory, so instead of repeating the same thing ten times, this'll be simplified. These Rectangle values allocate the space used to display the arrows next to the five rows of skills: Health, Energy, Weapon Efficiency, Transfer Rate, and Processor. These arrows only appear when the player gets their version number upgraded, and disappear once all available build notes are spent. One line declares the left arrow, the next declares the right, and so on, and so forth.  
 _All of these are managed by the Killer App Mod._
 * ArrowLeftRect0 (Rectangle)
@@ -196,27 +172,19 @@ _All of these are managed by the Killer App Mod._
 * ArrowRightRect3 (Rectangle)
 * ArrowLeftRect4 (Rectangle)
 * ArrowRightRect4 (Rectangle)
-
-***
-
-### Save Game Menu (`ScreenSave`)
-### Game Over Screen (`ScreenFailure`)
-
-***
-
-### Team Select Menu: Default (`TeamSelect`)
+## Save Game Menu (`ScreenSave`)
+## Game Over Screen (`ScreenFailure`)
+## Team Select Menu
+### Default (`TeamSelect`)
 This is the Team Select overlay window for Disc Arena, Disc Tournament, and Light Cycles (both Free-For-All and Team).
-### Team Select Menu: Team Derez (`TDMTeamSelect`)
+### Team Derez (`TDMTeamSelect`)
 This is the Team Select overlay window for specifically Team Derez.
-
-***
-
-### Loading Screens (`LoadScreenDefault`, etc.)
+## Loading Screens (`LoadScreenDefault`, etc.)
 Loading screens all use the same setup, with `LoadScreenDefault` setting the default attributes that the successive loading screens override. 
  
 See the file itself for actual loading screen names, as there are way too many to list on this page. None of the individual loading screens have any unique values beyond what is defined in `LoadScreenDefault`.
 
-## Credits Layout
+# Credits Layout
 The `Credits` definition sets values pertaining to the game's credits sequence. This used to be positioned near the bottom of the file, but has been moved up here so that it can fit in with the rest of the screen layouts.
 
 * **FadeInTime** (Float),
@@ -246,4 +214,58 @@ It's important to note that assigning these values here do not directly correspo
     * This is only considered a default. Any element in this file where a font is used almost always specifies its own size.
 
 ## HUD Layout
-The HUDLayout definitions specify positions and sizes for in-game interface components. The first definition, `HUDLayout0`, demands that most of the valid arguments be defined. These values are then treated as defaults for all of the other `HUDLayout`s. For example, `HUDLayout1` does not have a defined `BarHeight` or `TextHeight`, and will therefore use `HUDLayout0`'s `BarHeight` and `TextHeight` as a fallback.
+The HUDLayout definitions specify positions and sizes for in-game interface components.
+
+Although multiple HUD layout definitions are accepted, it seems that TRON 2.0 only uses the first one, HUDLayout0, and then internally checks if the player is on a Light Cycle or not to determine which of the HUD elements should be visible.
+
+The layout has been split into multiple sections, for everyone's convenience.
+
+### General
+These are the HUD elements that either apply to the entire HUD, didn't fall under any of the other categories, or weren't complex enough to get their own section.
+### Health & Energy
+These are self-explanatory - they control the Health & Energy bars. Does not include the Permissions ring between them.
+### Permission Set Indicator
+This is the permission ring at the center of the screen. It's unique in that it's one of the few elastic elements - meaning the width and height can be different and the entire HUD element is able to scale accordingly.
+### Weapon Indicator
+This is just the small single box at the top-right corner of the screen that lets the player know what their currently equipped weapon is. Not to be confused with the Weapon Chooser.
+### Weapon Chooser
+This is the larger graphic that appears when the player wants to change their currently equipped weapon. Not to be confused with the Weapon Indicator.
+### New Objective Indicator
+I'm leaving this in, but not sure if it's actually used, assuming that it references the UPDATE_FLASH texture. It doesn't seem to be visible anywhere.
+* **ObjectiveOffsetChris** (2D Point)
+    * Chris' silly little objective indicator. Pay it no mind.
+    * Seriously, don't bother looking at it. Just.. move on.
+    * ...
+    * Why are you still reading this? Go modify a different value, this one's off-limits.
+* ObjectiveOffset (2D Point)
+    * The offset of the new objective indicator from an unknown origin.
+### Pings
+These are for the pings that pop up on the left side of the screen when certain events happen, like getting new subroutines, getting an I/O node message, or getting a new objective.
+
+See the [[Pings|Attributes Files#Pings]] file for more information, as this HUD element ties in with that file directly.
+### Crosshair Text Elements
+This isn't about the crosshair itself; rather, it's meant to be for the stuff around the crosshair. The Activation Text is the yellow text beneath the crosshair that shows up when something can be interacted with, and the Info Text is... something.
+### Data Log
+This HUD element is currently unidentified, potentially unused. Subject to further testing.
+### Profiler Subroutine Text
+This is the text for the Profiler subroutine. By default, appears roughly to the right of the crosshair.
+### LOL & Triangulate Subroutine Zoom Values
+The exact unit of measurement used for the FOV zoom is unknown, but the effect is consistent. When Triangulate is equipped, the game moves between the three zoom values for Triangulate. When the LOL is equipped, the game uses the single zoom value for the LOL.
+
+When BOTH subroutines are equipped, and the player zooms in with the LOL, it will initially use the LOL zoom value; however, if the player zooms in further and then zooms back out to the first value, the game will instead use the first Triangulate value rather than going back to the LOL value. This resets every time the zoom is exited.
+### Light Cycle HUD Elements
+The HUD is completely different while using a Light Cycle. Luckily, this is one of the very few areas where Monolith provided the exact definition for all of these values!
+#### Powerup Indicator
+This is the element that displays the icon of the powerup currently available to the player.
+#### Lives
+Lives are only used in the Single Player Light Cycle Circuits.
+#### Roster
+This is the list showing the remaining competitors in the current race.
+#### Intro
+Currently unidentified, but very likely used.
+#### Speedometer
+This is the speedometer that shows the current speed of the Light Cycle. 
+#### Distance Icon
+Currently unidentified HUD element, potentially unused.
+### "Useless Stuff"
+Monolith claims this entire section is a bunch of "useless stuff". It's gonna stay here, without documentation, until it is confirmed that any of them are used.
