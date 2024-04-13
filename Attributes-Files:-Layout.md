@@ -198,7 +198,7 @@ The `Credits` definition sets values pertaining to the game's credits sequence. 
 * **PositionLR** (2D Point)
     * The origin positions used for the credits displayed in each of the four corners of the screen - in the upper-left, upper-right, lower-left, and lower-right corners, in that order. 
 
-## Font Layout
+# Font Layout
 The `Fonts` definition assigns all fonts used in the game.
 
 In TRON 2.0, pretty much all dynamic text in the game uses the same font. Additionally, the font system used in TRON 2.0 is completely unique to it, as it goes completely unused in any Lithtech Engine games both before and after it. This makes the ability to create and manage these fonts almost entirely impossible, as no font editing tool was ever released, officially or otherwise. Setting any font path to reference a .TTF file will not make the game work with it.
@@ -213,24 +213,24 @@ It's important to note that assigning these values here do not directly correspo
     * The intended text height of the font file. This should always be set to the size indicated in the name of the font file.
     * This is only considered a default. Any element in this file where a font is used almost always specifies its own size.
 
-## HUD Layout
-The HUDLayout definitions specify positions and sizes for in-game interface components.
+# HUD Layout
+The `HUDLayout` definitions specify positions and sizes for in-game interface components.
 
-Although multiple HUD layout definitions are accepted, it seems that TRON 2.0 only uses the first one, HUDLayout0, and then internally checks if the player is on a Light Cycle or not to determine which of the HUD elements should be visible.
+Although multiple HUD layout definitions are accepted, it seems that TRON 2.0 only uses the first one, `HUDLayout0`, and then internally checks if the player is on a Light Cycle or not to determine which of the HUD elements should be visible.
 
 The layout has been split into multiple sections, for everyone's convenience.
 
-### General
+## General
 These are the HUD elements that either apply to the entire HUD, didn't fall under any of the other categories, or weren't complex enough to get their own section.
-### Health & Energy
+## Health & Energy
 These are self-explanatory - they control the Health & Energy bars. Does not include the Permissions ring between them.
-### Permission Set Indicator
+## Permission Set Indicator
 This is the permission ring at the center of the screen. It's unique in that it's one of the few elastic elements - meaning the width and height can be different and the entire HUD element is able to scale accordingly.
-### Weapon Indicator
+## Weapon Indicator
 This is just the small single box at the top-right corner of the screen that lets the player know what their currently equipped weapon is. Not to be confused with the Weapon Chooser.
-### Weapon Chooser
+## Weapon Chooser
 This is the larger graphic that appears when the player wants to change their currently equipped weapon. Not to be confused with the Weapon Indicator.
-### New Objective Indicator
+## New Objective Indicator
 I'm leaving this in, but not sure if it's actually used, assuming that it references the UPDATE_FLASH texture. It doesn't seem to be visible anywhere.
 * **ObjectiveOffsetChris** (2D Point)
     * Chris' silly little objective indicator. Pay it no mind.
@@ -239,11 +239,11 @@ I'm leaving this in, but not sure if it's actually used, assuming that it refere
     * Why are you still reading this? Go modify a different value, this one's off-limits.
 * ObjectiveOffset (2D Point)
     * The offset of the new objective indicator from an unknown origin.
-### Pings
+## Pings
 These are for the pings that pop up on the left side of the screen when certain events happen, like getting new subroutines, getting an I/O node message, or getting a new objective.
 
 See the [[Pings|Attributes Files#Pings]] file for more information, as this HUD element ties in with that file directly.
-### Crosshair Text Elements
+## Crosshair Text Elements
 This isn't about the crosshair itself; rather, it's meant to be for the stuff around the crosshair. The Activation Text is the yellow text beneath the crosshair that shows up when something can be interacted with, and the Info Text is... something.
 ### Data Log
 This HUD element is currently unidentified, potentially unused. Subject to further testing.
@@ -253,19 +253,45 @@ This is the text for the Profiler subroutine. By default, appears roughly to the
 The exact unit of measurement used for the FOV zoom is unknown, but the effect is consistent. When Triangulate is equipped, the game moves between the three zoom values for Triangulate. When the LOL is equipped, the game uses the single zoom value for the LOL.
 
 When BOTH subroutines are equipped, and the player zooms in with the LOL, it will initially use the LOL zoom value; however, if the player zooms in further and then zooms back out to the first value, the game will instead use the first Triangulate value rather than going back to the LOL value. This resets every time the zoom is exited.
-### Light Cycle HUD Elements
+## Light Cycle HUD Elements
 The HUD is completely different while using a Light Cycle. Luckily, this is one of the very few areas where Monolith provided the exact definition for all of these values!
-#### Powerup Indicator
+### Powerup Indicator
 This is the element that displays the icon of the powerup currently available to the player.
-#### Lives
+### Lives
 Lives are only used in the Single Player Light Cycle Circuits.
-#### Roster
+### Roster
 This is the list showing the remaining competitors in the current race.
-#### Intro
+### Intro
 Currently unidentified, but very likely used.
-#### Speedometer
+### Speedometer
 This is the speedometer that shows the current speed of the Light Cycle. 
-#### Distance Icon
+### Distance Icon
 Currently unidentified HUD element, potentially unused.
-### "Useless Stuff"
+## "Useless Stuff"
 Monolith claims this entire section is a bunch of "useless stuff". It's gonna stay here, without documentation, until it is confirmed that any of them are used.
+
+# Player Version Number
+The `VersionNumber` definition manages the HUD element displaying the player's name and  current version number. For the build note count beneath it, see the Build Note Counter section following this one.
+
+When the player picks up a Build Note, the game will perform either a major or a minor upgrade. A major upgrade occurs when the first of the three numbers increments. A minor upgrade occurs when the second or the third numbers increment.
+
+# Build Note Counter
+The `BuildNoteCount` definition manages the HUD element displaying the amount of build notes that the player can get on the current map.
+
+# I/O Node HUD Elements
+The `IONodeCam` definition manages the HUD elements used for I/O Node calls. There are two main pieces to it: Piece 1 is for the frame and the ring decoration to its sides, and Piece 2 is for the static inside the frame and (assumedly) the glow of the decoration.
+
+Understanding how these I/O Nodes work ingame is a bit difficult, so it's unlikely the definitions provided here will explain it well or are even fully accurate, especially in the case of `Piece2`.
+
+# Single String
+The `SingleString` definition prints a persistent announcement to the screen in multiplayer. This is the big yellow text that usually shows up between rounds or between games.
+
+# Utility Subroutine Chooser
+Definition name: `SubroutineChooser`  
+This is a currently unidentified value set that, based on its name, is probably a functionality integrated into the Subroutines menu. Documentation is temporarily unavailable while further clarification is requested.
+
+# Objective Progress Layout
+The `ProgressBox` definition manages the pop-up box accessed by pressing and holding the Tab key. This box displays all of the objectives the player has received, whether completed or otherwise, on the current map. It appears toward the bottom-left corner of the screen.
+
+Note that this does not apply to chooser boxes that appear in the same place (e.g. the prompts to skip tutorials).
+## UV Box Values
