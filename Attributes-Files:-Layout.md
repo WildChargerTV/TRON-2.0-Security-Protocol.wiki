@@ -295,3 +295,69 @@ The `ProgressBox` definition manages the pop-up box accessed by pressing and hol
 
 Note that this does not apply to chooser boxes that appear in the same place (e.g. the prompts to skip tutorials).
 ## UV Box Values
+There's a lotta stuff to look at here. For now just know it's responsible for holding all the stuff in the box exactly where it is.
+
+# Procedural Indicator
+The `ProceduralHUD` definition is responsible for listing subroutines that are active underneath the currently equipped weapon, along the right side of the screen. Holding the Tab key also shows the names of those subroutines.
+## Progress Bar Settings
+
+# Textured Frames Layout
+The `TexturedFrame` defitions can be used by practically any HUD element in order to draw a nicely textured box or frame on screen. The game obviously uses these to some degree, just not here. Not in this file, anyway. Not entirely.
+
+# Menu Layout
+The `Menu` definition declares default values that are shared by all in-game menus, and cannot be overridden by specific menus.
+
+This definition - which was from Monolith - is pretty deceptive. Most of the values here are for the pause menu, and the ones that aren't confirmed to be for the pause menu are unconfirmed to be even used at all. Sure, they're never overridden by anything else. But that could just be because nothing else uses them in the first place.
+
+# Generic Menu Layout
+The `GenericMenu` definition declares default values that are shared by all in-game menus, but can be overridden by specific menus.
+
+Same deal as the previous definition; pretty much only applies to the pause menu, and whatever values aren't might not be used at all. Further clarification may be needed.
+
+# Custom Menu Layouts
+The custom menu definitions declare values for specific menus that may override values set under `GenericMenu`.
+## `MenuPlayer`
+Currently unidentified.
+
+# Miscellaneous Layout
+The `Miscellaneous` definition sets values for interface components not covered under other definitions.
+
+# Dialog Box Layout
+
+# Message Queues
+
+# Mission Text Layout
+
+# Subtitle Layout
+
+# Scores Layout
+
+# Screen Overlays
+
+# Menu Piece Layout
+
+# Screen Character Layout
+The Character element has one purpose: to display a spinning view of the currently equipped Player & Light Cycle model.
+
+In TRON 2.0, because these elements are used exclusively in player customization Screens, they need to be able to dynamically change to show whatever model or skin the player selects. They also need to be spinning. As a result, in both value sets, pretty much all of these values (except for the name and position) are just placeholders that the game will override internally when they are loaded.
+
+# Screen Lights Layout
+The Light definitions assign values that create light objects used in screens. Because pretty much all screens are technically rendered as 3D spaces, any 3D models that render inside that screen will need a light in order to display as they normally would ingame. The only major exceptions are loading screens, which consist entirely of 2D elements.
+
+Pretty much all screens in TRON 2.0 use the first definition Light0 as its light. Light1 is used exclusively by the Player Setup screen, and Light2 is completely unused.
+
+# Screen FX Layout
+
+# Decision Window Layout
+The DecisionWindow definition assigns values for the window showing gameplay choices to the player. This is the window that appears at the lower-left corner of the screen to display things like Archive Bin items.
+
+# Screen Transitions
+The Transition definitions assign values that manage transitions between menu screens. All transitions take precedence over default menu screen FX values, so if a screen has a transition defined here, any FX values it has are ignored in favor of these.
+
+When a transition occurs, the IntroFX/ShortIntroFX is played first, followed by the LoopFX. If there is no IntroFX/ShortIntroFX, then the LoopFX will begin immediately.
+
+Although ShortIntroFX values are considered alternatives to IntroFX for screens that are viewed more frequently, it appears that in TRON 2.0 this is entirely redundant, since pretty much every transition that has both of these values usually make them run the exact same FX.
+
+All of these values are Strings that need the names of the screens & FX to use. Both must have been defined in their respective sections of this file beforehand - the "Screen Layout" section for screens, and the "Screen FX Layout" section for FX. 
+
+Any duplicate Transition definitions are ignored, in favor of using the FIRST defined one and not the last.
