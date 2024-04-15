@@ -598,8 +598,8 @@ This is the Team Select overlay window for Disc Arena, Disc Tournament, and Ligh
     * The widths of all the columns that make up the list of players currently on a team.
 * **SpectatorRect** (Rectangle) (KAMod)
     * The space allocated to display the list of players currently spectating the game.
-* **SpectatorColumn (Integer) (KAMod),
-* **SpectatorPingColumn (Integer)
+* **SpectatorColumn** (Integer) (KAMod),
+* **SpectatorPingColumn** (Integer)
     * The widths of both the columns that make up the list of players currently spectating the game.
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
@@ -625,8 +625,8 @@ This is the Team Select overlay window for specifically Team Derez. It's not kno
     * The widths of all the columns that make up the list of players currently on a team. (Frags is for the "Derezzes" column.)
 * **SpectatorRect** (Rectangle) (KAMod)
     * The space allocated to display the list of players currently spectating the game.
-* **SpectatorColumn (Integer) (KAMod),
-* **SpectatorPingColumn (Integer)
+* **SpectatorColumn** (Integer) (KAMod),
+* **SpectatorPingColumn** (Integer)
     * The widths of both the columns that make up the list of players currently spectating the game.
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
