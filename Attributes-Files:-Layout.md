@@ -1,3 +1,4 @@
+# Layout
 The Layout file, as the name implies, specifies attributes used for the game's menus, HUD, fonts, and other custom elements. These attributes include, but are not limited to, screen position, text/element color, and element scale.
 
 # Important Notices & Disclaimers
@@ -9,7 +10,7 @@ The downside to this arrangement is that only one of these versions is ever inst
 
 Until this issue can be addressed in an alternative manner, the GitHub repository for TRON 2.0: Security Protocol will contain all three versions of the Layout file, differentiated by having their respective aspect ratios appended to the end of their filenames (e.g. "LAYOUT-16X9.TXT").
 
-All values in this file directly managed by the Killer App Mod will have `(KAMod)` added to their title. Every value that receives this indicator should be modified with caution, as to avoid any potential issues with compatibility.
+All values in this file directly managed by the Killer App Mod will have `(KAMod)` added to their title. Every value that receives this indicator should be modified with caution, as to avoid any potential issues with compatibility. Even if multiple similar values are grouped together, it is only those on lines with the indicator that are managed, and not the entire group of which that one value is a part.
 
 All values in this file directly modified further by TRON 2.0: Security Protocol have received the same treatment, with an `(SP)` added to their title in the same place. However, this marker will not be shown on this wiki page.
 
@@ -29,7 +30,6 @@ The `BasicLayout` definition specifies positions, sizes, and various other attri
 * **HelpFont** (Integer),
 * **HelpSize** (Integer) (KAMod)
     * The font ID and text height of the screen's "tooltip" text.
-    * Only HelpSize is managed by the Killer App Mod.
 * **BackPos** (2D Point) (KAMod)
     * The upper-left origin position of the Quit button in the main menu.
 * **BackFont** (Integer),
@@ -126,26 +126,317 @@ Applies to both the [Single Player -> Load Game] screen as well as the Load Game
     * The string ID of a Light to use for the screen.
 
 ### Circuit Play Tab (`ScreenLightCycleCircuit`)
+* **AvailRect** (Rectangle)
+    * The space allocated to display the box listing all the Light Cycle circuit options.
+* **TabBodyRect** (Rectangle) (KAMod)
+    * The space allocated for the entire box underneath the tab.
+* **RestrictionPos** (2D Point) (KAMod)
+    * The upper-left origin position of the "Light Cycles Permitted" text.
+* **LivesPos** (2D Point) (KAMod)
+    * The upper-left origin position of the "Lives" text, including the dynamic number of lives following it.
+* **WavesPos** (2D Point) (KAMod)
+    * The upper-left origin position of the "Waves" text, including the dynamic number of waves following it.
+* **ImagePos** (2D Point) (KAMod)
+    * The upper-left origin position of the selected circuit's thumbnail image.
+* **ImageRect** (Rectangle) (KAMod)
+    * The space allocated to display the selected circuit's thumbnail image.
+    * Unlike a traditional Rectangle declaration, this one has its first two values covered by ImagePos, meaning the first two values of this Rectangle are always 0. The last two values then determine the cutoff point for the image box.
+* **RegularPos** (2D Point) (KAMod)
+    * The upper-left origin position of the "Light Cycle" text, as well as the dynamic text beneath it informing the player whether or not Light Cycles are permitted in the selected Circuit.
+    * Note that the dynamic text cannot be shifted vertically, only horizontally.
+* **SuperPos** (2D Point) (KAMod)
+    * The upper-left origin position of the "Super Light Cycle" text, as well as the dynamic text beneath it informing the player whether or not Super Light Cycles are permitted in the selected Circuit.
+    * Note that the dynamic text cannot be shifted vertically, only horizontally.
+* **CompletedCircuitColor** (Vector),
+* **UncompletedCircuitColor** (Vector)
+    * The text color of a specific listed Circuit name when it has, or has not, been completed respectively at least once by the player.
+* **LaunchPos** (2D Point) (KAMod),
+* **LaunchTex** (Path String),
+* **LaunchTexH** (Path String)
+    * These values make up the "Play" button. LaunchPos sets the upper-left origin position. LaunchTex and LaunchTexH set the button's texture when not highlighted/highlighted respectively.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ### Light Cycles Tab (`ScreenLightCyclePlayerConfig`)
+The name is redundant. This screen lets the player choose their Light Cycle model & color.
+
+* **TabBodyRect** (Rectangle) (KAMod)
+    * The space allocated for the entire box underneath the tab.
+* **Character** (String)
+    * The string ID of the Character definition that will display the rotating Light Cycle model for this screen.
+    * See the [[Screen Character Layout|Attributes Files: Layout#Screen Character Layout]] section for more details.
+* **LabelPos** (2D Point) (KAMod)
+    * The upper-left origin position of the "Light Cycle" text, seen normally to the upper-left of the tab body box.
+* **BarWidth** (Integer)
+    * The total width of the bars used to display Light Cycle stats.
+* **StatsPos** (2D Point) (KAMod)
+    * The upper-left origin position of the entire Light Cycle stats module, including the bars and the label text.
+* **TypeLeftArrowPos** (2D Point) (KAMod),
+* **TypeTextPos** (2D Point) (KAMod),
+* **TypeRightArrowPos** (2D Point) (KAMod)
+    * The upper-left origin positions of the buttons that make up the setting controlling the currently active Light Cycle type, with the text sandwiched between the left and right arrows.
+* **ShadeLeftArrowPos** (2D Point) (KAMod),
+* **ShadeTextPos** (2D Point) (KAMod),
+* **ShadeRightArrowPos** (2D Point) (KAMod)
+    * The upper-left origin positions of the buttons that make up the setting controlling the currently active Light Cycle color, with the text sandwiched between the left and right arrows.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ### Custom Play Tab (`ScreenLightCycleCustomMap`)
+* **AvailRect** (Rectangle) (KAMod)
+    * The space allocated to display the list of available maps to add to the custom game.
+* **CommandPos** (2D Point) (KAMod)
+    * The upper-left origin position of the button group holding the controls to add and remove maps for the custom game.
+* **SelectRect** (Rectangle) (KAMod)
+    * The space allocated to display the list of maps added to the custom game.
+* **TabBodyRect** (Rectangle) (KAMod)
+    * The space allocated for the entire box underneath the tab.
+* **LaunchPos** (2D Point) (KAMod),
+* **LaunchTex** (Path String),
+* **LaunchTexH** (Path String)
+    * These values make up the "Play" button. LaunchPos sets the upper-left origin position. LaunchTex and LaunchTexH set the button's texture when not highlighted/highlighted respectively.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ### Custom Settings Tab (`ScreenLightCycleCustomGame`)
+* **CommandPos** (2D Point) (KAMod)
+    * The upper-left origin position of the entire list of options.
+* **TabBodyRect** (Rectangle) (KAMod)
+    * The space allocated for the entire box underneath the tab.
+* **BodyRect** (Rectangle) (KAMod)
+    * The space allocated to display the pop-up box listing all available Light Cycle powerups. These values are limited to the bounding box of TabBodyRect and will not visually stretch any further.
+* **LCPowerupListIndent** (2D Point)
+    * The upper-left origin position of the text listing all available Light Cycle powerups. These values are limited to the bounding box of BodyRect and will not visually go any further.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ## Light Cycle Victory Screen (`ScreenLightCycleVictory`)
+This is the screen that shows up when you've beaten all of the Light Cycle circuits. It displays similarly to the Game Over screen, but with different text references.
+
+* **VictoryId** (Integer)
+    * The ID of a string in [[CRES.DLL]] of text to display for the victory message.
+* **VictoryStringRect** (Rectangle)
+    * The space allocated to display the victory message.
+* **VictoryStringSize** (Integer)
+    * The text height of the victory message.
+* **HelpStringPos** (2D Point),
+* **HelpStringSize** (Integer)
+    * The upper-left origin position and text height of the text telling the player to use the Escape key to return to the previous screen.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ## Multiplayer Menu (`ScreenMulti`)
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ## Multiplayer → Player Setup Menu (`ScreenPlayer`)
+* **Character** (String)
+    * The string ID of the Character definition that will display  both the rotating Light Cycle model, as well as the rotating player model, for this screen.
+    * See the [[Screen Character Layout|Attributes Files: Layout#Screen Character Layout]] section for more details.
+* **GameTypePos** (2D Point) (KAMod)
+    * The upper-left origin position of the Game Type toggle, which is used to switch between customizing the player's character and Light Cycle models for multiplayer.
+* **NamePos** (2D Point) (KAMod)
+    * The upper-left origin position of the Player Name setting, which lets the player set their name in multiplayer modes.
+* **NameColumn** (Integer)
+    * The total width of the Player Name string. Includes text wrapping.
+* **NameWidth** (Integer)
+    * The width of the current Player Name. Does not include text wrapping.
+* **BandwidthPos** (2D Point) (KAMod)
+    * The upper-left origin position of the Bandwidth toggle, which is used to switch between different bandwidth types for multiplayer.
+* **BandwidthColumn** (Integer)
+    * The total width of the Bandwidth string. Includes text wrapping.
+* **BandwidthWidth** (Integer)
+    * Unused function. Unlike the Name and Band2 rows, this row does not rely on a manually-input custom value, making this space unnecessary. It's only staying here for consistency.
+* **Band2Pos** (2D Point) (KAMod)
+    * The upper-left origin position of the Bandwidth (custom) setting, which lets the player set their own bandwidth value.
+* **Band2Column** (Integer)
+    * The total width of the Bandwidth (custom) string. includes text wrapping.
+* **Band2Width** (Integer)
+    * The width of the current custom bandwidth value. Does not include text wrapping.
+* **ModelTextPos** (2D Point) (KAMod),
+* **ModelLeftArrowPos** (2D Point) (KAMod),
+* **ModelRightArrowPos** (2D Point) (KAMod)
+    * The upper-left origin positions of the buttons that make up the setting controlling the currently used player or Light Cycle model, with the text sandwiched between the left and right arrows.
+* **ColorTextPos** (2D Point) (KAMod),
+* **ColorLeftArrowPos** (2D Point) (KAMod),
+* **ColorRightArrowPos** (2D Point) (KAMod)
+    * The upper-left origin positions of the buttons that make up the setting controlling the active color/skin applied to the current player or Light Cycle model, with the text sandwiched between the left and right arrows.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ## Multiplayer → Join Internet/LAN Game Menu (`ScreenJoinServerList`)
-Counts as both the base screen, as well as the screen for the "Server List" tab.
+Although presented as separate options on the Multiplayer screen, the game treats the screens for joining internet/LAN games as one, since their structure is basically identical and only requires a few elements swapped out depending on which screen the player enters.
+
+It's important to note that this definition counts as both the base screen, as well as the screen for the first tab.
+* **TabRect** (Rectangle) (KAMod)
+    * The space allocated to be divided evenly amongst the tabs.
+* **BodyRect** (Rectangle) (KAMod)
+    * The space allocated to display the main body of the box for this tab.
+* **DedicatedColumn** (Integer) (KAMod),
+* **NameColumn** (Integer),
+* **PingColumn** (Integer),
+* **PlayersColumn** (Integer),
+* **TypeColumn** (Integer),
+* **MapColumn** (Integer)
+    * These values determine the widths of the columns, but it's not yet known exactly HOW these values work, either with each other or the greater screen layout.
+* **TablePos** (2D Point) (KAMod)
+    * The upper-left origin position of the box holding the server listing. Includes column headers.
+* **ListRect** (Rectangle) (KAMod)
+    * The space allocated to display the box holding the server listing. Further testing needed.
+* **PortPos** (2D Point) (KAMod)
+    * The upper-left origin position of the "Join Specific IP" button (Internet) and the Network Port text (LAN).
+* **PortColumnWidth** (Integer)
+    * The total width of the column holding the player's current network port, with the text justified to the right (LAN).
+* **IPColumnWidth** (Integer)
+    * The total width of the column holding the "Join Specific IP" button (Internet). Includes text wrapping.
+* **FilterPos** (2D Point) (KAMod),
+* **FilterPingPos** (2D Point) (KAMod),
+* **FilterPlayerPos** (2D Point) (KAMod),
+* **FilterTypePos** (2D Point) (KAMod)
+    * The upper-left origin positions of the various filters. The first value, FilterPos, just positions the "Filters:" text, and the remaining values position the filters themselves.
+* **StatusPos** (2D Point) (KAMod)
+    * The upper-left origin position of the Status indicator (both Internet and LAN).
+* **GameSpyPos** (2D Point) (KAMod),
+* **GameSpyWidth** (Integer)
+    * The upper-left origin position and total width of the GameSpy logo. Changing the width scales height accordingly to maintain aspect ratio.
+* **LaunchPos** (2D Point) (KAMod),
+* **LaunchTex** (Path String),
+* **LaunchTexH** (Path String)
+    * These values make up the "Join game" button. LaunchPos sets the upper-left origin position. LaunchTex and LaunchTexH set the button's texture when not highlighted/highlighted respectively.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ### Multiplayer → Join Internet/LAN Game Menu → Server Info Tab (`ScreenServerInfo`)
+* **RefreshPos** (2D Point)
+    * The upper-left origin position of the Refresh button.
+* **LeftPlayerWidth** (Integer)
+    * The total width of the column displaying player names. Does not include text wrapping.
+* **RightPlayerWidth** (Integer)
+    * Unknown function. May handle a second column of player names, but verifying this is extremely hard. Or score?
+* **LeftInfoWidth** (Integer),
+* **RightInfoWidth** (Integer)
+    * The widths of the two columns responsible for displaying the server attributes. Does not include text wrapping.
+* **LeftColumnPos** (2D Point) (KAMod)
+    * The upper-left origin position of the left column (displaying the list of online players).
+* **RightColumnPos** (2D Point) (KAMod)
+    * The upper-left origin position of the right column (displaying server properties).
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ## Multiplayer → Host Menu (`ScreenHost`)
-### Multiplayer → Host Menu → Connection Tab (`ScreenHostConnection`)
-### Multiplayer → Host Menu → Game Tab (`ScreenHostGame`)
-### Multiplayer → Host Menu → Maps Tab (`ScreenHostMaps`)
+* **TabRect** (Rectangle) (KAMod)
+    * The space allocated to be divided evenly amongst the tabs.
+* **TabAlpha** (Float)
+    * The opacity of the background for both the tabs and the box beneath them.
+* **ConfigurationPos** (2D Point) (KAMod)
+    * The upper-left origin position of the string displaying the server's current configuration.
+* **GameTypePos** (2D Point) (KAMod)
+    * The upper-left origin position of the string displaying the server's current game type.
+* **ColumnWidth** (Integer)
+    * The total width of the column listing the available options to modify. Includes text wrapping.
+* **BodyRect** (Rectangle) (KAMod)
+    * The space allocated to display the entire box underneath the tabs.
+* **CommandPos** (2D Point) (KAMod)
+    * The upper-left origin position of the commands to Create New, Rename, and Delete new custom configuration presets. Displayed beneath `AvailRect`.
+* **AvailRect** (Rectangle) (KAMod)
+    * The space allocated to display the box listing player-defined custom configuration presets. Appears in the middle-right area of the screen when the "Custom Play" and "Custom Settings" tabs are being displayed.
+* **ConfigTitlePos** (2D Point) (KAMod)
+    * The upper-left origin position of the "Custom Configuration" text displayed above `AvailRect`.
+* **LaunchPos** (2D Point) (KAMod),
+* **LaunchTex** (Path String),
+* **LaunchTexH** (Path String)
+    * These values make up the "Launch" button. LaunchPos sets the upper-left origin position. LaunchTex and LaunchTexH set the button's texture when not highlighted/highlighted respectively.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
+### Connection Tab (`ScreenHostConnection`)
+* **CommandPos** (2D Point) (KAMod)
+    * The upper-left origin position of the entire server options list.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
+### Game Tab (`ScreenHostGame`)
+* **CommandPos** (2D Point) (KAMod)
+    * The upper-left origin position of the entire game options list.
+* **LCPowerupListIndent** (2D Point)
+    * Currently unidentified function, likely unused.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
+### Maps Tab (`ScreenHostMaps`)
+* **AvailRect** (Rectangle) (KAMod)
+    * The space allocated to display the list of available maps to add to the server.
+* **CommandPos** (2D Point) (KAMod)
+    * The upper-left origin position of the button group holding the controls to add and remove maps for the server.
+* **SelectRect** (Rectangle) (KAMod)
+    * The space allocated to display the list of maps added to the server.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ## Options Menu (`ScreenOptions`)
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ### Options → Display Menu (`ScreenDisplay`)
+* **ColumnWidth** (Integer)
+    * The total width of the column used to display the names of the screen's settings.
+* **SliderWidth** (Integer)
+    * The width of any slider bars in the screen.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ### Options → Sound Menu (`ScreenAudio`)
+* **ColumnWidth** (Integer)
+    * The total width of the column used to display the names of the screen's settings.
+* **SliderWidth** (Integer)
+    * The width of any slider bars in the screen.
+* **EAXImageTexture** (Path String)
+    * The texture used to display the EAX logo.
+* **EAXImageRect** (Rectangle)
+    * The space allocated to display the EAX logo.
+    * Unlike a traditional Rectangle declaration, this one has its first two values covered by EAXImagePos, meaning the first two values of this Rectangle are always 0. The last two values then determine the cutoff point for the image box.
+* **EAXImagePos** (2D Point)
+    * The upper-left origin position of the EAX logo.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ### Options → Controls Menu (`ScreenControls`)
+* **ColumnWidth** (Integer)
+    * The total width of the column used to display the names of the screen's settings.
+* **SliderWidth** (Integer)
+    * The width of any slider bars in the screen.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 #### Controls → Configure Controls Menu (`ScreenConfigure`)
+* **MoveControlPos** (2D Point) (KAMod)
+    * The upper-left origin position of the four buttons used to switch between the control groups.
+* **ListRect** (Rectangle) (KAMod)
+    * The space allocated to display the list of controls that the player can modify.
+* **ActionWidth** (Integer)
+    * The width of the list column displaying the names of controls that the player can modify. Includes text wrapping.
+* **EqualsWidth** (Integer)
+    * Probably the width of the space between the control names and their bindings. Further verification needed.
+* **CommandWidth** (Integer) (KAMod)
+    * The width of the list column displaying the current bindings of the controls that the player can modify. Includes text wrapping.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 #### Controls → Mouse Menu (`ScreenMouse`)
+* **ColumnWidth** (Integer)
+    * The total width of the column used to display the names of the screen's settings.
+* **SliderWidth** (Integer)
+    * The width of any slider bars in the screen.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 #### Controls → Keyboard Menu (`ScreenKeyboard`)
+* **ColumnWidth** (Integer)
+    * The total width of the column used to display the names of the screen's settings.
+* **SliderWidth** (Integer)
+    * The width of any slider bars in the screen.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
 #### Controls → Configure Joystick/Gamepad Menu (`ScreenJoystick`)
 ### Options → Game Menu (`ScreenGame`)
 ### Options → Performance Menu (`ScreenPerformance`)
