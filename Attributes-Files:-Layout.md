@@ -569,8 +569,8 @@ _All of these are managed by the Killer App Mod._
     * The space allocated to display the Game Over text.
 * **FailStringSize** (Integer)
     * The text height of the Game Over text.
-* **HelpStringPos (2D Point) (KAMod),
-* **HelpStringSize (Integer)
+* **HelpStringPos** (2D Point) (KAMod),
+* **HelpStringSize** (Integer)
     * The origin position and text height of the text that tells the player either to QuickLoad, or go to the Load screen.
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
