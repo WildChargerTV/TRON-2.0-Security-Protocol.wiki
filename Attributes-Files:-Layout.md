@@ -306,7 +306,7 @@ It's important to note that this definition counts as both the base screen, as w
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-### Multiplayer → Join Internet/LAN Game Menu → Server Info Tab (`ScreenServerInfo`)
+### Server Info Tab (`ScreenServerInfo`)
 * **RefreshPos** (2D Point)
     * The upper-left origin position of the Refresh button.
 * **LeftPlayerWidth** (Integer)
@@ -437,43 +437,222 @@ It's important to note that this definition counts as both the base screen, as w
     * The width of any slider bars in the screen.
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
+
 #### Controls → Configure Joystick/Gamepad Menu (`ScreenJoystick`)
+* **HeaderFontSize** (Integer)
+    * The text height of the "Axis" and "Action" column header text.
+* **ColumnWidth** (Integer)
+    * The total width of the column used to display the names of the screen's settings.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ### Options → Game Menu (`ScreenGame`)
+* **ColumnWidth** (Integer)
+    * The total width of the column used to display the names of the screen's settings.
+* **SliderWidth** (Integer)
+    * The width of any slider bars in the screen.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ### Options → Performance Menu (`ScreenPerformance`)
+* **ColumnWidth** (Integer)
+    * The total width of the column used to display the names of the screen's settings.
+* **SliderWidth** (Integer)
+    * The width of any slider bars in the screen.
+* **DisplayRect** (Rectangle) (KAMod)
+    * The space allocated to display the Display options pop-up box.
+* **DisplayColumn** (Integer)
+    * The total width of the column used to display the names of the settings inside the Display options pop-up box. Does not include text wrapping, but does not cut off the text either.
+* **SFXRect** (Rectangle) (KAMod)
+    * The space allocated to display the Special effects options pop-up box.
+* **SFXColumn** (Integer) (KAMod)
+    * The total width of the column used to display the names of the settings inside the Special effects options pop-up box. Does not include text wrapping, but does not cut off the text either.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ## Profile Menu (`ScreenProfile`)
+* **ProfileNamePos** (2D Point) (KAMod)
+    * The upper-left origin position of the list of screen options.
+* **DialogSize** (2D Point) (KAMod)
+    * Although it functions as a Point, if set to 0, it does not set the box to the top left of the screen. More understanding is needed.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ## Subroutines Menu (`ScreenSubroutines`)
 Quite a bit of the Subroutines screen (accessed by pressing F1 ingame) has been modified by the Killer App Mod whilst making the game work in widescreen. Unless you really know what you're doing, it is not recommended to touch any of these values.  
 
 Due to the inherent complexity of the screen, it has been split up into multiple sections.
+
 ### General
+* **ClearPos** (2D Point) (KAMod)
+    * The upper-left origin position of the "Clear" button at the bottom-right corner of the screen.
+* **SysNamePos** (2D Point) (KAMod)
+    * The upper-left origin position of the name of the chapter the player is currently in.
+* **VersionSize** (Integer)
+    * The text height of the text displaying the player's current version number.
+* **VersionPos** (2D Point) (KAMod)
+    * The upper-middle origin position of the text displaying the player's current version number.
+* **OptimizerHitRect** (Rectangle)
+    * Currently unidentified function, potentially unused.
+* **Piece#** (String)
+    * The string ID of a Piece to use for the screen.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ### Tooltips
 These values concern the tooltip that appears when moving the cursor over applicable text. It seems that the position of each tooltip is predefined and not modifiable. These values manage things that apply to all tooltips.
+* **ToolTipFontSize** (Integer)
+    * The text height of the tooltip text.
+* **ToolTipTogglePos** (2D Point) (KAMod)
+    * The upper-left origin position of the setting at the bottom-right of the screen that lets the player choose whether or not tooltips should appear.
+* **ToolTipToggleFontSize** (Integer)
+    * The text height of the setting at the bottom-right of the screen that lets the player choose whether or not tooltips should appear.
+* **ToolTipTitlePos** (2D Point) (KAMod)
+    * The upper-left origin position of the "Show Tooltips:" text at the bottom-right of the screen.
+* **ToolTipTitleFontSize** (Integer)
+    * The text height of the "Show Tooltips:" text at the bottom-right of the screen.
+* **ToolTipColor** (Vector)
+    * The color of the special highlighted text at the beginning of the tooltip, confirming the definition that it is currently
+displaying.
+* **ToolTipFrameColor** (Vector)
+    * The background color used for the tooltip box. (This is NOT the color of the border.)
+* **ToolTipAlpha** (Float)
+    * The opacity of the background color used for the tooltip box.
+* **ToolTipWidth** (Float)
+    * The total width of the tooltip box.
+
 ### Build Notes
 These values concern the build note count that appears at the lower-middle section of the screen.
+* **BuildNoteCountColor** (Vector)
+    * Currently unidentified function, potentially unused.
+* **BuildNoteCountSize** (Integer)
+    * The text height of the text keeping track of the total amount of build notes that the player has collected.
+* **BuildNoteCountPos** (2D Point) (KAMod)
+    * The upper-middle origin position of the text keeping track of the total amount of build notes that the player has collected.
+* **BuildNoteCountStringId** (Integer)
+    * The string ID from [[CRES.DLL]] to display as the build note counter.
+* **BuildNoteIconSpacer** (Integer)
+    * The width of the space between the build note icon and the build note counter text.
+* **BuildNoteIconTexture** (Path String)
+    * Unused function. Although pointing it to a different texture will display the texture near the center of the screen, this is not recommended, as the position of that texture cannot change.
+* **BuildNoteIconScalar** (Float)
+    * The scale of the `BuildNoteIconTexture`.
+
 ### Arrows (KAMod)
 This is fairly self-explanatory, so instead of repeating the same thing ten times, this'll be simplified. These Rectangle values allocate the space used to display the arrows next to the five rows of skills: Health, Energy, Weapon Efficiency, Transfer Rate, and Processor. These arrows only appear when the player gets their version number upgraded, and disappear once all available build notes are spent. One line declares the left arrow, the next declares the right, and so on, and so forth.  
 _All of these are managed by the Killer App Mod._
-* ArrowLeftRect0 (Rectangle)
-* ArrowRightRect0 (Rectangle)
-* ArrowLeftRect1 (Rectangle)
-* ArrowRightRect1 (Rectangle)
-* ArrowLeftRect2 (Rectangle)
-* ArrowRightRect2 (Rectangle)
-* ArrowLeftRect3 (Rectangle)
-* ArrowRightRect3 (Rectangle)
-* ArrowLeftRect4 (Rectangle)
-* ArrowRightRect4 (Rectangle)
+* **ArrowLeftRect0** (Rectangle) (KAMod)
+* **ArrowRightRect0** (Rectangle) (KAMod)
+* **ArrowLeftRect1** (Rectangle) (KAMod)
+* **ArrowRightRect1** (Rectangle) (KAMod)
+* **ArrowLeftRect2** (Rectangle) (KAMod)
+* **ArrowRightRect2** (Rectangle) (KAMod)
+* **ArrowLeftRect3** (Rectangle) (KAMod)
+* **ArrowRightRect3** (Rectangle) (KAMod)
+* **ArrowLeftRect4** (Rectangle) (KAMod)
+* **ArrowRightRect4** (Rectangle) (KAMod)
+
 ## Save Game Menu (`ScreenSave`)
+* **SmallFontSize** (Integer)
+    * The text height of the text listing all available save games.
+* **Indent** (Integer)
+    * Determines the indent of the bounding box listing saves from the left side of `PageRect`.
+* **NameWidth** (Integer)
+    * The total width of the column listing save file names.
+* **TimeWidth** (Integer)
+    * The total width of the column listing save file creation dates.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ## Game Over Screen (`ScreenFailure`)
+* **FailStringRect** (Rectangle) (KAMod)
+    * The space allocated to display the Game Over text.
+* **FailStringSize** (Integer)
+    * The text height of the Game Over text.
+* **HelpStringPos (2D Point) (KAMod),
+* **HelpStringSize (Integer)
+    * The origin position and text height of the text that tells the player either to QuickLoad, or go to the Load screen.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ## Team Select Menu
+The Team Select Menu is more of a glorified pop-up box in the context of TRON 2.0. However, all of the traditional rules still apply, given that it remains in this section.
 ### Default (`TeamSelect`)
 This is the Team Select overlay window for Disc Arena, Disc Tournament, and Light Cycles (both Free-For-All and Team).
+* **PlayerTextColor** (Vector)
+    * The text color of whichever line is currently displaying the player's information. Includes all player stats, not just the player name.
+* **TextColor** (Vector)
+    * The text color of all the other lines that aren't displaying the player's information.
+* **FrameColor** (Vector),
+* **FrameAlpha** (Float)
+    * The background color and opacity of the bar at the top of the window holding the column names.
+* **HeaderFontSize** (Integer)
+    * The text height of the column header text.
+* **TeamRect** (Rectangle) (KAMod)
+    * The space allocated to display the list of players currently on a team.
+* **TeamColumn** (Integer),
+* **MatchesWonColumn** (Integer),
+* **PlayerColumn** (Integer) (KAMod),
+* **GamesWonColumn** (Integer) (KAMod),
+* **PingColumn** (Integer)
+    * The widths of all the columns that make up the list of players currently on a team.
+* **SpectatorRect** (Rectangle) (KAMod)
+    * The space allocated to display the list of players currently spectating the game.
+* **SpectatorColumn (Integer) (KAMod),
+* **SpectatorPingColumn (Integer)
+    * The widths of both the columns that make up the list of players currently spectating the game.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ### Team Derez (`TDMTeamSelect`)
-This is the Team Select overlay window for specifically Team Derez.
+This is the Team Select overlay window for specifically Team Derez. It's not known why this needed to be a separate screen definition, but it's fair to assume it's to account for the change in visible columns used for the player list.
+* **PlayerTextColor** (Vector)
+    * The text color of whichever line is currently displaying the player's information. Includes all player stats, not just the player name.
+* **TextColor** (Vector)
+    * The text color of all the other lines that aren't displaying the player's information.
+* **FrameColor** (Vector),
+* **FrameAlpha** (Float)
+    * The background color and opacity of the bar at the top of the window holding the column names.
+* **HeaderFontSize** (Integer)
+    * The text height of the column header text.
+* **TeamRect** (Rectangle) (KAMod)
+    * The space allocated to display the list of players currently on a team.
+* **TeamColumn** (Integer),
+* **RoundsWonColumn** (Integer) (KAMod),
+* **PlayerColumn** (Integer) (KAMod),
+* **FragsColumn** (Integer),
+* **PingColumn** (Integer)
+    * The widths of all the columns that make up the list of players currently on a team. (Frags is for the "Derezzes" column.)
+* **SpectatorRect** (Rectangle) (KAMod)
+    * The space allocated to display the list of players currently spectating the game.
+* **SpectatorColumn (Integer) (KAMod),
+* **SpectatorPingColumn (Integer)
+    * The widths of both the columns that make up the list of players currently spectating the game.
+* **Light#** (String)
+    * The string ID of a Light to use for the screen.
+
 ## Loading Screens (`LoadScreenDefault`, etc.)
 Loading screens all use the same setup, with `LoadScreenDefault` setting the default attributes that the successive loading screens override. 
  
 See the file itself for actual loading screen names, as there are way too many to list on this page. None of the individual loading screens have any unique values beyond what is defined in `LoadScreenDefault`.
+* **TitleColor** (Vector)
+    * The color of the current chapter name.
+* **LevelPos** (2D Point) (KAMod),
+* **LevelFont** (Integer),
+* **LevelSize** (Integer),
+* **LevelColor** (Vector)
+    * The upper-left origin position, font ID, text height, and color of the current level name, in that order.
+* **ContinuePos** (2D Point) (KAMod),
+* **ContinueFont** (Integer),
+* **ContinueSize** (Integer),
+* **ContinueColor** (Vector)
+    * The upper-left origin position, font ID, text height, and color of the "press any key to continue" string.
+* **PreLoopFX#** (String)
+    * The string ID of a PreLoopFX to use for the screen.
+* **LoadScale#** (String)
+    * The string ID of a LoadScale to use for the screen.
+* **PostScale#** (String)
+    * The string ID of a PostScale to use for the screen.
 
 # Credits Layout
 The `Credits` definition sets values pertaining to the game's credits sequence. This used to be positioned near the bottom of the file, but has been moved up here so that it can fit in with the rest of the screen layouts.
