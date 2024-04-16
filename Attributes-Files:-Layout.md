@@ -1197,7 +1197,7 @@ Same deal as the previous definition; pretty much only applies to the pause menu
     * The disabled color is unused by proxy, since there aren't any pause menu buttons that are ever disabled.
 
 # Custom Menu Layouts
-The custom menu definitions declare values for specific menus that may override values set under `GenericMenu`.
+The custom Menu definitions declare values for specific menus that may override values set under `GenericMenu`.
 
 ## `MenuPlayer`
 Currently unidentified.
@@ -1208,19 +1208,73 @@ Currently unidentified.
 * **PopupFrame** (Path String)
 
 # Dialog Box Layout
+The `DialogBox` definition is currently unidentified. Because all spoken lines in TRON 2.0 are provided through subtitles by default, it's not confirmed that these are even used. Awaiting confirmation.
 
 # Message Queues
+The `MessageQueue` definitions specify data for various message queues in the game.
+
+_Incomplete documentation_: These are for chat windows and other text areas that require message history to be stored, I think. Chat tests will be performed at a later date.
 
 # Mission Text Layout
+The `MissionText` definition sets the values that manage the "system log"-esque typed text in the upper-left quadrant of the screen.
+* **Font** (Integer),
+* **FontSize** (Integer) (KAMod),
+* **TextColor** (Vector)
+    * The font ID, text height, and default color of the mission text.
+* **NumLines** (Integer)
+    * The amount of text lines that can be typed out before playing the `ScrollSound`, since mission text doesn't actually scroll.
+* **LetterDelay** (Float)
+    * The time, in seconds, to wait between each typed _letter_ of the mission text.
+* **LineScrollTime** (Float)
+    * The time, in seconds, to wait between each typed _line_ of the mission text.
+* **FadeDelay** (Float)
+    * The time, in seconds, to wait before fading out completed mission text scripts.
+* **FadeTime** (Float)
+    * The time, in seconds, reserved to fade out the mission text.
+* **Pos** (2D Point)
+    * The upper-left origin position of the mission text.
+* **TypeSound** (Path String)
+    * The sound effect played while a line is being typed.
+* **ScrollSound** (Path String)
+    * The sound effect played when a text line has finished being typed.
 
 # Subtitle Layout
+The `Subtitle` definition sets values pertaining to the subtitles in the game. (Surprising, huh?)
+* **Font** (Integer),
+* **FontSize** (Integer)
+    * The font ID and text height of the subtitle text.
+* **NumLines** (Integer)
+    * The amount of text lines that the screen can display at once.
+* **LineScrollTime** (Float)
+    * The amount of time, in seconds, taken to scroll a single line, for the longer subtitles that require it.
+* **Width** (Integer),
+* **Pos** (2D Point)
+    * The width and upper-left origin position of the subtitle text displayed in cutscenes or other cinematics.
+* **FullScreenWidth** (Integer),
+* **FullScreenPos** (2D Point)
+    * The width and upper-left origin position of the subtitle text displayed during gameplay. 
 
 # Scores Layout
+The `Scores` definitions assign values pertaining to score displays in Multiplayer. By default, the window is accessed by holding the Tab key.
+
+Note that although all of the below definition groups use the same values, the Scores definition is not considered a list of defaults. It is not known what the basic Scores definition group is even for (yet).
+
+_Documentation of this section is on hold until I can drag another poor soul to sit in a multiplayer server and play disc games so I can actually get into those lobbies and see the score windows..._
 
 # Screen Overlays
+The `Overlay` definition assigns the set of overlays that the game can reference at any time. In the case of TRON 2.0, this only concerns the scopes for the LOL and Triangulate subroutines.
+
+Documentation is awaiting further testing.
+* **Scale#** (Float)
+* **Sprite#** (Path String)
+* **Model#** (Path String)
+* **Skin#** (Path String)
+* **Anim#** (String)
+* **Renderstyle#** (Path String)
+* **Alpha#** (Float)
 
 # Menu Piece Layout
-The MenuPiece definitions assign values that create, as the name implies, menu pieces, which (assumedly) are neat little packages of textures/models that make animated menu elements easier to implement.
+The `MenuPiece` definitions assign values that create, as the name implies, menu pieces, which (assumedly) are neat little packages of textures/models that make animated menu elements easier to implement.
 
 It's likely most of these have references in the source code, so it is strongly not recommended to change any existing menu pieces.
 * **Name** (String)
@@ -1248,7 +1302,7 @@ It's likely most of these have references in the source code, so it is strongly 
     * The layer on which this model exists, for rendering order purposes (some games also refer to this as the "Z Layer"). Elements with lower numbers are rendered first, and behind  whichever layers come after, regardless of their actual position in the menu.
 
 # Screen Character Layout
-The Character element has one purpose: to display a spinning view of the currently equipped Player & Light Cycle model.
+The `Character` element has one purpose: to display a spinning view of the currently equipped Player & Light Cycle model.
 
 In TRON 2.0, because these elements are used exclusively in player customization Screens, they need to be able to dynamically change to show whatever model or skin the player selects. They also need to be spinning. As a result, in both value sets, pretty much all of these values (except for `Name` and `Pos`) are just placeholders that the game will override internally when they are loaded.
 * **Name** (String)
@@ -1265,7 +1319,7 @@ In TRON 2.0, because these elements are used exclusively in player customization
     * The initial rotation of the Character element, on the X axis.
 
 # Screen Lights Layout
-The Light definitions assign values that create light objects used in screens. Because pretty much all screens are technically rendered as 3D spaces, any 3D models that render inside that screen will need a light in order to display as they normally would ingame. The only major exceptions are loading screens, which consist entirely of 2D elements.
+The `Light` definitions assign values that create light objects used in screens. Because pretty much all screens are technically rendered as 3D spaces, any 3D models that render inside that screen will need a light in order to display as they normally would ingame. The only major exceptions are loading screens, which consist entirely of 2D elements.
 
 Pretty much all screens in TRON 2.0 use the first definition Light0 as its light. Light1 is used exclusively by the Player Setup screen, and Light2 is completely unused.
 * **Name** (String)
@@ -1278,7 +1332,7 @@ Pretty much all screens in TRON 2.0 use the first definition Light0 as its light
     * The effective distance of the light from its origin point.
 
 # Screen FX Layout
-The FX definitions assign values that create effect objects used in screens. It's not known where the effects themselves originate when referenced here.
+The `FX` definitions assign values that create effect objects used in screens. It's not known where the effects themselves originate when referenced here.
 
 Most of these FX are used in menu screen transitions, in the [[Screen Transitions|Attributes Files: Layout#Screen Transitions]] section of this file.
 * **Name** (String)
@@ -1293,7 +1347,7 @@ Most of these FX are used in menu screen transitions, in the [[Screen Transition
         * `1`: The FX will loop indefinitely.
 
 # Decision Window Layout
-The DecisionWindow definition assigns values for the window showing gameplay choices to the player. This is the window that appears at the lower-left corner of the screen to display things like Archive Bin items.
+The `DecisionWindow` definition assigns values for the window showing gameplay choices to the player. This is the window that appears at the lower-left corner of the screen to display things like Archive Bin items.
 * **Pos** (2D Point)
     * The currently unidentified origin position of the window.
 * **Width** (Integer)
@@ -1321,13 +1375,13 @@ The DecisionWindow definition assigns values for the window showing gameplay cho
         * `1`: The window will be closed after a selection is made.
 
 # Screen Transitions
-The Transition definitions assign values that manage transitions between menu screens. All transitions take precedence over default menu screen FX values, so if a screen has a transition defined here, any FX values it has are ignored in favor of these.
+The `Transition` definitions assign values that manage transitions between menu screens. All transitions take precedence over default menu screen FX values, so if a screen has a transition defined here, any FX values it has are ignored in favor of these.
 
-When a transition occurs, the IntroFX/ShortIntroFX is played first, followed by the LoopFX. If there is no IntroFX/ShortIntroFX, then the LoopFX will begin immediately.
+When a transition occurs, the `IntroFX`/`ShortIntroFX` is played first, followed by the `LoopFX`. If there is no `IntroFX`/`ShortIntroFX`, then the `LoopFX` will begin immediately.
 
-Although ShortIntroFX values are considered alternatives to IntroFX for screens that are viewed more frequently, it appears that in TRON 2.0 this is entirely redundant, since pretty much every transition that has both of these values usually make them run the exact same FX.
+Although `ShortIntroFX` values are considered alternatives to `IntroFX` for screens that are viewed more frequently, it appears that in TRON 2.0 this is entirely redundant, since pretty much every transition that has both of these values usually make them run the exact same FX.
 
-All of these values are Strings that need the names of the screens & FX to use. Both must have been defined in their respective sections of this file beforehand - the "Screen Layout" section for screens, and the "Screen FX Layout" section for FX. 
+All of these values are Strings that need the names of the screens & FX to use. Both must have been defined in their respective sections of this file beforehand - the [[Screen Layout|Attributes Files: Layout#Screen Layout]] section for screens, and the [[Screen FX Layout|Attributes Files: Layout#Screen FX Layout]] section for FX. 
 
 Any duplicate Transition definitions are ignored, in favor of using the FIRST defined one and not the last.
 * **TransitionFrom** (String),
