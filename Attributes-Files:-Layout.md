@@ -1011,6 +1011,13 @@ Understanding how these I/O Nodes work ingame is a bit difficult, so it's unlike
 
 # Single String
 The `SingleString` definition prints a persistent announcement to the screen in multiplayer. This is the big yellow text that usually shows up between rounds or between games.
+* **Position** (2D Point) (KAMod),
+* **DiscMPPosition** (2D Point) (KAMod)
+    * The upper-left origin position of the text. For Disc Arena and Disc Tournament modes, use `DiscMPPosition`. For all other modes, use `Position`.
+* **Font** (Integer),
+* **FontSize** (Integer),
+* **FontColor** (Vector)
+    * The font ID, pixel height, and color of the text.
 
 # Utility Subroutine Chooser
 Definition name: `SubroutineChooser`  
@@ -1020,33 +1027,185 @@ This is a currently unidentified value set that, based on its name, is probably 
 The `ProgressBox` definition manages the pop-up box accessed by pressing and holding the Tab key. This box displays all of the objectives the player has received, whether completed or otherwise, on the current map. It appears toward the bottom-left corner of the screen.
 
 Note that this does not apply to chooser boxes that appear in the same place (e.g. the prompts to skip tutorials).
-## UV Box Values
-There's a lotta stuff to look at here. For now just know it's responsible for holding all the stuff in the box exactly where it is.
+* **ProgressRect** (Rectangle)
+    * The space allocated to display the objective progress window.
+* **HUDOffset** (Integer)
+    * Currently unidentified function, potentially unused.
+* **TitleFont** (Integer),
+* **TitleFontSize** (Integer) (KAMod),
+* **TitleAlpha** (Float),
+* **TitleColor** (Vector)
+    * The font ID, pixel height, opacity, and color of both the "Objective" header and the "Tasks" subheader.
+* **ObjectiveFont** (Integer),
+* **ObjectiveFontSize** (Integer) (KAMod)
+    * The font ID and pixel height of all objective text.
+* **ObjectiveAlpha** (Float),
+* **ObjectiveColor** (Vector)
+    * The opacity and color of incomplete objective text.
+* **CompletedObjectiveAlpha** (Float),
+* **CompletedObjectiveColor** (Vector)
+    * The opacity and color of complete objective text.
+* **SecondaryObjectiveAlpha** (Float),
+* **SecondaryObjectiveColor** (Vector)
+    * The opacity and color of secondary objective text.
+* **ObjectiveSpacing** (Integer)
+    * The height of the text spacing between objectives, if multiple are displayed.
+
+### UV Box Values
+There's a lotta stuff to look at here. For now just know it's responsible for holding all the stuff in the boxes exactly where they are. Awaiting further research.
+* **UVBoxLeftInset**
+* **UVBoxLeftFullInset**
+* **UVBoxLeftBigInset**
+* **UVBoxLeftBigFullInset**
+* **UVSeparator**
+* **UVProgressEmpty**
+* **UVProgressFull**
+* **UVFrameTopLeft**
+* **UVFrameTop**
+* **UVFrameTopRight**
+* **UVFrameLeft**
+* **UVFrameCenter**
+* **UVFrameRight**
+* **UVFrameBottomLeft**
+* **UVFrameBottom**
+* **UVFrameBottomRight**
+* **UVBoxTopLeft**
+* **UVBoxTop**
+* **UVBoxTopRight**
+* **UVBoxLeft**
+* **UVBoxCenter**
+* **UVBoxRight**
+* **UVBoxBottomLeft**
+* **UVBoxBottom**
+* **UVBoxBottomRight**
 
 # Procedural Indicator
 The `ProceduralHUD` definition is responsible for listing subroutines that are active underneath the currently equipped weapon, along the right side of the screen. Holding the Tab key also shows the names of those subroutines.
+* **FrameTex** (Path String)
+    * The texture used for the frame around each active subroutine.
+* **TopBound** (Integer)
+    * Currently unidentified function, potentially unused.
+* **Font** (Integer),
+* **FontSize** (Integer),
+* **Alpha** (Float),
+* **Color** (Vector)
+    * The font ID, pixel height, opacity, and color of the text that names each active subroutine when the player holds the Tab key.
+* **Spacing** (Integer)
+    * The amount of vertical space between each procedural.
+* **IconWidth** (Integer),
+* **IconHeight** (Integer)
+    * The width and height of each procedural.
+* **IconOffset** (Integer)
+    * The offset of the procedural indicator from the right side of the screen.
+
 ## Progress Bar Settings
+This appears to be responsible for the progress bar that is shown when a subroutine is being identified/disinfected, or when a memory block is being defragged. Awaiting further testing.
+* **EmptyBarTex** (Path String),
+* **FullBarTex** (Path String)
+    * The textures to display for the empty and full segments of the progress bar, respectively.
+* **PBarXOffset** (Integer),
+* **PBarYOffset** (Integer)
+    * The horizontal and vertical offsets of the progress bar.
+**PBarWidth** (Integer),
+**PBarHeight** (Integer)
+    * The width and height of the progress bar.
+* **StringXOffset** (Integer),
+* **StringYOffset** (Integer)
+    * The horizontal and vertical offsets of unidentified text.
 
 # Textured Frames Layout
-The `TexturedFrame` defitions can be used by practically any HUD element in order to draw a nicely textured box or frame on screen. The game obviously uses these to some degree, just not here. Not in this file, anyway. Not entirely.
+The `TexturedFrame` defitions can be used by practically any HUD element in order to draw a nicely textured box or frame on screen. The game obviously uses these to some degree, just not here. Not in this file, anyway. Not entirely. Awaiting further testing.
+* **Name** (String),
+* **Texture** (Path String)
+    * The name and used texture of the textured frame.
+* **Hollow** (Boolean Integer)
+    * Untested. Assumed:
+    * Tells the game if the textured frame is hollow.
+* **Inscribe** (Integer),
+* **Margins** (Integer)
+    * Untested.
+
+### UV Box Values
+* **UVTopLeft**
+* **UVTop**
+* **UVTopRight**
+* **UVLeft**
+* **UVCenter**
+* **UVRight**
+* **UVBottomLeft**
+* **UVBottom**
+* **UVBottomRight**
 
 # Menu Layout
 The `Menu` definition declares default values that are shared by all in-game menus, and cannot be overridden by specific menus.
 
 This definition - which was from Monolith - is pretty deceptive. Most of the values here are for the pause menu, and the ones that aren't confirmed to be for the pause menu are unconfirmed to be even used at all. Sure, they're never overridden by anything else. But that could just be because nothing else uses them in the first place.
+* **Position** (Integer)
+    * This is less of a position and more of an offset, since it's an integer instead of a 2D point. It's the offset of the body of the pause menu from the left side of the screen - but scalable, unlike most offsets.
+* **Size** (Dimension) (KAMod)
+    * The defined width and height of the body of the pause menu.
+* **Frame** (Path String),
+* **FrameTip** (Path String)
+    * The textures used to display the body of the pause menu. FrameTip is used to show the fading out at the bottom of the menu.
+* **BarPosition** (2D Point)
+    * The upper-left origin position of the bar at the top of the pause menu.
+* **BarSize** (Dimension)
+    * The defined width and height of the bar at the top of the pause menu.
+* **BarFont** (Integer),
+* **BarFontSize** (Integer)
+    * The font ID and text height of the tab buttons on the pause menu bar.
+* **BarSpacing** (Integer)
+    * The horizontal line spacing between each of the buttons on the pause menu bar. Also applies to the spacing of the first item from the left side of the bar.
+* **BarSelectColor** (Vector)
+    * The text color of the buttons on the pause menu bar, when highlighted.
+* **Bar** (Path String),
+* **BarTip** (Path String)
+    * The textures used to display the bar at the top of the pause menu. BarTip is used to show the fading out to the bar's right side.
+* **SlideInTime** (Float),
+* **SlideOutTime** (Float)
+    * The amount of time, in seconds, that it takes to display the entry and exit sliding animations for the pause menu.
+* **SlideInSound** (Path String),
+* **SlideOutSound** (Path String)
+    * The sounds used for opening and closing the pause menu.
+* **UpArrow** (Path String),
+* **UpArrowH** (Path String)
+    * The textures used for the menu's up arrow, when not highighted and highlighted respectively.
+* **DownArrow** (Path String),
+* **DownArrowH** (Path String)
+    * The textures used for the menu's down arrow, when not highlighted and highlighted respectively.
+* **SelectedColor** (Vector),
+* **NonSelectedColor** (Vector),
+* **DisabledColor** (Vector)
+    * The text color for not hightlighted, highlighted, and disabled text respectively.
 
 # Generic Menu Layout
 The `GenericMenu` definition declares default values that are shared by all in-game menus, but can be overridden by specific menus.
 
 Same deal as the previous definition; pretty much only applies to the pause menu, and whatever values aren't might not be used at all. Further clarification may be needed.
+* **Size** (Dimension) (KAMod)
+    * Currently unidentified function, but definitely used.
+* **FontSize** (Integer) (KAMod)
+    * The text height of the buttons on the body of the pause menu.
+* **TitleSize** (Integer) (KAMod)
+    * The text height of any title text on the pause menu. Potentially unused.
+* **Indent** (Dimension)
+    * The indent, both horizontal and vertical, of the buttons on the body of the pause menu.
+* **SelectedColor** (Vector),
+* **NonSelectedColor** (Vector),
+* **DisabledColor** (Vector)
+    * The text color of the buttons on the body of the pause menu, when highlighted, not highlighted, and disabled, respectively.
+    * The disabled color is unused by proxy, since there aren't any pause menu buttons that are ever disabled.
 
 # Custom Menu Layouts
 The custom menu definitions declare values for specific menus that may override values set under `GenericMenu`.
+
 ## `MenuPlayer`
 Currently unidentified.
-
-# Miscellaneous Layout
-The `Miscellaneous` definition sets values for interface components not covered under other definitions.
+* **Size** (Dimension)
+* **NameWidth** (Integer)
+* **LevelWidth** (Integer)
+* **PopupSize** (Dimension)
+* **PopupFrame** (Path String)
 
 # Dialog Box Layout
 
@@ -1061,21 +1220,105 @@ The `Miscellaneous` definition sets values for interface components not covered 
 # Screen Overlays
 
 # Menu Piece Layout
+The MenuPiece definitions assign values that create, as the name implies, menu pieces, which (assumedly) are neat little packages of textures/models that make animated menu elements easier to implement.
+
+It's likely most of these have references in the source code, so it is strongly not recommended to change any existing menu pieces.
+* **Name** (String)
+    * The programmer-friendly name for the menu piece.
+* **Model** (Path String)
+    * The model used for the menu piece. A menu piece cannot have multiple model definitions.
+* **Skin#** (Path String)
+    * The skin used for the menu piece. A menu piece can have multiple skin definitions.
+* **RenderStyle#** (Path String)
+    * The render style used for the menu piece. A menu piece can have multiple render style definitions.
+* **Pos** (3D Point)
+    * The origin position of the menu piece. 
+    * Monolith says this value must not be used if the menu piece has a `ParentPiece` defined, but most of the menu pieces below seem to ignore this supposed rule, so...
+* **IntroAnim** (String)
+    * The name of the intro animation that the menu piece will use.
+    * If there is an intro animation, the game attempts to play that animation, and then play the loop animation. If a `LoopAnim` is specified, the game will attempt to play that specific animation rather than the animation called "loop".
+* **LoopAnim** (String)
+    * The name of the loop animation that the menu piece will use. If a menu piece does not have this value, it defaults to using the LoopAnim named "loop".
+    * _Fun fact_: Monolith's original documentation states that if you want to play a specific loop animation, just declare it in this field, and quote, "all sorts of happiness will come to you".
+* **ParentPiece** (String)
+    * The name of the parent piece that the menu piece will attach itself to. Leave out this value if none exists.
+* **ParentSocket** (String)
+    * The name of the parent socket that the menu piece will attach itself to. Leave out this value if none exists.
+* **Layer** (Integer)
+    * The layer on which this model exists, for rendering order purposes (some games also refer to this as the "Z Layer"). Elements with lower numbers are rendered first, and behind  whichever layers come after, regardless of their actual position in the menu.
 
 # Screen Character Layout
 The Character element has one purpose: to display a spinning view of the currently equipped Player & Light Cycle model.
 
-In TRON 2.0, because these elements are used exclusively in player customization Screens, they need to be able to dynamically change to show whatever model or skin the player selects. They also need to be spinning. As a result, in both value sets, pretty much all of these values (except for the name and position) are just placeholders that the game will override internally when they are loaded.
+In TRON 2.0, because these elements are used exclusively in player customization Screens, they need to be able to dynamically change to show whatever model or skin the player selects. They also need to be spinning. As a result, in both value sets, pretty much all of these values (except for `Name` and `Pos`) are just placeholders that the game will override internally when they are loaded.
+* **Name** (String)
+    * The name of the Character element.
+* **Model** (Path String)
+    * The model to use for the Character element. Must be in .LTB format.
+* **Skin#** (Path String)
+    * The texture to use for the skin of the Character element. Must be in .DTX format.
+* **Pos** (3D Point)
+    * The origin position of the Character element.
+* **Scale** (Float)
+    * The initial scale of the Character element.
+* **Rotation** (Float)
+    * The initial rotation of the Character element, on the X axis.
 
 # Screen Lights Layout
 The Light definitions assign values that create light objects used in screens. Because pretty much all screens are technically rendered as 3D spaces, any 3D models that render inside that screen will need a light in order to display as they normally would ingame. The only major exceptions are loading screens, which consist entirely of 2D elements.
 
 Pretty much all screens in TRON 2.0 use the first definition Light0 as its light. Light1 is used exclusively by the Player Setup screen, and Light2 is completely unused.
+* **Name** (String)
+    * The programmer-friendly name for the light object.
+* **Pos** (3D Point)
+    * The origin position for the light object.
+* **Color** (Vector)
+    * The color of the light itself.
+* **Radius** (Float)
+    * The effective distance of the light from its origin point.
 
 # Screen FX Layout
+The FX definitions assign values that create effect objects used in screens. It's not known where the effects themselves originate when referenced here.
+
+Most of these FX are used in menu screen transitions, in the [[Screen Transitions|Attributes Files: Layout#Screen Transitions]] section of this file.
+* **Name** (String)
+    * The programmer-friendly name for the FX object.
+* **FXName** (String)
+    * The name of the FX to display.
+* **Pos** (3D Point)
+    * The origin position of the FX object.
+* **Loop** (Boolean Integer)
+    * Specifies whether or not the FX will loop when displayed.
+        * `0`: The FX will not loop.
+        * `1`: The FX will loop indefinitely.
 
 # Decision Window Layout
 The DecisionWindow definition assigns values for the window showing gameplay choices to the player. This is the window that appears at the lower-left corner of the screen to display things like Archive Bin items.
+* **Pos** (2D Point)
+    * The currently unidentified origin position of the window.
+* **Width** (Integer)
+    * The total width of the window.
+**Font** (Integer),
+**FontSize** (Integer),
+**TextColor** (Vector)
+    * The font ID, text height, and color of the window text.
+* **TextOffset** (2D Point)
+    * The offset of the text from the left side of the window.
+* **Frame** (Path String)
+    * The texture to use for the window frame.
+* **Hollow** (Integer),
+* **Inscribe** (Integer)
+    * Currently unidentified functions, potentially unused.
+* **NumColumns** (Integer)
+    * The number of columns to use for the window.
+* **RemoveItems** (Boolean Integer)
+    * Determines whether a row of the window is removed or not when an option is selected.
+        * `0`: All available selections will remain persistent.
+        * `1`: Selected rows will be removed.
+* **RemoveWindow** (Boolean Integer)
+    * Determines whether the window is closed or not when an optionis selected. A window will still be closed if all rows are removed.
+        * `0`: The window will remain open after a selection is made.
+        * `1`: The window will be closed after a selection is made.
 
 # Screen Transitions
 The Transition definitions assign values that manage transitions between menu screens. All transitions take precedence over default menu screen FX values, so if a screen has a transition defined here, any FX values it has are ignored in favor of these.
@@ -1087,3 +1330,17 @@ Although ShortIntroFX values are considered alternatives to IntroFX for screens 
 All of these values are Strings that need the names of the screens & FX to use. Both must have been defined in their respective sections of this file beforehand - the "Screen Layout" section for screens, and the "Screen FX Layout" section for FX. 
 
 Any duplicate Transition definitions are ignored, in favor of using the FIRST defined one and not the last.
+* **TransitionFrom** (String),
+* **TransitionTo** (String)
+    * The name of the screen layout either to transition from or to. Every transition must define at least one of these two values. Transitions with both of these values defined take the highest priority for the transition between those two menu screens.
+    * Transitions that have only a "From" value become the default transition when leaving that menu screen.
+    * Transitions that have only a "To" value become the default transition when entering that menu screen, basically replacing any `IntroFX` that the menu screen may have had prior.
+* **IntroFX#** (String),
+* **ShortIntroFX#** (String),
+* **LoopFX#** (String)
+    * The name of each FX to use for its respective function, as detailed above.
+
+# Miscellaneous Layout
+The `Miscellaneous` definition sets values for interface components either not covered under other definitions, or couldn't be properly implemented in the definition they belong to.
+
+Because it's difficult to pinpoint where each of these individual values are, documentation here will be completed during a separate round of testing. Until then, it cannot be confirmed whether or not any of them are used or not.
