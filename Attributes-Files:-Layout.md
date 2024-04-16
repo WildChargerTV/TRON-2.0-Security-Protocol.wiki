@@ -692,14 +692,94 @@ The layout has been split into multiple sections, for everyone's convenience.
 
 ## General
 These are the HUD elements that either apply to the entire HUD, didn't fall under any of the other categories, or weren't complex enough to get their own section.
+* **LayoutName** (Integer)
+    * The string ID used to identify the layout configuration.
+    * DO NOT CHANGE - The String ID does NOT reference CRES.DLL, and the actual source is not known.
+* **UseAmmoBar** (Boolean Integer)
+    * Determines if the ammo display is visible or not.
+    * TRON 2.0 does not use traditional ammo, so this should always be set to 0.
+        * `0`: The ammo bar is hidden.
+        * `1`: The ammo bar is visible.
+* **ArmorOffset** (2D Point)
+    * The offset of the armor display from the lower-right corner of the screen. This is the graphic that tells the player what pieces of armor they currently have equipped.
+
 ## Health & Energy
 These are self-explanatory - they control the Health & Energy bars. Does not include the Permissions ring between them.
+* **BarHeight** (Integer) (KAMod)
+    * The total height used for the Health & Energy bars.
+* **HealthBarWidth** (Integer),
+* **EnergyBarWidth** (Integer)
+    * The total width used for the Health & Energy bars.
+* **HealthTex** (Rectangle)
+    * The space allocated to display the Health bar foreground (the bright red layer).
+* **HealthFGOffset** (2D Point)
+    * The offset of the Health bar foreground (the bright red layer) from the lower-middle point of the screen.
+* **HealthBGTex** (Rectangle)
+    * The space allocated to display the Health bar background (the dark red layer as well as the little blue line around it).
+* **HealthBGOffset** (2D Point)
+    * The offset of the Health bar background (the dark red layer as well as the little blue line around it) from the lower-middle point of the screen.
+* **EnergyTex** (Rectangle)
+    * The space allocated to display the Energy bar foreground (the bright green layer).
+* **EnergyFGOffset** (2D Point)
+    * The offset of the Energy bar foreground (the bright green layer) from the lower-middle point of the screen.
+* **EnergyBGTex** (Rectangle)
+    * The space allocated to display the Energy bar background (the dark green layer as well as the little blue line around it).
+* **EnergyBGOffset** (2D Point)
+    * The offset of the Energy bar background (the dark green layer as well as the little blue line around it) from the lower-middle point of the screen.
+* **TextHeight** (Integer)
+    * The text height of the Health & Energy indicator text.
+* **HealthEnergyFont** (Integer),
+* **HealthEnergyFontSize** (Integer)
+    * The font ID and text height of the Health & Energy indicators.
+* **HealthTextOffset** (2D Point),
+* **EnergyTextOffset** (2D Point)
+    * The offset of the Health & Energy indicators from the lower-middle point of the screen.
+
 ## Permission Set Indicator
 This is the permission ring at the center of the screen. It's unique in that it's one of the few elastic elements - meaning the width and height can be different and the entire HUD element is able to scale accordingly.
+* **PsetOffset** (2D Point)
+    * The offset of the permission set indicator from the lower-middle point of the screen.
+* **PsetWidth** (Integer),
+* **PsetHeight** (Integer)
+    * The width and height of the permission set indicator.
+
 ## Weapon Indicator
 This is just the small single box at the top-right corner of the screen that lets the player know what their currently equipped weapon is. Not to be confused with the Weapon Chooser.
+* **WeaponIndicatorAnimTime** (Float)
+    * Unknown function. It has something to do with the transition between seeing all of the weapons to just seeing the currently equipped one, but changing this value did not really make it easier to understand.
+* **WeaponIndicatorOffset** (2D Point)
+    * The offset of the currently equipped weapon indicator from the (almost) upper-left corner of the screen.
+* **WeaponIndicatorIconOffset** (2D Point)
+    * The offset of the currently equipped weapon's icon from the lower-right corner of the indicator box that contains it.
+
 ## Weapon Chooser
 This is the larger graphic that appears when the player wants to change their currently equipped weapon. Not to be confused with the Weapon Indicator.
+* **ChooserTex** (Path String),
+* **ChooserTexHi** (Path String)
+    * The texture used as the background box for an available weapon, when not highlighted and highlighted respectively.
+    * `ChooserTexHi` is inherited by the Weapon Indicator.
+* **ChooserCorruptTex** (Path String),
+* **ChooserCorruptTexHi** (Path String)
+    * The texture used as the background box for an available, but corrupted weapon, when not highlighted and highlighted respectively.
+* **ChooserEmptyTex** (Path String)
+    * The texture used as the background box for an unavailable weapon, when not highlighted. Only appears when the player has insufficient energy to use that weapon.
+* **ChooserEmptyTexHi** (Path String)
+    * The texture used as the background box for an unavailable weapon, when highlighted. The player isn't able to highlight weapons they can't use, so this is technically an unused value.
+* **ChooserTextColor** (Vector),
+* **ChooserTextSize** (Integer)
+    * The color and text height of the string displaying the name of the currently highlighted weapon.
+* **ChooserBoxSize** (Dimension) (KAMod)
+    * The defined width and height of each available weapon box. Does not affect the texture size, just the box itself.
+* **ChooserSpacing** (Dimension)
+    * The defined width and height of the spacing between each available weapon box.
+* **ChooserIconOffset** (2D Point)
+    * The offset of an available weapon's icon from the lower-right corner of the chooser box that contains it.
+* **ChooserMargin** (2D Point)
+    * The (scalable?) offset of the weapon chooser from the upper-right corner of the screen.
+* **ClassNumber#** (Path String),
+* **ClassNumberHi#** (Path String)
+    * These point to the textures used to indicate the numbers of the available weapon classes (4 in total), when not highlighted and highlighted respectively.
+
 ## New Objective Indicator
 I'm leaving this in, but not sure if it's actually used, assuming that it references the UPDATE_FLASH texture. It doesn't seem to be visible anywhere.
 * **ObjectiveOffsetChris** (2D Point)
@@ -713,30 +793,159 @@ I'm leaving this in, but not sure if it's actually used, assuming that it refere
 These are for the pings that pop up on the left side of the screen when certain events happen, like getting new subroutines, getting an I/O node message, or getting a new objective.
 
 See the [[Pings|Attributes Files#Pings]] file for more information, as this HUD element ties in with that file directly.
+* **PingIconSize** (Dimension) (KAMod)
+    * The defined width and height of the ping icon boxes. Does not affect the texture size, just the boxes themselves.
+* **PingStartPoint** (2D Point) (KAMod)
+    * The upper-left origin position of the ping list.
+* **PingSpacing** (Dimension)
+    * The defined width and height of the spacing between ping icon boxes.
+* **PingBlinkCount** (Integer)
+    * The amount of times a ping will blink when it pops up.
+
 ## Crosshair Text Elements
 This isn't about the crosshair itself; rather, it's meant to be for the stuff around the crosshair. The Activation Text is the yellow text beneath the crosshair that shows up when something can be interacted with, and the Info Text is... something.
+
+Research on the Info Text is incomplete, so definitions for values relating to it are currently unavailable.
+* **ActivationTextPos** (2D Point) (KAMod),
+* **ActivationTextSize** (Integer)
+    * The upper-left origin position and text height of the activation text.
+* **ActivationTextJustify** (Integer)
+    * The justification value of the activation text.
+    * It is not currently known what exactly this means in context.
+* **ActivationTextAlpha** (Float),
+* **ActivationTextColor** (Vector)
+    * The opacity and text color of enabled activation text.
+* **ActivationTextDisAlpha** (Integer?),
+* **ActivationTextDisColor** (Vector)
+    * The opacity and text color of disabled activation text.
+    * It is not presently known if this is accessible in-game.
+* **InfoTextPos** (2D Point) (KAMod)
+* **InfoTextSize** (Integer)
+* **InfoTextWidth** (Integer)
+* **InfoTextJustify** (Integer)
+* **InfoTextAlpha** (Integer?)
+* **InfoTextColor** (Vector)
+* **InfoTextBadAlpha** (Integer?)
+* **InfoTextBadColor** (Vector)
+
 ### Data Log
 This HUD element is currently unidentified, potentially unused. Subject to further testing.
+* **DataLogRect** (Rectangle)
+* **DataLogFontSize** (Integer)
+* **DataLogHeaderFontSize** (Integer)
+* **DataLogFrame** (Path String)
+
 ### Profiler Subroutine Text
 This is the text for the Profiler subroutine. By default, appears roughly to the right of the crosshair.
+* **ProfilerPos** (2D Point)
+    * The lower-right origin position of the Profiler text.
+* **ProfilerTextSize** (Integer)
+    * The text height of the Profiler text.
+
 ### LOL & Triangulate Subroutine Zoom Values
 The exact unit of measurement used for the FOV zoom is unknown, but the effect is consistent. When Triangulate is equipped, the game moves between the three zoom values for Triangulate. When the LOL is equipped, the game uses the single zoom value for the LOL.
 
 When BOTH subroutines are equipped, and the player zooms in with the LOL, it will initially use the LOL zoom value; however, if the player zooms in further and then zooms back out to the first value, the game will instead use the first Triangulate value rather than going back to the LOL value. This resets every time the zoom is exited.
+* **FOVZoomLOL** (Float)
+    * The designated FOV zoom value when the player scopes in with the LOL.
+* **FOVZoomTriangulate#** (Float)
+    * The designated FOV zoom values when the player scopes in with Triangulate. 3 maximum values permitted.
+
 ## Light Cycle HUD Elements
 The HUD is completely different while using a Light Cycle. Luckily, this is one of the very few areas where Monolith provided the exact definition for all of these values!
+
 ### Powerup Indicator
 This is the element that displays the icon of the powerup currently available to the player.
+* **PowerupIconPos** (2D Point)
+    * The "true center" origin position of the player's currently stored powerup icon.
+* **PowerupIconTexture#** (Path String)
+    * The textures used to display the icon for each powerup.
+    * The textures correspond to the in-game powerups as follows:
+        * Powerup 0: Shield Break
+        * Powerup 1: Turbo Boost
+        * Powerup 2: Wall Spike
+        * Powerup 3: Missile
+        * Powerup 4: Wall Extender
+        * Powerup 5: Turbo Curse
+        * Powerup 6: Grab
+        * Powerup 7: Wall Reset
+        * Powerup 8: Force Use
+
 ### Lives
 Lives are only used in the Single Player Light Cycle Circuits.
+* **LivesIconPos** (2D Point)
+    * The upper-right origin position of the lives icon.
+* **LivesTextOffset** (Integer)
+    * The offset of the lives text to the left of the lives icon.
+* **LivesTextHeight** (Integer)
+    * The text height of the lives text.
+
 ### Roster
 This is the list showing the remaining competitors in the current race.
+* **RosterPosition** (2D Point) (KAMod)
+    * The upper-left origin position of the entire roster list.
+* **RosterTextHeight** (Integer)
+    * The text height of the names on the roster.
+* **RosterTextOffset** (Integer)
+    * The offset of the roster names to the left of their respective icons.
+* **RosterLineOffset** (Integer)
+    * The vertical spacing between roster lines.
+* **RosterEnableIconScaling** (Boolean Integer)
+    * Decides whether roster icon scaling is enabled or not.
+* **RosterIconBaseSizeIfScalingIsEnabled** (Dimension) (KAMod)
+    * The defined minimum width and height of a roster icon. Only used if `RosterEnableIconScaling` is set to 1.
+
 ### Intro
 Currently unidentified, but very likely used.
+* **IntroMasterPos** (2D Point)
+    * The upper-middle origin position of the intro frame.
+* **IntroVFrameBorder** (Integer),
+* **IntroHFrameBorder** (Integer)
+    * The vertical and horizontal distance between the intro text and frame.
+* **IntroTitleHeight** (Integer),
+* **IntroEntryHeight** (Integer)
+    * The text height of the title and entry text.
+* **IntroTitleSpace** (Integer)
+    * The vertical space between the title and the top of the first entry.
+* **IntroEntrySpace** (Integer)
+    * The vertical spacing between entries.
+* **IntroHeaderOffset** (Integer) (KAMod),
+* **IntroValueOffset** (Integer) (KAMod)
+    * The offset of the header and value texts from the center of the screen.
+* **IntroValueTime** (Float)
+    * The amount of time, in seconds, to show the intro screen for.
+* **IntroFrameBackground** (Path String)
+    * The texture used for the intro frame background. Potentially unused.
+* **IntroTexturedFrameName** (String)
+    * The name of the TexturedFrame object used for the intro frame. Potentially unused.
+    * For more details, see the [[Textured Frames Layout|Attributes Files: Layout#Textured Frames Layout]] section.
+
 ### Speedometer
-This is the speedometer that shows the current speed of the Light Cycle. 
+This is the speedometer that shows the current speed of the Light Cycle.
+* **SpeedometerPos** (2D Point) (KAMod)
+    * The upper-left origin position of the speedometer.
+* **SpeedometerFontNum** (Integer),
+* **SpeedometerTextHeight** (Integer)
+    * The font ID and text height of the speedometer text.
+* **SpeedometerVBorder** (Integer) (KAMod),
+* **SpeedomederHBorder** (Integer) (KAMod)
+    * The vertical and horizontal distance between the speedometer text and frame border. Text is horizontally offset from the right side.
+* **SpeedometerFrameWidth** (Integer) (KAMod),
+* **SpeedometerFrameHeight** (Integer) (KAMod)
+    * The total width and height of the speedometer frame.
+* **SpeedometerFrameBackground** (Path String)
+    * The texture used for the speedometer frame background. Potentially unused.
+* **SpeedometerTexturedFrameName** (String)
+    * The name of the TexturedFrame object used for the speedometer frame. Potentially unused.
+    * For more details, see the [[Textured Frames Layout|Attributes Files: Layout#Textured Frames Layout]] section.
+
 ### Distance Icon
 Currently unidentified HUD element, potentially unused.
+* **DistanceIconPos** (2D Point)
+* **DistanceIconBlinkSpeed** (Float)
+* **DistanceIconAlpha** (Float)
+* **DistanceIconFadeOutSpeed** (Float)
+
 ## "Useless Stuff"
 Monolith claims this entire section is a bunch of "useless stuff". It's gonna stay here, without documentation, until it is confirmed that any of them are used.
 
@@ -744,14 +953,61 @@ Monolith claims this entire section is a bunch of "useless stuff". It's gonna st
 The `VersionNumber` definition manages the HUD element displaying the player's name and  current version number. For the build note count beneath it, see the Build Note Counter section following this one.
 
 When the player picks up a Build Note, the game will perform either a major or a minor upgrade. A major upgrade occurs when the first of the three numbers increments. A minor upgrade occurs when the second or the third numbers increment.
+* **Position** (2D Point)
+    * The upper-left origin position of the version number.
+* **Font** (Integer),
+* **FontSize** (Integer)
+    * The font ID and pixel height of the version number.
+* **BaseColor** (Vector)
+    * The color of the version number text.
+* **MinorUpgradeColor** (Vector),
+* **MajorUpgradeColor** (Vector)
+    * The colors that the text will flash to when the player's version number is upgraded. 
+* **MinorUpgradeLoops** (Integer),
+* **MajorUpgradeLoops** (Integer)
+    * The amount of times the text will flash to the respective upgrade color.
+* **MinorUpgradeLoopLength** (Float),
+* **MajorUpgradeLoopLength** (Float)
+    * The amount of time, in seconds, that the text will take to perform a single flash to the respective upgrade color.
 
 # Build Note Counter
 The `BuildNoteCount` definition manages the HUD element displaying the amount of build notes that the player can get on the current map.
+* **AnchorPos** (2D Point)
+    * The upper-left origin position of the build note counter.
+* **IconTexture** (Path String)
+    * The texture used for the build note icon to the left of the counter.
+* **TextSize** (Integer),
+* **BaseColor** (Vector)
+    * The pixel height and color of the build note counter text.
 
 # I/O Node HUD Elements
 The `IONodeCam` definition manages the HUD elements used for I/O Node calls. There are two main pieces to it: Piece 1 is for the frame and the ring decoration to its sides, and Piece 2 is for the static inside the frame and (assumedly) the glow of the decoration.
 
 Understanding how these I/O Nodes work ingame is a bit difficult, so it's unlikely the definitions provided here will explain it well or are even fully accurate, especially in the case of `Piece2`.
+* **Center** (2D Point)
+    * This defines the "center of the screen" that the HUD Pieces will use for reference.
+* **Piece1Tex** (Path String)
+    * The texture to use for the first I/O Node HUD Piece.
+* **Piece1MinAlpha** (Float),
+* **Piece1MaxAlpha** (Float)
+    * The highest and lowest opacity value that `Piece1` will fluctuate between.
+* **Piece1Period** (Float)
+    * The amount of time, in seconds, that `Piece1` will take to perform a single fluctuation.
+* **Piece1Radius** (Float) (KAMod)
+    * The width of the `Piece1Tex`, which makes up half of the frame. The game will use this same width value when mirroring the texture.
+* **Piece2Tex** (Path String)
+    * The texture to use for the second I/O Node HUD Piece.
+* **Piece2MinRadius** (Float) (KAMod),
+* **Piece2MaxRadius** (Float) (KAMod)
+    * The highest and lowest width value that `Piece2` will fluctuate between when performing a flicker. The game will use these same width values when mirroring the texture.
+* **Piece2MinInterval** (Float),
+* **Piece2MaxInterval** (Float)
+    * The highest and lowest time, in seconds, that `Piece2` will wait between flickers.
+* **Piece2MinFlickers** (Integer),
+* **Piece2MaxFlicker** (Integer)
+    * The highest and lowest amount of times `Piece2` will flicker between the minimum and maximum radius.
+* **Piece2FlickerTime** (Float)
+    * The amount of time, in seconds, that `Piece2` will take to perform a single flicker.
 
 # Single String
 The `SingleString` definition prints a persistent announcement to the screen in multiplayer. This is the big yellow text that usually shows up between rounds or between games.
