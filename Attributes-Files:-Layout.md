@@ -52,7 +52,8 @@ Individual screens also have custom values specified in their section that are u
 
 Screens which include tabs, such as the Single Player Light Cycle Menu, will consist of one subcategory for the parent screen, and then one additional subcategory per tab (properly labeled as such).
 
-## Defaults (`GenericScreen`)
+## Defaults
+**Category Name**: `GenericScreen`
 * **TitlePos** (2D Point) (KAMod)
     * The upper-left origin position of the screen's title string.
 * **TitleFont** (Integer),
@@ -75,20 +76,23 @@ Screens which include tabs, such as the Single Player Light Cycle Menu, will con
 * **ListFontSize** (Integer)
     * The default text height used for menu options displayed in an additional pop-up box, if the screen has one.
 
-## Main Menu (`ScreenMain`)
+## Main Menu Screen
+**Category Name**: `ScreenMain`  
 * **VersionPos** (2D Point) (KAMod)
     * The upper-middle origin position of the text showing the game's current version number and custom branch name.
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-## Single Player Menu (`ScreenSingle`)
+## Single Player Screen
+**Category Name**: `ScreenSingle`  
 * **DiffRect** (Rectangle) (KAMod)
     * The space allocated to display the difficulty selector pop-up box (appears when New Game is selected).
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-## Load Game Menu (`ScreenLoad`)
-Applies to both the [Single Player -> Load Game] screen as well as the Load Game screen that appears following a Game Over.  
+## Load Game Screen
+**Category Name**: `ScreenLoad`  
+Applies to both the [Single Player → Load Game] screen as well as the Load Game screen that appears following a [[Game Over|Attributes Files: Layout#Game Over Screen]].  
 * **SmallFontSize** (Integer)
     * The text height of the text listing all available save games.
 * **Indent** (Integer)
@@ -99,7 +103,8 @@ Applies to both the [Single Player -> Load Game] screen as well as the Load Game
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-## Single Player → Light Cycles Menu (`ScreenBaseLightCycle`)
+## Single Player → Light Cycles Screen
+**Category Name**: `ScreenBaseLightCycle`  
 * **TabRect** (Rectangle) (KAMod)
     * The space allocated to display the tabs utilized by this screen. The space is divided evenly amongst each of the tabs.
 * **BodyRect** (Rectangle)
@@ -125,7 +130,8 @@ Applies to both the [Single Player -> Load Game] screen as well as the Load Game
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-### Circuit Play Tab (`ScreenLightCycleCircuit`)
+### Circuit Play Tab
+**Category Name**: `ScreenLightCycleCircuit`  
 * **AvailRect** (Rectangle)
     * The space allocated to display the box listing all the Light Cycle circuit options.
 * **TabBodyRect** (Rectangle) (KAMod)
@@ -157,9 +163,9 @@ Applies to both the [Single Player -> Load Game] screen as well as the Load Game
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-### Light Cycles Tab (`ScreenLightCyclePlayerConfig`)
+### Light Cycles Tab
+**Category Name**: `ScreenLightCyclePlayerConfig`  
 The name is redundant. This screen lets the player choose their Light Cycle model & color.
-
 * **TabBodyRect** (Rectangle) (KAMod)
     * The space allocated for the entire box underneath the tab.
 * **Character** (String)
@@ -182,7 +188,8 @@ The name is redundant. This screen lets the player choose their Light Cycle mode
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-### Custom Play Tab (`ScreenLightCycleCustomMap`)
+### Custom Play Tab
+**Category Name**: `ScreenLightCycleCustomMap`  
 * **AvailRect** (Rectangle) (KAMod)
     * The space allocated to display the list of available maps to add to the custom game.
 * **CommandPos** (2D Point) (KAMod)
@@ -198,7 +205,8 @@ The name is redundant. This screen lets the player choose their Light Cycle mode
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-### Custom Settings Tab (`ScreenLightCycleCustomGame`)
+### Custom Settings Tab
+**Category Name**: `ScreenLightCycleCustomGame`  
 * **CommandPos** (2D Point) (KAMod)
     * The upper-left origin position of the entire list of options.
 * **TabBodyRect** (Rectangle) (KAMod)
@@ -210,9 +218,9 @@ The name is redundant. This screen lets the player choose their Light Cycle mode
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-## Light Cycle Victory Screen (`ScreenLightCycleVictory`)
-This is the screen that shows up when you've beaten all of the Light Cycle circuits. It displays similarly to the Game Over screen, but with different text references.
-
+## Light Cycle Victory Screen
+**Category Name**: `ScreenLightCycleVictory`  
+This is the screen that shows up when you've beaten all of the Light Cycle circuits. It displays similarly to the [[Game Over|Attributes Files: Layout#Game Over Screen]] screen, but with different text references.
 * **VictoryId** (Integer)
     * The ID of a string in [[CRES.DLL]] of text to display for the victory message.
 * **VictoryStringRect** (Rectangle)
@@ -225,11 +233,13 @@ This is the screen that shows up when you've beaten all of the Light Cycle circu
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-## Multiplayer Menu (`ScreenMulti`)
+## Multiplayer Screen
+**Category Name**: `ScreenMulti`  
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-## Multiplayer → Player Setup Menu (`ScreenPlayer`)
+## Multiplayer → Player Setup Screen
+**Category Name**: `ScreenPlayer`  
 * **Character** (String)
     * The string ID of the Character definition that will display  both the rotating Light Cycle model, as well as the rotating player model, for this screen.
     * See the [[Screen Character Layout|Attributes Files: Layout#Screen Character Layout]] section for more details.
@@ -264,7 +274,8 @@ This is the screen that shows up when you've beaten all of the Light Cycle circu
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-## Multiplayer → Join Internet/LAN Game Menu (`ScreenJoinServerList`)
+## Multiplayer → Join Internet/LAN Game Screen
+**Category Name**: `ScreenJoinServerList`  
 Although presented as separate options on the Multiplayer screen, the game treats the screens for joining internet/LAN games as one, since their structure is basically identical and only requires a few elements swapped out depending on which screen the player enters.
 
 It's important to note that this definition counts as both the base screen, as well as the screen for the first tab.
@@ -306,7 +317,8 @@ It's important to note that this definition counts as both the base screen, as w
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-### Server Info Tab (`ScreenServerInfo`)
+### Server Info Tab
+**Category Name**: `ScreenServerInfo`  
 * **RefreshPos** (2D Point)
     * The upper-left origin position of the Refresh button.
 * **LeftPlayerWidth** (Integer)
@@ -323,7 +335,8 @@ It's important to note that this definition counts as both the base screen, as w
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-## Multiplayer → Host Menu (`ScreenHost`)
+## Multiplayer → Host Screen
+**Category Name**: `ScreenHost`  
 * **TabRect** (Rectangle) (KAMod)
     * The space allocated to be divided evenly amongst the tabs.
 * **TabAlpha** (Float)
@@ -349,13 +362,15 @@ It's important to note that this definition counts as both the base screen, as w
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-### Connection Tab (`ScreenHostConnection`)
+### Connection Tab
+**Category Name**: `ScreenHostConnection`  
 * **CommandPos** (2D Point) (KAMod)
     * The upper-left origin position of the entire server options list.
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-### Game Tab (`ScreenHostGame`)
+### Game Tab
+**Category Name**: `ScreenHostGame`  
 * **CommandPos** (2D Point) (KAMod)
     * The upper-left origin position of the entire game options list.
 * **LCPowerupListIndent** (2D Point)
@@ -363,7 +378,8 @@ It's important to note that this definition counts as both the base screen, as w
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-### Maps Tab (`ScreenHostMaps`)
+### Maps Tab
+**Category Name**: `ScreenHostMaps`  
 * **AvailRect** (Rectangle) (KAMod)
     * The space allocated to display the list of available maps to add to the server.
 * **CommandPos** (2D Point) (KAMod)
@@ -373,11 +389,13 @@ It's important to note that this definition counts as both the base screen, as w
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-## Options Menu (`ScreenOptions`)
+## Options Screen
+**Category Name**: `ScreenOptions`  
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-### Options → Display Menu (`ScreenDisplay`)
+### Options → Display Screen
+**Category Name**: `ScreenDisplay`  
 * **ColumnWidth** (Integer)
     * The total width of the column used to display the names of the screen's settings.
 * **SliderWidth** (Integer)
@@ -385,7 +403,8 @@ It's important to note that this definition counts as both the base screen, as w
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-### Options → Sound Menu (`ScreenAudio`)
+### Options → Sound Screen
+**Category Name**: `ScreenAudio`  
 * **ColumnWidth** (Integer)
     * The total width of the column used to display the names of the screen's settings.
 * **SliderWidth** (Integer)
@@ -400,7 +419,8 @@ It's important to note that this definition counts as both the base screen, as w
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-### Options → Controls Menu (`ScreenControls`)
+### Options → Controls Screen
+**Category Name**: `ScreenControls`  
 * **ColumnWidth** (Integer)
     * The total width of the column used to display the names of the screen's settings.
 * **SliderWidth** (Integer)
@@ -408,7 +428,8 @@ It's important to note that this definition counts as both the base screen, as w
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-#### Controls → Configure Controls Menu (`ScreenConfigure`)
+#### Controls → Configure Controls Screen
+**Category Name**: `ScreenConfigure`  
 * **MoveControlPos** (2D Point) (KAMod)
     * The upper-left origin position of the four buttons used to switch between the control groups.
 * **ListRect** (Rectangle) (KAMod)
@@ -422,7 +443,8 @@ It's important to note that this definition counts as both the base screen, as w
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-#### Controls → Mouse Menu (`ScreenMouse`)
+#### Controls → Mouse Screen
+**Category Name**: `ScreenMouse`  
 * **ColumnWidth** (Integer)
     * The total width of the column used to display the names of the screen's settings.
 * **SliderWidth** (Integer)
@@ -430,7 +452,8 @@ It's important to note that this definition counts as both the base screen, as w
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-#### Controls → Keyboard Menu (`ScreenKeyboard`)
+#### Controls → Keyboard Screen
+**Category Name**: `ScreenKeyboard`  
 * **ColumnWidth** (Integer)
     * The total width of the column used to display the names of the screen's settings.
 * **SliderWidth** (Integer)
@@ -438,7 +461,8 @@ It's important to note that this definition counts as both the base screen, as w
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-#### Controls → Configure Joystick/Gamepad Menu (`ScreenJoystick`)
+#### Controls → Configure Joystick/Gamepad Screen
+**Category Name**: `ScreenJoystick`  
 * **HeaderFontSize** (Integer)
     * The text height of the "Axis" and "Action" column header text.
 * **ColumnWidth** (Integer)
@@ -446,7 +470,8 @@ It's important to note that this definition counts as both the base screen, as w
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-### Options → Game Menu (`ScreenGame`)
+### Options → Game Screen
+**Category Name**: `ScreenGame`  
 * **ColumnWidth** (Integer)
     * The total width of the column used to display the names of the screen's settings.
 * **SliderWidth** (Integer)
@@ -454,7 +479,8 @@ It's important to note that this definition counts as both the base screen, as w
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-### Options → Performance Menu (`ScreenPerformance`)
+### Options → Performance Screen
+**Category Name**: `ScreenPerformance`  
 * **ColumnWidth** (Integer)
     * The total width of the column used to display the names of the screen's settings.
 * **SliderWidth** (Integer)
@@ -470,7 +496,8 @@ It's important to note that this definition counts as both the base screen, as w
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-## Profile Menu (`ScreenProfile`)
+## Profile Screen
+**Category Name**: `ScreenProfile`  
 * **ProfileNamePos** (2D Point) (KAMod)
     * The upper-left origin position of the list of screen options.
 * **DialogSize** (2D Point) (KAMod)
@@ -478,7 +505,8 @@ It's important to note that this definition counts as both the base screen, as w
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-## Subroutines Menu (`ScreenSubroutines`)
+## Subroutines Screen
+**Category Name**: `ScreenSubroutines`  
 Quite a bit of the Subroutines screen (accessed by pressing F1 ingame) has been modified by the Killer App Mod whilst making the game work in widescreen. Unless you really know what you're doing, it is not recommended to touch any of these values.  
 
 Due to the inherent complexity of the screen, it has been split up into multiple sections.
@@ -552,7 +580,8 @@ _All of these are managed by the Killer App Mod._
 * **ArrowLeftRect4** (Rectangle) (KAMod)
 * **ArrowRightRect4** (Rectangle) (KAMod)
 
-## Save Game Menu (`ScreenSave`)
+## Save Game Screen
+**Category Name**: `ScreenSave`  
 * **SmallFontSize** (Integer)
     * The text height of the text listing all available save games.
 * **Indent** (Integer)
@@ -564,7 +593,8 @@ _All of these are managed by the Killer App Mod._
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-## Game Over Screen (`ScreenFailure`)
+## Game Over Screen
+**Category Name**: `ScreenFailure`  
 * **FailStringRect** (Rectangle) (KAMod)
     * The space allocated to display the Game Over text.
 * **FailStringSize** (Integer)
@@ -575,9 +605,11 @@ _All of these are managed by the Killer App Mod._
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-## Team Select Menu
-The Team Select Menu is more of a glorified pop-up box in the context of TRON 2.0. However, all of the traditional rules still apply, given that it remains in this section.
-### Default (`TeamSelect`)
+## Team Select Screens
+The Team Select Screen is more of a glorified pop-up box in the context of TRON 2.0. However, all of the traditional rules still apply, given that it remains in this section.
+
+### Default
+**Category Name**: `TeamSelect`  
 This is the Team Select overlay window for Disc Arena, Disc Tournament, and Light Cycles (both Free-For-All and Team).
 * **PlayerTextColor** (Vector)
     * The text color of whichever line is currently displaying the player's information. Includes all player stats, not just the player name.
@@ -604,8 +636,9 @@ This is the Team Select overlay window for Disc Arena, Disc Tournament, and Ligh
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-### Team Derez (`TDMTeamSelect`)
-This is the Team Select overlay window for specifically Team Derez. It's not known why this needed to be a separate screen definition, but it's fair to assume it's to account for the change in visible columns used for the player list.
+### Team Derez
+**Category Name**: `TDMTeamSelect`  
+This is the Team Select overlay window for specifically Team Derez. The most notable difference between this and the default Team Select screen is the difference in the columns shown for the player list.
 * **PlayerTextColor** (Vector)
     * The text color of whichever line is currently displaying the player's information. Includes all player stats, not just the player name.
 * **TextColor** (Vector)
@@ -631,7 +664,8 @@ This is the Team Select overlay window for specifically Team Derez. It's not kno
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
 
-## Loading Screens (`LoadScreenDefault`, etc.)
+## Loading Screens
+**Category Name**: `LoadScreenDefault`
 Loading screens all use the same setup, with `LoadScreenDefault` setting the default attributes that the successive loading screens override. 
  
 See the file itself for actual loading screen names, as there are way too many to list on this page. None of the individual loading screens have any unique values beyond what is defined in `LoadScreenDefault`.
