@@ -861,21 +861,21 @@ Research on the Info Text is incomplete, so definitions for values relating to i
 * **InfoTextBadAlpha** (Integer?)
 * **InfoTextBadColor** (Vector)
 
-### Data Log
+## Data Log
 This HUD element is currently unidentified, potentially unused. Subject to further testing.
 * **DataLogRect** (Rectangle)
 * **DataLogFontSize** (Integer)
 * **DataLogHeaderFontSize** (Integer)
 * **DataLogFrame** (Path String)
 
-### Profiler Subroutine Text
+## Profiler Subroutine Text
 This is the text for the Profiler subroutine. By default, appears roughly to the right of the crosshair.
 * **ProfilerPos** (2D Point)
     * The lower-right origin position of the Profiler text.
 * **ProfilerTextSize** (Integer)
     * The text height of the Profiler text.
 
-### LOL & Triangulate Subroutine Zoom Values
+## LOL & Triangulate Subroutine Zoom Values
 The exact unit of measurement used for the FOV zoom is unknown, but the effect is consistent. When Triangulate is equipped, the game moves between the three zoom values for Triangulate. When the LOL is equipped, the game uses the single zoom value for the LOL.
 
 When BOTH subroutines are equipped, and the player zooms in with the LOL, it will initially use the LOL zoom value; however, if the player zooms in further and then zooms back out to the first value, the game will instead use the first Triangulate value rather than going back to the LOL value. This resets every time the zoom is exited.
