@@ -1,4 +1,3 @@
-# Layout
 The Layout file, as the name implies, specifies attributes used for the game's menus, HUD, fonts, and other custom elements. These attributes include, but are not limited to, screen position, text/element color, and element scale.
 
 # Important Notices & Disclaimers
