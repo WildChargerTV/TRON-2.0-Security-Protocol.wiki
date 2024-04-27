@@ -18,7 +18,7 @@ Although only the fourth largest file of the Attributes folder, the Layout file 
 
 However, Monolith did not treat this file's sheer complexity with very much respect; the structuring of this file, as it appears in the Retail release, is a mess that is only vaguely tied together by category names. Unused values are strewn all over the place, and very few of them were ever labelled as such. To have documented the file in this state would have been way too confusing for everyone. It is to this degree that the file has been restructured, in order to allow for more cohesion in the documentation. This has been proven to not have any negative effect on TRON 2.0 itself; as long as the elements themselves remain in the correct places, the game does not read them in any particular order.
 
-Additionally, all values that have been confirmed to be unused by TRON 2.0 have been isolated, and will not appear on this wiki page. Within the file itself, these removals can be found on a per-section basis, under the `[SAFELY DEPRECATED VALUES]` sub-header.
+Additionally, all values that have been confirmed to be unused by TRON 2.0 have been isolated, and will not appear on this wiki page. Within the file itself, these removals can be found on a per-section basis, under the `<SAFELY DEPRECATED VALUES>` sub-header. None of these values will have any definitions.
 
 **All of these modifications are subject to further changes as needed.**
 
