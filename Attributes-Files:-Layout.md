@@ -413,7 +413,7 @@ It's important to note that this definition counts as both the base screen, as w
 * **EAXImageRect** (Rectangle)
     * The space allocated to display the EAX logo.
     * Unlike a traditional Rectangle declaration, this one has its first two values covered by EAXImagePos, meaning the first two values of this Rectangle are always 0. The last two values then determine the cutoff point for the image box.
-* **EAXImagePos** (2D Point)
+* **EAXImagePos** (2D Point) (KAMod)
     * The upper-left origin position of the EAX logo.
 * **Light#** (String)
     * The string ID of a Light to use for the screen.
