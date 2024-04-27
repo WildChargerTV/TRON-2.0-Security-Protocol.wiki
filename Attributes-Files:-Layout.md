@@ -974,7 +974,7 @@ This is the speedometer that shows the current speed of the Light Cycle.
 
 ### Distance Icon
 Currently unidentified HUD element, potentially unused.
-* **DistanceIconPos** (2D Point)
+* **DistanceIconPos** (2D Point) (KAMod)
 * **DistanceIconBlinkSpeed** (Float)
 * **DistanceIconAlpha** (Float)
 * **DistanceIconFadeOutSpeed** (Float)
