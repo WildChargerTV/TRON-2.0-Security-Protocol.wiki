@@ -67,7 +67,7 @@ See the [[AINodes|DEdit Objects: AINodes]] page for more information about AINod
 ## AIRegion
 
 ## AIVolume
-See the [[AINodes|DEdit Objects: AIVolumes]] page for more information about AIVolumes.
+See the [[AIVolumes|DEdit Objects: AIVolumes]] page for more information about AIVolumes.
 
 ## Alarm
 
@@ -205,7 +205,7 @@ See the [[AINodes|DEdit Objects: AIVolumes]] page for more information about AIV
 
 ## LightCycle
 **Includes**: LightCycle, LightCyclePowerup, LightCycleSlowZone, LightCycleSpeedZone, LightCycleVolume, LightCycleVolumeCascader
-See the [[AINodes|DEdit Objects: LightCycles]] page for more information about Objects pertaining to the Light Cycle mode.
+See the [[LightCycles|DEdit Objects: LightCycles]] page for more information about Objects pertaining to the Light Cycle mode.
 
 ## LightGroup
 
