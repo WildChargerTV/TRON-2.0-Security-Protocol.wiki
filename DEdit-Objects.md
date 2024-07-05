@@ -65,11 +65,16 @@ This Object acts as a single Light Cycle NPC. Their behavior is relatively simil
 See the [[AINodes|DEdit Objects: AINodes]] page for more information about AINodes.
 
 ## AIRegion
+**Official Description**: Objects used to group the AI volumes into regions of a level. This divides the level into unique areas for the AI’s search behavior.  
+An AIRegion is pretty much entirely consistent of the volumes assigned to it; the only Attribute available to customise for a Region to directly control is PermissionSets, which has no observable use to an AI. Permissions dropped by an AI upon derez are assigned as CoreDumpItems, and not something provided to the AI itself.
+* **PermissionSet** (Permissions)
+    * Assumed to provide default permissions to any AI that spawns within one of the Region's Volumes. Probably functional, but not recommended for use at this time.
 
 ## AIVolume
 See the [[AIVolumes|DEdit Objects: AIVolumes]] page for more information about AIVolumes.
 
 ## Alarm
+
 
 ## AmbientOverride
 
