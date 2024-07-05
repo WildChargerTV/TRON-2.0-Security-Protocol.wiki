@@ -22,7 +22,7 @@ The following four attributes are shared across all DEdit Objects.
     * **Official Description**: The object render group that this object will be placed in. These groups can be turned on or off in order to control high level visibility of objects. Valid values are 0-255 with 0 commonly meaning no group.
     * Buy-n-large, this attribute appears to not be used in TRON 2.0, although this has not been fully researched.
 
-## AIInformationVolume/AIInfoVolume
+## AIInformationVolume, AIInfoVolume
 **Official Description**: Volumes placed to send information to the AI when a player is within the boundaries.  
 
 There's no given reason why these are two separate Classes, but they seem to be interchangeable. as both contain the same properties. For the purposes of this documentation, the shorter name `AIInfoVolume` will be used.
