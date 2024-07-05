@@ -204,7 +204,7 @@ See the [[AIVolumes|DEdit Objects: AIVolumes]] page for more information about A
 ## Light
 
 ## LightCycle
-**Includes**: LightCycle, LightCyclePowerup, LightCycleSlowZone, LightCycleSpeedZone, LightCycleVolume, LightCycleVolumeCascader
+**Includes**: LightCycle, LightCyclePowerup, LightCycleSlowZone, LightCycleSpeedZone, LightCycleVolume, LightCycleVolumeCascader  
 See the [[LightCycles|DEdit Objects: LightCycles]] page for more information about Objects pertaining to the Light Cycle mode.
 
 ## LightGroup
