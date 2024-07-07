@@ -101,54 +101,86 @@ The official description is likely out of date. In TRON 2.0's Retail release, Ar
     * The type of item that will be added to the Archive Bin. 
 
 ## Arena
+**Official Description**: The Arena object is used to identify one of the four arenas for Disc Tournament and Disc Arena. Typically one Arena object is placed at the center of each Arena.
 
 ## ArenaStartPoint
+**Official Description**: ArenaStartPoints are placed in the multiplayer Disc Tournament and Disc Arena maps to identify points where players will spawn into the world.
 
 ## BinaryBit
+**Official Description**: The BinaryBit object is a multi-purpose switch of sorts that can be used to trigger events, open doors or send any type of message. A permission set required for activation can be specified.
 
 ## Brush
+No official description.
+
+An Object representation of a DEdit Brush. Do NOT use this Object over an actual Brush; it provides no benefit and is overall less convenient. See the [[DEdit Brushes]] page for more information about Brushes.
 
 ## BuildNote
+**Official Description**: BuildNote objects can be aquired by the player to increase Jet’s version number.
 
 ## CAI
+No official description.
 
 ### CAIHuman
+**Official Description**: This is the object used to place AI in a level.
 
 ## Camera
+**Official Description**: Cameras show scenes in the world outside the player.
 
 ## CameraPoint
+**Official Description**: Camerapoints are used to provide points to move the camera to during cinematics.
+
+## CinematicTrigger
+**Official Description**: This is a controller object used for cut scenes and in game dialog.
+
+**This Object does not exist in this version of DEdit.** It may have existed in prior versions, but for TRON 2.0, regular [[Triggers|DEdit Objects#Trigger]] just send messages to begin cinematics.
 
 ## ClientLightFX
+**Official Description**: ClientLightFX allow for the quick creation of complex dynamic lighting effects.  However, dynamic lighting must be enabled for these effects to be visible.
 
 ## CommandObject
+**Official Description**: Objects placed to execute, track and time a series of events and/or commands.
 
 ## Controller
+**Official Description**: This object controls properties of up to 8 objects.
 
 ## CThorne
+**Official Description**: CThorne is a special object used to create the Thorne character during cinematics.
 
 ## DeathmatchPowerup
+No official description.
 
 ## Decal
+**Official Description**: An object to place decal textures under, allowing textures with an alpha channel to be placed overlapping standard textures.
 
 ## DecisionObject
+**Official Description**: An object placed to give the player multiple choices they can make.
 
 ## DemoSkyWorldModel
+**Official Description**: DemoSkyWorldModels allow objects to render in the skybox in a single step. A DemoSkyWorldModel is an object that fuses a WorldModel and a SkyPointer. By doing this, binding a brush to the one object allows it to be rendered in the skybox without the need for any additional objects.
 
 ## Dialogue
+**Official Description**: An object placed to message dialogue for the AI to use.
 
 ## DirLight
+**Official Description**: DirLights act like a spotlight, shining only within an arc that you specify instead of in a sphere like a regular light. You can aim them to any angle you choose. 
 
 ## DisplayMeter
+**Official Description**: This is an incremental colored bar meter displayed on the screen. It is useful for “boss” fights.
 
 ## DisplayTimer
+**Official Description**: This object displays a timer on the screen in game. 
 
 ## DynamicOccluderVolume
+**Official Description**: The object used to create a volume by placing a brush under it. When the player is in the volume, the occluders indicated in the volume will be active
 
 ## EdgeGenerator
+**Official Description**: This object can be used to bevel polygonal faces. In practice, it was rarely used in the creation of TRON worlds as it created too many polies. 
 
 ## EventCounter
+**Official Description**: This object will store up to 5 different "events", with each event containing an integer value and two commands.  The idea is that the game code can increment/decrement the EventCounter's value (by sending ”Increment” or “Inc” and ”Decrement” or “Dec” messages).  When the counter’s value is equal to one (or more) of the EventXValue (i.e., Event1Value, Event2Value, etc.), either the EventXIncToValCmd or EventXDecToValCmd will be processes.  In other words, how the counter gets to the EventXValue determines which command is sent.  For example, if Event1Value = 2, and the EventCounter’s staring value is 0, if the EventCounter gets 2 “Inc” messages, the Event1IncToValCmd will be processed.  If at this point the “Inc” message is sent again (so the counter is now at 3), and then the “Dec” message is sent to the counter, the Event1DecToValCmd will be processed.  This object also understands the “Lock” and “Unlock” commands (Inc/Dec don’t have any effect on the counter if it is locked). 
 
 ## Explosion
+**Official Description**: This is an object used to place explosion effects in the world.
 
 ### AttachedExplosion
 
@@ -159,28 +191,46 @@ The official description is likely out of date. In TRON 2.0's Retail release, Ar
 ## FastApproxArea
 
 ## Fire
+**Official Description**: This is an object used to create fire effects.
 
 ## GameStartPoint
+**Official Description**: This is the point that the player enters the game world.
 
 ## GearItem
+**Official Description**: This is an object used to place gear power up items in the world. 
 
 ## Group
+**Official Description**: This is an object used when you wish to send the same message to several different objects at once. It acts as a simple relay.
 
 ## InfoString
+**Official Description**: The InfoString object causes a line of text to appear on screen when the player’s targeting reticule is trained on the object. For the string to be valid, it must be contained within the cres.dll.
 
 ## InsideDef
+**Official Description**: This object was not used in the creation of TRON 2.0.
+
+No documentation will be provided for this Object.
 
 ## IONode
+**Official Description**: This object was used for the IONode dialogue scenes in TRON 2.0.
 
 ## JumpVolume
+**Official Description**: This object was not used in the creation of TRON 2.0.
+
+No documentation will be provided for this Object.
 
 ## Key
+**Official Description**: This is an object used to define a point in the path of a keyframed object.
 
 ## KeyFramer
+**Official Description**: This is an object used to define a point in the path of a keyframed object.  
 
 ## Light
+**Official Description**: This is a basic point light, or omni light object used to light the world.
+
+See also: [[DirLight|DEdit Objects#DirLight]], [[ObjectLight|DEdit Objects#ObjectLight]].
 
 ## LightCycle
+**Official Description**: The Lightcycle object is used to create enemy AI Lightcyclists.
 
 ### AILightCycle
 No official description.  
@@ -211,109 +261,186 @@ This Object acts as a single Light Cycle NPC. Their behavior is relatively simil
     * Unknown functionality.
 
 ## LightCyclePowerup
+**Official Description**: This object is used to place Lightcycle powerups in the world.
 
 ## LightCycleVolume
+**Official Description**: Similar to an AIVolume, the LightcycleVolume defines where Lightcycle AI can navigate in a map.  Unlike regular AI volumes, these volumes define the areas that Lightcycles should not go. For example, if you build a map with a column sticking up in the center, a LightcycleVolume should be placed around it to prevent the Lightcyle AI from colliding with it. These volumes should be placed parallel to the groundplane and flush with it.
 
 ## LightCycleVolumeCascader
+**Official Description**: When triggered, this object starts triggering the nearest Volumes, moving outward at a fixed rate.
 
 ## LightGroup
+**Official Description**: This object was not used in the creation of TRON 2.0.
+
+No documentation will be provided for this Object.
 
 ## Lightning
+**Official Description**: This object was not used in the creation of TRON 2.0.
+
+No documentation will be provided for this Object.
 
 ## ModItem
+**Official Description**: This object was not used in the creation of TRON 2.0.
+
+No documentation will be provided for this Object.
 
 ## NodeLine
+**Official Description**: This object was not used in the creation of TRON 2.0.
+
+No documentation will be provided for this Object.
 
 ## ObjectiveSprite
+**Official Description**: This object was not used in the creation of TRON 2.0.
+
+No documentation will be provided for this Object.
 
 ## ObjectLight
+**Official Description**: This is a light that only affects models.
 
 ## ObjectRemover
+**Official Description**: ObjectRemover contains several "groups" of objects. For each group, you may list up to 10 objects. Specify how many groups of objects you wish to keep in the "GroupsToKeep" property.  
+On the first update, the ObjectRemover will randomly select the groups of objects it will keep (based on how many were specified to keep), and remove all the objects in all the other groups, and then remove itself.  
 
 ## Optimizer
+**Official Description**: The Optimizer provides a means to upgrade a subroutine to the next level. Optimizers can be keyframed to follow paths or stationary.
 
 ## OutsideDef
+**Official Description**: This object was not used in the creation of TRON 2.0.
+
+No documentation will be provided for this Object.
 
 ## ParticleSystem
+**Official Description**: Any time you want to spawn a large number of similar simple objects in one location or area, you probably want a ParticleSystem object. Particle systems create a cloud of objects, usually sprites or simple models. They can make the sprites move, determine the area where they appear and how long they remain after being created.
 
 ## PatchRoutine
+**Official Description**: This object provides a way for the player to replentish Health or Energy.
 
 ## PlayerLure
+**Official Description**: This object allows the player to be keyframed while still maintaining some degree of control.
 
 ## Point
+**Official Description**: This object was not used in the creation of TRON 2.0.
+
+No documentation will be provided for this Object.
 
 ## PolyGrid
+**Official Description**: A polygrid is a grid of triangles that can have an animating surface. They’re used to simulate flags, curtains, water, force fields and many other effects.
 
 ## PolyGridModifier
+**Official Description**: This object was not used in the creation of TRON 2.0.
+
+No documentation will be provided for this Object.
 
 ## Prop
 Includes sub-Classes: GadgetTarget, PropType (Finder Objects are within PropType)
 See the [[Props|DEdit Objects: Props]] page for more information about Props.
 
+## RandomSpawner
+**Official Description**: The RandomSpawner is used to spawn objects randomly through multiple Spawner objects.
+
+It is not known why this is not a sub-Class of the Spawner object, but this documentation must adhere to the official structure.
+
 ## RenderGroup
+**Official Description**: Items placed under this object can be triggered to hide and unhide from within a [[DynamicOccluderVolume|DEdit Objects#DynamicOccluderVolume]].
 
 ## ScaleSprite
+**Official Description**: ScaleSprites are free-standing textures that don’t need a surface to appear on. ScaleSprites get compounded into a lot of other game objects, but they can be used on their own to make a lot of things happen too. ScaleSprites are used for all kinds of things — halos around lights, floating symbols, decals on walls and objects in the sky.
 
 ## ScreenShake
+**Official Description**: The ScreenShake object shakes the camera when triggered.
 
 ## SecRezzerPoint
+**Official Description**: ICs will spawn at these points when the [[SecRezzer|DEdit Objects#SecRezzer]] alarm is activated.
 
 ## SkyPointer
+**Official Description**: SkyPointer objects allow the objects that they target to render in the skybox of the level. Only WorldModel-derived objects and Sprites can appear in the skybox.
 
 ## SoundButeFX
+No official description.
 
 ## SoundFX
+**Official Description**: This object allows you to place sounds in the world.
 
 ## Spawner
+**Official Description**: This is a generic object used to “Spawn” objects into the game world.
 
 ### SecRezzer
+No official description.
 
 ## Speaker
+**Official Description**: This object is used in conversational dialogues in a cinematic trigger. If a character needs to have a conversation with a non-AI object such as an intercom, this is the object that will fill the position of that AI in the conversation.
 
 ## SpecialFX
+**Official Description**: This object allows of the quick creation of certain special effects.
 
 ## SpectatorObject
+**Official Description**: SpectatorObjects define viewing points for multiplayer Lightcycle players who have either not yet joined teams or been derezzed.
 
 ## Sprinkles
+**Official Description**: This object was not used in the creation of TRON 2.0.
+
+No documentation will be provided for this Object.
 
 ## StartupCommand
+**Official Description**: Placed in a level to give commands to objects within the level when the level is loaded.
 
 ## StaticSunLight
+**Official Description**: The StaticSunLight object supplies levels that have a skybox with light from a sunlike source. The light radiates into the level through all skyportal brushes as if from an infinitely far point. This sunlight’s direction is determined by the rotation of the StaticSunLight object. Its position doesn’t matter, since the emitted light acts as if it comes from an infinite distance. The StaticSunlight’s position is ignored.
 
 ## Steam
+**Official Description**: The Steam object is a form of the ParticleSystem object that has been set up to more easily create particle effects resembling jets of steam. The effect created by this object travels down the forward facing vector of the object.
 
 ## TeleportPoint
+**Official Description**: This object is used to define the position and rotation of a point in space that the player or an AI can be moved to instantly.
 
 ## TextureFX
+**Official Description**: This object was not used in the creation of TRON 2.0.
+
+No documentation will be provided for this Object.
 
 ## TransitionArea
+No official description.
 
 ## Trigger
+**Official Description**: Triggers are placed in a level to send messages or commands to other objects when a player or AI enters or passes through them.
 
 ### ExitTrigger
+**Official Description**: This object is a subclass of the Trigger object. This object is used to trigger the end of a level.
 
 ### LaserTrigger
+No official description.
 
 ### NoPlayerTrigger
+No official description.
 
 ### PlayerTrigger
+No official description.
 
 ## TronTurret
+**Official Description**: This object is a turret-style AI that was keyframed to create the Tanks.
 
 ## VolumeBrush
 See the [[VolumeBrushes|DEdit Objects: VolumeBrushes]] page for more information about VolumeBrushes.
 
 ## VolumeEffect
+**Official Description**: Used to place ScatterVolumes and SnowVolumes.
 
 ### ScatterVolume
+No official description.
 
 ### SnowVolume
+No official description.
 
 ## WeaponItem
+**Official Description**: This is an object used to place Weapon power up items in the world.
 
 ## WorldModel
 See the [[WorldModels|DEdit Objects: WorldModels]] page for more information about WorldModels.
 
 ## WorldProperties
+**Official Description**: This object is placed in every level to define many of the global properties of the level.
 
 ## WorldSection
+**Official Description**: This object was not used in the creation of TRON 2.0.
+
+No documentation will be provided for this Object.
