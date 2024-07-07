@@ -1,6 +1,13 @@
 # AINodes: Overview
 **Official Description**: Nodes placed to relay information or instructions to the AI.  
-AINode is the most basic node type. All other AINode objects are derived from AINode. All AINodes have the parameters below at a minimum.
+AINodes are objects that provide information to AI about opportunities at particular locations. AI must be able to find a path to an AINode, so all AINodes must be inside of AIVolumes. AINodes are invisible to the player.  
+
+There are several varieties of AINodes, used for different purposes. Below are descriptions of the purposes and parameters of the different types of AINodes.
+
+***
+
+## AINode
+**Official Description**: AINode is the most basic node type. All other AINode objects are derived from AINode. All AINodes have the parameters below at a minimum.
 
 ## AINodeBackup  
 **Official Description**: AI runs to an AINodeBackup when he sees a threat and needs backup. The goal GetBackup sends an AI to an AINodeBackup. Other AI that are within the AINodeBackup’s stimulus radius will respond to the AI when he arrives at the node, and follow him to the threat if they have the goal RespondToBackup.
