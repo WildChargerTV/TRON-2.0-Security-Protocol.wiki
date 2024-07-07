@@ -24,10 +24,15 @@ A BaseClass is the root from which all other Objects are derived. The following 
     * **Official Description**: The object render group that this object will be placed in. These groups can be turned on or off in order to control high level visibility of objects. Valid values are 0-255 with 0 commonly meaning no group.
     * Buy-n-large, this attribute appears to not be used in TRON 2.0, although this has not been fully researched.
 
-## AIInformationVolume, AIInfoVolume
+## AIInfoVolume
 **Official Description**: Volumes placed to send information to the AI when a player is within the boundaries.  
 
-There's no given reason why these are two separate Classes, but they seem to be interchangeable. as both contain the same properties. For the purposes of this documentation, the shorter name `AIInfoVolume` will be used.
+AIInfoVolume serves as the parent of two other Objects. The first, AIInformationVolume, acts as a clone to its parent, and as such, it is recommended for use over AIInfoVolume where possible for specificity. The second, AIVolumePlayerInfo, is defined on the [[AIVolumes|DEdit Objects: AIVolumes]] page.
+
+### AIInformationVolume
+No official description.
+
+A functional clone to AIInfoVolume.
 * **Dims** (Dimensions)
     * The Object's XYZ (Length-Height-Width) size in the World.
 * **Region** (Object)
@@ -35,37 +40,12 @@ There's no given reason why these are two separate Classes, but they seem to be 
 * **SenseMask** (Custom Attribute)
     * The name of the SenseMask to assign to the Object. SenseMasks are defined in [[AIButes|Attributes Files#AIButes]].
 * **On** (Boolean)
-    * Determines whether the Object will be active when loaded into the World.
-        * `True`: The Object will send its signal if a Player enters its boundary.
+    * Determines whether the SenseMask will be active when loaded into the World.
+        * `True`: The Object will trigger the SenseMask when the Player enters the boundary.
         * `False`: The Object will still exist at runtime, but is functionally inert.
 
-## AILightCycle
-No official description.  
-
-This Object acts as a single Light Cycle NPC. Their behavior is relatively similar to the [[CAIHuman|DEdit Objects#CAIHuman]] Object. Although they can be placed to spawn immediately at runtime, this is highly discouraged in favor of using them as templates for [[Spawner|DEdit Objects#Spawner]] Objects. This ensures a better Control Flow, especially for Light Cycle Maps designed for multiple waves.
-* **Template** (Boolean)
-    * **Official Description**: Indicates that this object will not exist at runtime, and may be used as an object template for Spawner objects.
-* **CycleColor** (Custom Attribute)
-    * The color (or texture) of the Light Cycle to apply to the AI. CycleColors are defined in [[LightCycles|Attributes Files#LightCycles]].
-* **RezInFXDoneCommand** (Command Input)
-    * A Command to execute once the Rez-In FX is complete (in other words, the AI has fully spawned in and has just started moving).
-* **Scripted** (Boolean)
-    * Unknown functionality.
-* **StartPaused** (Boolean)
-    * Unknown functionality.
-* **CrashCmd** (Command Input)
-    * A Command to execute at the moment an AI has crashed their Light Cycle.
-* **RemoveCmd** (Command Input)
-    * A Command to execute once the AI has been derezzed and its Object is being removed from the World.
-* **Behavior** (Custom Attribute)
-    * The preset behavior of the AI. This field has three options which cannot be modified:
-        * `aggressive`: The AI will actively seek out and attempt to derez all opponents.
-        * `wander`: The AI will mind its own business, but can decide to engage an opponent that happens to be nearby.
-        * `avoid`: The AI will actively attempt to avoid confrontation. Any engagement with opponents usually comes about as a defensive measure.
-* **NameId** (Number)
-    * Unknown functionality.
-* **GoForward** (Boolean)
-    * Unknown functionality.
+### AIVolumePlayerInfo
+See the [[AIVolumes|DEdit Objects: AIVolumes#AIVolumePlayerInfo]] page for more information about the AIVolumePlayerInfo.
 
 ## AINode
 See the [[AINodes|DEdit Objects: AINodes]] page for more information about AINodes.
@@ -79,10 +59,6 @@ An AIRegion is pretty much entirely consistent of the volumes assigned to it; th
 
 ## AIVolume
 See the [[AIVolumes|DEdit Objects: AIVolumes]] page for more information about AIVolumes.
-
-## Alarm
-No official description.  
-Further research required.
 
 ## AmbientOverride
 **Official Description**: You can assign an ambient value to brushes that are placed under this object in the objects properties. Note that individual brush ambient values are ignored when under this object.  
@@ -128,23 +104,15 @@ The official description is likely out of date. In TRON 2.0's Retail release, Ar
 
 ## ArenaStartPoint
 
-## AttachedExplosion
-
 ## BinaryBit
-
-## Bombable
-
-## Breakable
 
 ## Brush
 
 ## BuildNote
 
-## Burn
-
 ## CAI
 
-## CAIHuman
+### CAIHuman
 
 ## Camera
 
@@ -152,13 +120,9 @@ The official description is likely out of date. In TRON 2.0's Retail release, Ar
 
 ## ClientLightFX
 
-## ColdAir
-
 ## CommandObject
 
 ## Controller
-
-## CorrosiveFluid
 
 ## CThorne
 
@@ -178,59 +142,33 @@ The official description is likely out of date. In TRON 2.0's Retail release, Ar
 
 ## DisplayTimer
 
-## DoorKnob
-
 ## DynamicOccluderVolume
 
 ## EdgeGenerator
 
-## Electricity
-
-## EndlessFall
-
-## EnergyZone
-
 ## EventCounter
-
-## ExitTrigger
 
 ## Explosion
 
+### AttachedExplosion
+
+### Mine
+
+### OptimizerExplosion
+
 ## FastApproxArea
 
-## Filter
-
-## Finder
-
 ## Fire
-
-## FlickerWaveLightFX
-
-## FlickerLight
-
-## FreezingWater
-
-## GadgetTarget
 
 ## GameStartPoint
 
 ## GearItem
 
-## GlowingLight
-
-## Gravity
-
 ## Group
-
-## HealthZone
-
-## Ice
 
 ## InfoString
 
 ## InsideDef
-
-## Intelligence
 
 ## IONode
 
@@ -240,29 +178,51 @@ The official description is likely out of date. In TRON 2.0's Retail release, Ar
 
 ## KeyFramer
 
-## KeyItem
-
-## Ladder
-
-## LaserTrigger
-
 ## Light
 
 ## LightCycle
-**Includes**: LightCycle, LightCyclePowerup, LightCycleSlowZone, LightCycleSpeedZone, LightCycleVolume, LightCycleVolumeCascader  
-See the [[LightCycles|DEdit Objects: LightCycles]] page for more information about Objects pertaining to the Light Cycle mode.
+
+### AILightCycle
+No official description.  
+
+This Object acts as a single Light Cycle NPC. Their behavior is relatively similar to the [[CAIHuman|DEdit Objects#CAIHuman]] Object. Although they can be placed to spawn immediately at runtime, this is highly discouraged in favor of using them as templates for [[Spawner|DEdit Objects#Spawner]] Objects. This ensures a better Control Flow, especially for Light Cycle Maps designed for multiple waves.
+* **Template** (Boolean)
+    * **Official Description**: Indicates that this object will not exist at runtime, and may be used as an object template for Spawner objects.
+* **CycleColor** (Custom Attribute)
+    * The color (or texture) of the Light Cycle to apply to the AI. CycleColors are defined in [[LightCycles|Attributes Files#LightCycles]].
+* **RezInFXDoneCommand** (Command Input)
+    * A Command to execute once the Rez-In FX is complete (in other words, the AI has fully spawned in and has just started moving).
+* **Scripted** (Boolean)
+    * Unknown functionality.
+* **StartPaused** (Boolean)
+    * Unknown functionality.
+* **CrashCmd** (Command Input)
+    * A Command to execute at the moment an AI has crashed their Light Cycle.
+* **RemoveCmd** (Command Input)
+    * A Command to execute once the AI has been derezzed and its Object is being removed from the World.
+* **Behavior** (Custom Attribute)
+    * The preset behavior of the AI. This field has three options which cannot be modified:
+        * `aggressive`: The AI will actively seek out and attempt to derez all opponents.
+        * `wander`: The AI will mind its own business, but can decide to engage an opponent that happens to be nearby.
+        * `avoid`: The AI will actively attempt to avoid confrontation. Any engagement with opponents usually comes about as a defensive measure.
+* **NameId** (Number)
+    * Unknown functionality.
+* **GoForward** (Boolean)
+    * Unknown functionality.
+
+## LightCyclePowerup
+
+## LightCycleVolume
+
+## LightCycleVolumeCascader
 
 ## LightGroup
 
 ## Lightning
 
-## Mine
-
 ## ModItem
 
 ## NodeLine
-
-## NoPlayerTrigger
 
 ## ObjectiveSprite
 
@@ -272,8 +232,6 @@ See the [[LightCycles|DEdit Objects: LightCycles]] page for more information abo
 
 ## Optimizer
 
-## OptimizerExplosion
-
 ## OutsideDef
 
 ## ParticleSystem
@@ -282,60 +240,25 @@ See the [[LightCycles|DEdit Objects: LightCycles]] page for more information abo
 
 ## PlayerLure
 
-## PlayerTrigger
-
-## PlayerVehicle
-
 ## Point
-
-## PoisonGas
 
 ## PolyGrid
 
 ## PolyGridModifier
 
+## Prop
+Includes sub-Classes: GadgetTarget, PropType (Finder Objects are within PropType)
+See the [[Props|DEdit Objects: Props]] page for more information about Props.
+
 ## RenderGroup
-
-## RotatingDoor
-
-## RotatingSwitch
-
-## RotatingWorldModel
-
-## SafteyNet
-No, I did not misspell it. Monolith did.
-
-## SawWaveLightFX
 
 ## ScaleSprite
 
-## ScatterVolume
-
 ## ScreenShake
-
-## SearchLight
-
-## SearchProp
-
-## SearchWaveLightFX
-
-## SecRezzer
 
 ## SecRezzerPoint
 
-## SecurityCamera
-
-## SineWaveLightFX
-
 ## SkyPointer
-
-## SlidingDoor
-
-## SlidingSwitch
-
-## SlidingWorldModel
-
-## SnowVolume
 
 ## SoundButeFX
 
@@ -343,25 +266,21 @@ No, I did not misspell it. Monolith did.
 
 ## Spawner
 
+### SecRezzer
+
 ## Speaker
 
 ## SpecialFX
 
 ## SpectatorObject
 
-## SpinningWorldModel
-
 ## Sprinkles
-
-## SquareWaveLightFX
 
 ## StartupCommand
 
 ## StaticSunLight
 
 ## Steam
-
-## StrobeWaveLightFX
 
 ## TeleportPoint
 
@@ -371,23 +290,29 @@ No, I did not misspell it. Monolith did.
 
 ## Trigger
 
+### ExitTrigger
+
+### LaserTrigger
+
+### NoPlayerTrigger
+
+### PlayerTrigger
+
 ## TronTurret
 
 ## VolumeBrush
+See the [[VolumeBrushes|DEdit Objects: VolumeBrushes]] page for more information about VolumeBrushes.
 
 ## VolumeEffect
 
-## Water
+### ScatterVolume
+
+### SnowVolume
 
 ## WeaponItem
 
-## Weather
-
-## Wind
-
 ## WorldModel
-
-## WorldModelDebris
+See the [[WorldModels|DEdit Objects: WorldModels]] page for more information about WorldModels.
 
 ## WorldProperties
 
