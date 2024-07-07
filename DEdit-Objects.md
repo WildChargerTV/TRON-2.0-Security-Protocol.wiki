@@ -3,8 +3,10 @@ DEdit Objects, as the name implies, are objects used by DEdit to determine a who
 
 This page will house both the official descriptions of DEdit Objects as well as my own explanations that may make things easier.
 
-## Global Object Attributes
-The following four attributes are shared across all DEdit Objects.
+## BaseClass
+No official description.
+
+A BaseClass is the root from which all other Objects are derived. The following four attributes of BaseClasses are shared across all Objects, and should be assumed to be part of them even though they are only defined here.
 * **Name** (Text)
     * **Official Description**: Name of the object. The name is NOT case sensitive. Multiple objects can share the same name.
     * The official description also mentions how having multiple Objects with the same name will cause problems in NOLF, but it's not been tested whether or not any issues stemming from duplicate names persist in TRON 2.0. Given what is currently known, it is safe to allow duplicate names at this time.
@@ -127,8 +129,6 @@ The official description is likely out of date. In TRON 2.0's Retail release, Ar
 ## ArenaStartPoint
 
 ## AttachedExplosion
-
-## BaseClass
 
 ## BinaryBit
 
