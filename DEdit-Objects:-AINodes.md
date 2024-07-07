@@ -21,11 +21,15 @@ There are several varieties of AINodes, used for different purposes. Below are d
 ## AINodeDisturbance
 No official description.
 
+It's not yet confirmed if this AINode is unused in TRON 2.0.
+
 ## AINodeExitLevel
 **Official Description**: AI walk to an AINodeExitLevel if they have the ExitLevel goal, and no other goals are active. This node is mainly used for reinforcements leaving the level if there are no open patrol routes of guard posts.
 
 ## AINodeExitLevelByRezOut
 No official description.
+
+It's not yet known where this AINode is used.
 
 ## AINoteGoto
 **Official Description**: AI pathfind to an AINodeGoto when given a Goto goal with an AINodeGoto as the destination.
@@ -45,8 +49,12 @@ No official description.
 ## AINodeSensing
 No official description.
 
+It's not yet confirmed if this AINode is unused in TRON 2.0.
+
 ## AINodeTail
 No official description.
+
+It's not yet confirmed if this AINode is unused in TRON 2.0.
 
 ## AINodeTalk
 **Official Description**: AINodeTalk is exactly the same as [[AINodeGuard|DEdit Objects: AINodes#AINodeGuard]], but AI stand at AINodeTalk nodes when having a conversation with another AI.
