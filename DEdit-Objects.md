@@ -45,7 +45,7 @@ A functional clone to AIInfoVolume.
         * `False`: The Object will still exist at runtime, but is functionally inert.
 
 ### AIVolumePlayerInfo
-See the [[AIVolumes|DEdit Objects: AIVolumes#AIVolumePlayerInfo]] page for more information about the AIVolumePlayerInfo.
+Although too unique to be truly classified as an [[AIVolume|DEdit Objects#AIVolume]], documentation has conflicts about its classification. Therefore, it has been grouped with the other AIVolumes to prevent confusion. See the [[AIVolumes|DEdit Objects: AIVolumes#AIVolumePlayerInfo]] page for more information about the AIVolumePlayerInfo.
 
 ## AINode
 See the [[AINodes|DEdit Objects: AINodes]] page for more information about AINodes.
