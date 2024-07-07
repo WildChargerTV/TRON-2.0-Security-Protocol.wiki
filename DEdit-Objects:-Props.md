@@ -1,7 +1,9 @@
 # Props: Overview
 
 ## Alarm
-No official description.
+**Official Description**: AI runs to activate an alarm when an enemy is seen, then runs back to position where enemy was seen and searches the AIRegion.
+
+Directly tied to the Alarm Goal.
 
 ## DoorKnob
 No official description.
