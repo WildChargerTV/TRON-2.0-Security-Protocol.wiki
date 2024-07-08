@@ -8,12 +8,14 @@ The naming convention should be mentioned first. Conceptually, there are three b
 
 _**Note**: Breakables and WorldModelDebris appear to be a new addition to the LithTech engine at the time of TRON 2.0, and are awaiting further research as no mention of these were made._
 
-Each Movement Type has identical Attributes, and behaves _exactly_ the same across the Objects that use them. So when you are learning how to use a RotatingWorldModel, you are also learning the RotatingSwitch and RotatingDoor. However, even though a RotatingWorldModel can be used exactly as a RotatingDoor, you should NOT put a RotatingWorldModel where a Door should go, nor vice versa. Use a Door only for Doors, use Switches only for Switches, and use WorldModels for everything else. Players, as well as NPCs, will both need to know if they are interacting with a Door, a Switch, or something else.
+Each Movement Type has identical Attributes, and behaves _exactly_ the same across the Objects in their type. So when you are learning how to use a RotatingWorldModel, you are also learning the RotatingSwitch and RotatingDoor. However, even though a RotatingWorldModel can be used exactly as a RotatingDoor, you should NOT put a RotatingWorldModel where a Door should go, nor vice versa. Use a Door only for Doors, use Switches only for Switches, and use WorldModels for everything else. Players, as well as NPCs, will both need to know if they are interacting with a Door, a Switch, or something else.
 
 Most basic functionality is shared for every new WorldModel Object, in that they have common features and Attributes that you can edit. They are all created the same way, they all move and rotate based on their local coordinate system, and they can all receive certain Messages. “Active” WorldModels - that is, any Rotating or Sliding Objects - can also send Commands to other objects, and play Sounds depending on what state they are in.
 
 ### Creation
-To create an instance of a WorldModel, just bind a WorldModel Object to a Brush (or a set of Brushes). There are several Attributes you can edit to achieve the Object you want. For example, BlendModes is a value drop-down list containing several blend operations for your WorldModel. WorldModels can have Additive blending, they can be Chromakeyed, or they can be Translucent. 'None' is the default BlendMode for newly created WorldModels. You can also edit several other Attributes, such as visibility and solidity. If you have a fairly complex Brush that the Player will be walking on or moving around, you may want to set the BoxPhysics Attribute to `FALSE`. You can override the surface flags set by the Texture mapped to the Brush(s) by simply selecting the desired surface in the SurfaceOverride Attribute dropdown list.
+To create an instance of a WorldModel, just bind a WorldModel Object to a Brush (or a set of Brushes). There are several Attributes you can edit to achieve the Object you want. For example, BlendModes is a value drop-down list containing several blend operations for your WorldModel. WorldModels can have Additive blending, they can be Chromakeyed, or they can be Translucent. 'None' is the default BlendMode for newly created WorldModels. You can also edit several other Attributes, such as visibility and solidity. 
+
+If you have a fairly complex Brush that the Player will be walking on or moving around, you may want to set the BoxPhysics Attribute to `FALSE`. You can override the surface flags set by the Texture mapped to the Brush(s) by simply selecting the desired surface in the SurfaceOverride Attribute dropdown list.
 
 Once a WorldModel is positioned and behaves as you would like, you can rotate it by selecting both the Object and all Brushes it is bound to, then select "Rotate Object" in DEdit's context menu. You can rotate the WorldModel on all axes, and in any direction. The WorldModel will then move or rotate with the same behavior around its own local coordinate system.
 
@@ -136,13 +138,15 @@ None – this Object cannot play any Sounds.
 ## RotatingWorldModel
 
 ### Features
-This WorldModel can rotate a specified number of degrees around a point on each axis. The Player can interact with this Object, or it can be controlled by other Objects through Messages. Sounds can be played, and Commands can be executed when certain states are reached. Like the others, this can handle Attachments, can have BlendModes, has Damage properties, and can have a surface type assigned to it. This WorldModel can also have an animated Lightmap associated with it.
+This WorldModel can rotate a specified number of degrees around a point on each axis. The Player can interact with this Object, or it can be controlled by other Objects through Messages. Sounds can be played & Commands can be executed when certain states are reached. Like the others, this can handle Attachments, can have BlendModes, has Damage properties, and can have a surface type assigned to it. This WorldModel can also have an animated Lightmap associated with it.
 
 ### Use
 Any place you want a WorldModel that should swing, as if it were hinged to a wall. Think of kitchen cabinets or window shutters as a good example of what these can be used for, but of course, there are many uses.
 
 ### Creation
-This Object is created normally. Simply bind this Object to a Brush (or group of Brushes). To set its rotation values, just edit the vector labeled 'RotationAngles', and either position the bound Object where you would like it to rotate around, or link it to a Point Object positioned where you want the object to rotate around. Enter the number of degrees, positive or negative, around each axis you would like this Object to rotate. Using a kitchen cabinet as an example, you would create your Brush in the closed position, bind a RotatingWorldModel to the Brush, move the bound Object to either the left or right edge of the Brush, and then edit the vector (`0.0 140.0 0.0`). The cabinet door would then open out 140 degrees in the game.
+This Object is created normally. Simply bind this Object to a Brush (or group of Brushes). To set its rotation values, just edit the vector labeled 'RotationAngles', and either position the bound Object where you would like it to rotate around, or link it to a Point Object positioned where you want the object to rotate around. Enter the number of degrees, positive or negative, around each axis you would like this Object to rotate. 
+
+Using a kitchen cabinet as an example, you would create your Brush in the closed position, bind a RotatingWorldModel to the Brush, move the bound Object to either the left or right edge of the Brush, and then edit the vector (`0.0 140.0 0.0`). The cabinet door would then open out 140 degrees in the game.
 
 ### Damage
 This Object can handle damage. Edit the DamageProperties subset to define behaviors.
@@ -154,7 +158,7 @@ This Object can handle attachments. Enter all of the Objects you want attached t
 * On: When the RotatingWorldModel is fully rotated to the degree amounts specified in the RotationAngles Attribute, it is considered 'On'.
 * PowerOn: While rotating towards the 'On' position, it is considered to be in the 'PowerOn' state.
 * Off: By default, RotatingWorldModels start in the 'Off' position, and are considered 'Off' while in this position.
-* PowerOff: While rotating from the ‘On’ position towards the 'Off' position theRotatingWorldModel is in the 'PowerOff' state.
+* PowerOff: While rotating from the ‘On’ position towards the 'Off' position, the RotatingWorldModel is in the 'PowerOff' state.
 
 ### Messages
 A RotatingWorldModel can receive these Messages:
@@ -169,7 +173,7 @@ A RotatingWorldModel can receive these Messages:
 ### Options
 A RotatingWorldModel can have these options edited:
 * **PlayerActivate**: Toggles if the Player can interact with the RotatingWorldModel or not.
-* *StartOn**: When `TRUE`, the RotatingWorldModel is in the 'On' position at load time.
+* **StartOn**: When `TRUE`, the RotatingWorldModel is in the 'On' position at load time.
 * **TriggerOff**: Toggles whether or not the Player can directly turn a RotatingWorldModel 'Off'.
 * **RemainOn**: If this is `TRUE`, the RotatingWorldModel will stay in the 'On' position until directly told to turn off, either by a Player or a Message.
 * **ForceMove**: When `TRUE`, the RotatingWorldModel will rotate through the Player and other Objects.
@@ -201,5 +205,70 @@ This object supports animated Lightmaps.
 ## SlidingSwitch
 
 ## SlidingWorldModel
+
+### Features
+This WorldModel can slide, or move, a specified number of units in a specified direction. The Player can interact with this Object, or it can be controlled by other Objects through Messages. Sounds can be played & Commands can be executed when certain states are reached. Like the others, this can handle Attachments, can have BlendModes, has Damage properties, and can have a surface type assigned to it. This WorldModel can also have an animated Lightmap associated with it.
+
+### Use
+Any place you want a WorldModel that should move in a specific direction. Think of desk drawers as a good example of what these can be used for, but of course, there are many uses.
+
+### Creation 
+This Object is created normally. Simply bind this Object to a Brush (or group of Brushes). To set its movement values, just edit the vector labeled 'MoveDir', and set the total distance you would like this SlidingWorldModel to move to the Attribute labeled 'MoveDist'. 
+
+The 'MoveDir' Attribute can be edited to point in any direction you want. A vector of `0.0 1.0 0.0` will move the SlidingWorldModel along its own local Y axis (typically straight up), and a vector of `0.5 0.5 0.0` will move the SlidingWorldModel diagonally along its X and Y axis. 
+
+The 'MoveDist' Attribute is the distance the SlidingWorldModel will travel in DEdit units. Using the desk drawer as an example, you would create your Brush in the closed position, bind a SlidingWorldModel to the Brush, and then set the 'MoveDir' vector to `0.0 0.0 1.0`. Then you would specify how far you want the Object to move by setting 'MoveDist' to `64.0`. The desk drawer would then slide 64 units out in the Z direction ingame.
+
+### Damage
+This Object can handle damage. Edit the DamageProperties subset to define behaviors.
+
+### Attachments
+This Object can handle attachments. Enter all of the Objects you want attached to the SlidingWorldModel, separated by semicolons, in the Attachments Attribute.
+
+### States
+* On: When the SlidingWorldModel is fully moved to the distance specified in the 'MoveDist' Attribute, it is considered 'On'.
+* PowerOn: While moving towards the 'On' position, it is considered to be in the 'PowerOn' state.
+* Off: By default, SlidingWorldModels start in the 'Off' position, and are considered 'Off' while in this position.
+* PowerOff: While moving from the ‘On’ position towards the 'Off' position, the SlidingWorldModel is in the 'PowerOff' state.
+
+### Messages
+A SlidingWorldModel can receive these Messages:
+* `ATTACH`: Attaches the Object specified in the Message.
+* `DETACH`: Detaches the Object attached with the `ATTACH` message.
+* `ON`: If not already in the 'On' or 'PowerOn' states, puts the SlidingWorldModel in the 'PowerOn' state.
+* `OFF`: If not already in the 'Off' or 'PowerOff' states, puts the SlidingWorldModel in the 'PowerOff' state.
+* `TRIGGER`: Toggles the state. Basically the same as when a Player interacts with the Object. If the SlidingWorldModel is in the 'On' or 'PowerOn' state, it will immediately switch to 'PowerOff'. If it's in the 'Off' or 'PowerOff' state, then it will immediately switch to 'PowerOn'.
+* `LOCK`: Locks the Object.  Once locked, the Object cannot be activated, regardless of whether it is in the 'On'/'Open' or 'Off'/'Closed' state.
+* `UNLOCK`: Unlocks the Object, so that it can now be activated by the Player and Messages.
+
+### Options
+A SlidingWorldModel can have these options edited:
+* **PlayerActivate**: Toggles if the Player can interact with the SlidingWorldModel or not.
+* **StartOn**: When `TRUE`, the SlidingWorldModel is in the 'On' position at load time.
+* **TriggerOff**: Toggles whether or not the Player can directly turn a SlidingWorldModel 'Off'.
+* **RemainOn**: If this is `TRUE`, the SlidingWorldModel will stay in the 'On' position until directly told to turn off, either by a Player or a Message.
+* **ForceMove**: When `TRUE`, the SlidingWorldModel will rotate through the Player and other Objects.
+* **Locked**: Toggles whether this Object starts locked or not.
+* **RotateAway**: If `TRUE`, the SlidingWorldModel will swing away from the Player.
+* **Waveform**: Defines how the Object rotates.
+
+### Commands
+A SlidingWorldModel can send these Commands when in the corresponding appropriate state:
+* OnCommand
+* OffCommand
+* PowerOnCommand
+* PowerOffCommand
+* LockedCommand
+
+### Sounds
+A SlidingWorldModel can play these sounds when in the corresponding state.
+* PowerOnSound
+* OnSound
+* PowerOffSound
+* OffSound
+* LockedSound
+
+### Animated Lightmaps
+This object supports animated Lightmaps.
 
 ## WorldModelDebris
