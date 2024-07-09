@@ -30,25 +30,22 @@ If a Text Property demands a _specific_ input, it will be grouped into one of th
     * **Command Text**: A text box input that only accepts Commands.
 * **Vector**: Typically representative of values that position an Object in the World. Opens a pop-up window titled 'Vector Edit', where values for each axis can be edited accordingly. It's not known at this time what the 'Auto Apply' and 'Increment' fields are for.
 
-
 ## BaseClass
-No official description.
+A BaseClass is the root from which all other Objects are derived. In the Object hierarchy, this Object stands alone at the top level; however, it is for this reason that it will not be treated as on its own tier. All immediate children to this Object will be considered to be on the "first level" of the hierarchy. Additionally, the BaseClass' status as the root means that it has no unique functionality of its own; thus, it has no practical use case, and its direct instantiation is not recommended. 
 
-A BaseClass is the root from which all other Objects are derived. The following four attributes of BaseClasses are shared across all Objects, and should be assumed to be part of them even though they are only defined here.
+The following four Properties of BaseClasses are shared across all Objects.
 * **Name** (Text)
-    * **Official Description**: Name of the object. The name is NOT case sensitive. Multiple objects can share the same name.
-    * The official description also mentions how having multiple Objects with the same name will cause problems in NOLF, but it's not been tested whether or not any issues stemming from duplicate names persist in TRON 2.0. Given what is currently known, it is safe to allow duplicate names at this time.
+    * The Object's name and primary identifier. This input is NOT case-sensitive.
+    * It's generally considered good practice to ensure all of your Brushes and Objects carry at least semi-unique names or identifiers; however, there are no restrictions on allowing multiple Objects to have the same name. Do so at your own risk.
 * **Pos** (Vector)
-    * **Official Description**: Position of the object in world coordinates.
-    * The Object's XYZ position in the World.
-    * **Auto Apply**: Unknown
-    * **Increment**: Unknown (defaults to 0.1)
+    * The Object's XYZ position in World coordinates.
+    * As per DEdit building requirements, ensure all Objects and Brushes are positioned inside a bounding Brush alongside all other World contents.
 * **Rotation** (Rotation)
-    * **Official Description**: Rotation of the object in the world (i.e., Pitch, Yaw, Roll of the object).
     * The Object's Yaw-Pitch-Roll rotation in the World.
-    * **Auto Apply**: Unknown
+    * Keep in mind that some Objects may ignore rotations for various reasons.
 * **RenderGroup** (Number)
     * _Not to be mistaken for the [[RenderGroup|DEdit Objects#RenderGroup]] Object._
+    * _Further research is needed on RenderGroups._
     * **Official Description**: The object render group that this object will be placed in. These groups can be turned on or off in order to control high level visibility of objects. Valid values are 0-255 with 0 commonly meaning no group.
     * Buy-n-large, this attribute appears to not be used in TRON 2.0, although this has not been fully researched.
 
