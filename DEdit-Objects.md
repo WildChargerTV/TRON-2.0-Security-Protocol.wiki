@@ -1,7 +1,35 @@
 # Objects in DEdit
-DEdit Objects, as the name implies, are objects used by DEdit to determine a whole load of game attributes. A couple are even needed for a world to function properly once compiled. Object templates are referred to as Classes, of which Objects themselves are considered instances of - terminology that is generally reflective of object-oriented programming, but represented in an alternative manner. However, for the sake of simplicity, this page will refer to them as Objects, unless the context demands that the differentiation be made.
+A World of Brushes can be as vast and complex as you want, but alone, they are simply husks with no substance - an environment that the Player cannot leave, or do anything with. Additionally, they lack critical components that allow the game to process them. This is where DEdit Objects come in.
 
-This page will house both the official descriptions of DEdit Objects as well as my own explanations that may make things easier.
+As the name implies, these are objects used by DEdit to breathe life into your World. A couple are required for a World to process and load properly once compiled; but all of the others serve as your toolbox to making a _game_ out of your game. 
+
+### Terminology
+Before continuing, it's important to address how Objects are referenced inside of DEdit itself. DEdit Objects follow an object-oriented programming approach. Objects are defined as Classes, and upon selecting a Class, an Instance of the Class will be added into your World. However, for the sake of simplicity, this page will typically refer to them as Objects, and only use the aforementioned terms where the context may demand it.
+
+Once instantiated and actively selected, its Properties will appear in the Project window, under the tab of the same name. The official documentation refers to these by a few different names, but in order to keep this documentation consistent, Properties will be assigned specific types corresponding to the type of input they require, although these are generally more complex than primitive entries as seen in the Attributes Files.
+
+### Hierarchy
+DEdit Objects do indeed have a hierarchy, although very few Objects actually make use of it. The hierarchy is only visible from the `World -> Add Object...` window (bound to `Ctrl+K` by default). Take a look at the [[Prop|DEdit Objects#Prop]] Object as an example:  
+![image](https://github.com/WildChargerTV/TRON-2.0-Security-Protocol/assets/46546991/3d439019-1715-4847-87d5-986b9000027c)  
+The Prop serves as a parent to multiple other Objects (most of which aren't used in TRON 2.0). The most notable of the descendants is the [[Finder|DEdit Objects: Props#Finder]] Object under [[PropType|DEdit Objects: Props#PropType]] - which you may know as the annoying little buggers from Legacy Code or Handshake.
+
+Although this hierarchy isn't strictly necessary to keep track of in practice, it's a convenience for the documentation's sake, since it can prevent redundant Properties from being documented multiple times. 
+
+### Property Types
+Here's a general-purpose reference to all of the Property Types you might encounter in DEdit, ordered alphabetically.
+
+* **Color**: Provides a color value to an applicable Object. Opens a color selector pop-up window.
+* **Flag**: Alias for a Boolean value. A simple button toggles the flag between `True` and `False`.
+* **Number**: A text box input that only accepts numeric values. Properties that allow for floating-point values will show a visible decimal point by default; Properties which only allow integers will prevent the insertion of a decimal point automatically.
+* **Object**: An input that accepts another Object to establish an assignment or a relationship. You're given the option to type the Object's name manually, or use the B button at the right side of the field to open an Object browser pop-up window. The target Object must exist in the World, or the game may not run it.
+* **Rotation**: Exclusive to controlling the rotation of an Object in the World. Opens a pop-up window titled 'Rotation', where values for Yaw, Pitch, and Roll can be edited accordingly. It's not known at this time what the 'Auto Apply' field is for.
+* **Selection**: A drop-down list of options to select from. These can determine a specific relevant Attribute, or modify the behavior of the entire Object. Due to the wide range of contexts, it is best to read the definition for the specific Selection Property you're looking for.
+* **Subset**: A group of child Properties that contribute to the functionality of one of the Object's primary Properties. By nature, most Subsets are unique - check the definition for the specific Subset you're looking for to receive more insight.
+* **Text**: A text box input that accepts most alphanumeric characters. DEdit does not discriminate between single- and multi-line text inputs. A small button labeled with a period is provided to access a multi-line text input pop-up window.  
+If a Text Property demands a _specific_ input, it will be grouped into one of the below sub-types:
+    * **Command Text**: A text box input that only accepts Commands.
+* **Vector**: Typically representative of values that position an Object in the World. Opens a pop-up window titled 'Vector Edit', where values for each axis can be edited accordingly. It's not known at this time what the 'Auto Apply' and 'Increment' fields are for.
+
 
 ## BaseClass
 No official description.
@@ -15,7 +43,7 @@ A BaseClass is the root from which all other Objects are derived. The following 
     * The Object's XYZ position in the World.
     * **Auto Apply**: Unknown
     * **Increment**: Unknown (defaults to 0.1)
-* **Rotation** (Angle Vector)
+* **Rotation** (Rotation)
     * **Official Description**: Rotation of the object in the world (i.e., Pitch, Yaw, Roll of the object).
     * The Object's Yaw-Pitch-Roll rotation in the World.
     * **Auto Apply**: Unknown
@@ -27,13 +55,13 @@ A BaseClass is the root from which all other Objects are derived. The following 
 ## AIInfoVolume
 **Official Description**: Volumes placed to send information to the AI when a player is within the boundaries.  
 
-AIInfoVolume serves as the parent of two other Objects. The first, AIInformationVolume, acts as a clone to its parent, and as such, it is recommended for use over AIInfoVolume where possible for specificity. The second, AIVolumePlayerInfo, is defined on the [[AIVolumes|DEdit Objects: AIVolumes]] page.
+AIInfoVolume serves as the parent of two other Objects. The first, AIInformationVolume, acts as a clone to its parent; and as such, it is recommended for use over AIInfoVolume where possible for specificity. The second, AIVolumePlayerInfo, is defined on the [[AIVolumes|DEdit Objects: AIVolumes]] page.
 
 ### AIInformationVolume
 No official description.
 
 A functional clone to AIInfoVolume.
-* **Dims** (Dimensions)
+* **Dims** (Vector)
     * The Object's XYZ (Length-Height-Width) size in the World.
 * **Region** (Object)
     * The [[AIRegion|DEdit Objects#AIRegion]] that the Object will send its data to.
